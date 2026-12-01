@@ -1,6 +1,6 @@
 # ChartMason
 
-**Charting you own, built by a trader. Free and open source on January 28, 2027.**
+**Charting you own, built by a trader. Free and open source on January 1, 2027.**
 
 ChartMason is the charting app I built for my own trading. The code isn't here yet: it lands with the release. **Star this repo and choose Watch → Custom → Releases** to get notified on launch day, or get one email by signing up at [chartmason.app](https://chartmason.app).
 
@@ -28,7 +28,7 @@ ChartMason runs on your own computer with your own market data. The release incl
 - [x] Charts, replay, multi-chart layouts, drawings, alerts (in daily use)
 - [ ] Data guide: where to get tick data and how to load it
 - [ ] Clean public release, with setup instructions
-- [ ] **Release: Thursday, January 28, 2027, 8:00 AM ET**
+- [ ] **Release: Friday, January 1, 2027, 8:00 AM ET**
 
 ## Who built it
 
