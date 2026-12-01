@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChartMason: free, open-source charting for traders</title>
+<meta name="description" content="ChartMason is a charting app built by a trader. 5-second bars from your own tick data, bar replay and four charts in sync. Free and open source, end of January 2027.">
+<meta property="og:title" content="ChartMason: free, open-source charting for traders">
+<meta property="og:description" content="5-second bars from your own tick data, bar replay and four charts in sync. Free and open source, end of January 2027.">
+<meta property="og:image" content="https://chartmason.app/media/poster-4-charts.jpg">
+<meta property="og:url" content="https://chartmason.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Tobilobatrades">
+<style>
+  :root {
+    --bg: #000; --panel: #0c0d0f; --panel-2: #121418; --line: #1f2228; --line-2: #2a2e36;
+    --text: #f5f5f5; --muted: #b4b4bd; --dim: #9a9aa5; --blue: #3b6cf6; --blue-hi: #5482ff; --green: #4ade80;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Nav */
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; text-decoration: none; }
+  .logo { width: 22px; height: 22px; border-radius: 6px; background: var(--text); color: #000; display: grid;
+          place-items: center; font-size: 10px; font-weight: 800; letter-spacing: -.3px; }
+  .nav nav { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--muted); }
+  .nav nav a { text-decoration: none; }
+  .nav nav a:hover { color: var(--text); }
+  .star { color: var(--text); font-weight: 600; }
+  .star::before { content: "★"; color: #f5b301; margin-right: 6px; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 70px 0 44px; }
+  h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.02; font-weight: 600; letter-spacing: -1.5px;
+       margin: 0 auto 22px; max-width: 900px; text-wrap: balance; }
+  .sub { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 600px; margin: 0 auto 30px; text-wrap: pretty; }
+  .signup { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; max-width: 470px; margin: 0 auto; }
+  .signup input { flex: 1 1 220px; min-width: 0; height: 44px; padding: 0 14px; border-radius: 10px; font-size: 15px;
+                  border: 1px solid var(--line-2); background: var(--panel); color: var(--text); }
+  .signup input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  [hidden] { display: none !important; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px;
+         border-radius: 10px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer;
+         border: 1px solid var(--line-2); background: var(--panel-2); color: var(--text); }
+  .btn:hover { border-color: #3a3f49; }
+  .btn.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.blue:hover { background: var(--blue-hi); }
+  .ghost { display: inline-block; margin-top: 16px; color: var(--muted); font-size: 14px; text-decoration: none; }
+  .ghost:hover { color: var(--text); }
+  .tiny { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+  /* Product frame */
+  .frame { margin: 54px auto 0; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden;
+           background: #000; box-shadow: 0 30px 80px -20px rgba(59,108,246,.18); }
+  .frame video, .frame img { display: block; width: 100%; height: auto; }
+  .frame-cap { color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+  /* Sections */
+  section { padding: 96px 0; border-top: 1px solid #111317; }
+  h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.08; font-weight: 600; letter-spacing: -.8px; margin: 0 0 16px; text-wrap: balance; }
+  .lead { color: var(--muted); font-size: 17px; max-width: 620px; margin: 0 0 32px; }
+  .center { text-align: center; }
+  .center .lead { margin-left: auto; margin-right: auto; }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .tile { padding: 18px 20px; border-right: 1px solid var(--line); background: var(--panel); }
+  .tile:last-child { border-right: 0; }
+  .tile b { display: block; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .tile code { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .checks { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 20px 0 0; padding: 0; list-style: none; color: var(--text); font-size: 15px; }
+  .checks li::before, .list li::before { content: "✓"; color: var(--green); margin-right: 8px; }
+
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .split.flip { grid-template-columns: 1fr 1.1fr; }
+  .card { border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; background: #000; }
+  .card video { display: block; width: 100%; height: auto; }
+  .list { list-style: none; padding: 0; margin: 22px 0 0; color: var(--muted); font-size: 15px; }
+  .list li { margin: 0 0 10px; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px; }
+  .feat { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: var(--panel); text-align: left; }
+  .feat b { display: block; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .feat p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  .fork { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-top: 8px; text-align: left; }
+  .term { border: 1px solid var(--line-2); border-radius: 12px; background: #07080a; font-family: var(--mono); font-size: 13.5px; overflow: hidden; }
+  .term .bar { height: 34px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 6px; padding: 0 14px; color: var(--dim); font-size: 12px; }
+  .term .bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a2e36; display: inline-block; }
+  .term pre { margin: 0; padding: 18px; line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
+  .term .p { color: var(--green); } .term .c { color: var(--dim); }
+  .side { border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); padding: 22px; display: flex; flex-direction: column; }
+  .side ul { list-style: none; margin: 0 0 20px; padding: 0; font-size: 14.5px; color: var(--muted); }
+  .side li { margin-bottom: 12px; } .side li b { color: var(--text); }
+  .side li::before { content: "✓"; color: var(--green); margin-right: 8px; }
+  .side .meta { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: auto; margin-bottom: 12px; }
+  .side .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  .final { text-align: center; padding: 120px 0 110px; }
+  .final .lead { margin-left: auto; margin-right: auto; }
+  .final h2 { font-size: clamp(36px, 6.4vw, 72px); letter-spacing: -1.4px; max-width: 860px; margin: 0 auto 18px; }
+
+  footer { border-top: 1px solid #111317; padding: 26px 0 36px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { text-decoration: none; margin-left: 18px; } footer a:hover { color: var(--text); }
+  footer p { margin: 0 0 4px; }
+
+  @media (max-width: 820px) {
+    .split, .split.flip, .fork { grid-template-columns: 1fr; gap: 28px; }
+    .grid3, .tiles { grid-template-columns: 1fr; }
+    .tile { border-right: 0; border-bottom: 1px solid var(--line); }
+    .tile:last-child { border-bottom: 0; }
+    .hero { padding-top: 40px; }
+    section { padding: 52px 0; }
+    .final { padding: 72px 0 64px; }
+    .frame { margin-top: 36px; }
+    .nav nav .hide-sm { display: none; }
+    .split.flip .card { order: 2; }
+    footer a { margin: 0 16px 0 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="#"><span class="logo">CM</span>ChartMason</a>
+    <nav>
+      <a class="hide-sm" href="#data">Your data</a>
+      <a href="https://x.com/Tobilobatrades">X</a>
+      <a class="star" href="https://github.com/tobilobatrades-del/chartmason">Star on GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>The open&#8209;source charting app for traders.</h1>
+    <p class="sub">5-second bars from your own tick data, bar replay that never peeks ahead, and four charts in sync. Built by a trader. Free and open source at the end of January 2027.</p>
+    <!-- Kit form: replace FORM_ID once the owner creates the form. -->
+    <div class="signup" data-until-kit><a class="btn blue" href="https://github.com/tobilobatrades-del/chartmason">★ Star on GitHub to get notified</a></div>
+    <form class="signup" hidden action="https://app.kit.com/forms/FORM_ID/subscriptions" method="post">
+      <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email address" required>
+      <button class="btn blue" type="submit">Email me at launch</button>
+    </form>
+    <div class="tiny">Then choose Watch → Releases, and GitHub tells you the day it ships.</div>
+
+    <div class="frame">
+      <video src="media/replay-5s.mp4" poster="media/poster-5s.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ChartMason replaying the NQ New York open on 5-second bars"></video>
+    </div>
+    <div class="frame-cap">The NQ New York open on Nov 18, 2026, replayed on 5-second bars at 7x speed.</div>
+  </div>
+</div>
+
+<section id="data">
+  <div class="wrap">
+    <h2>Bring your own data</h2>
+    <p class="lead">ChartMason doesn't sell you a data feed. Point it at market data you already have, and it builds every timeframe from raw ticks, on your own computer.</p>
+    <div class="tiles">
+      <div class="tile"><b>Tick history files</b><code>seconds to weekly bars</code></div>
+      <div class="tile"><b>Live minute bars</b><code>from TradeStation's data API</code></div>
+      <div class="tile"><b>Step-by-step data guide</b><code>ships with the release</code></div>
+    </div>
+    <ul class="checks">
+      <li>No subscription</li><li>No drawing limits</li><li>Runs on your machine</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="card">
+      <video src="media/replay-4-charts.mp4" poster="media/poster-4-charts.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Four ChartMason charts replaying the Nov 18 open in sync"></video>
+    </div>
+    <div>
+      <h2>Four markets, one replay.</h2>
+      <p class="lead" style="margin-bottom:0">NQ, ES, MNQ and MES replayed together through the open. Every chart moves in lockstep, so you can see which market leads.</p>
+      <ul class="list">
+        <li>Up to four charts, synced symbol, timeframe, crosshair and time</li>
+        <li>Replay steps as fine as 5 seconds</li>
+        <li>Never shows a bar from the future, even inside indicators</li>
+        <li>Drawings stay in step across windows</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="center">
+  <div class="wrap">
+    <h2>Everything a day trader needs on the chart.</h2>
+    <p class="lead">The tools I use every session, without a paywall in front of any of them.</p>
+    <div class="grid3">
+      <div class="feat"><b>Charts down to 5 seconds</b><p>5, 15 and 30-second bars built from raw ticks, up to daily and weekly.</p></div>
+      <div class="feat"><b>Drawing tools</b><p>Trend lines, Fibonacci, rectangles, and long and short positions with risk/reward.</p></div>
+      <div class="feat"><b>Alerts</b><p>Price, indicator and economic-news alerts on your desktop and your phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="center">
+  <div class="wrap">
+    <h2>If you don't like something, change it.</h2>
+    <div class="fork">
+      <div class="term">
+        <div class="bar"><i></i><i></i><i></i><span style="margin-left:8px">~/chartmason</span></div>
+<pre><span class="c"># available at the end of January 2027</span>
+<span class="p">$</span> git clone https://github.com/tobilobatrades-del/chartmason
+<span class="p">$</span> cd chartmason
+<span class="p">$</span> npm install
+<span class="p">$</span> npm start
+<span class="c">  ChartMason is running at http://127.0.0.1:8765</span></pre>
+      </div>
+      <div class="side">
+        <ul>
+          <li><b>Add an indicator.</b> Write the one you wish you had.</li>
+          <li><b>Change the look.</b> Colors, layouts and tools are yours.</li>
+          <li><b>Built with AI agents.</b> Point your coding agent at it and ask.</li>
+        </ul>
+        <div class="meta">Open source · end of January 2027</div>
+        <div class="row">
+          <a class="btn blue" href="https://github.com/tobilobatrades-del/chartmason">Star on GitHub</a>
+          <a class="ghost" style="margin:0" href="https://github.com/tobilobatrades-del/agent-guardrails">How I build with AI agents ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Your charts shouldn't need a subscription.</h2>
+    <p class="lead">ChartMason is free, open source and built by a trader. Star it on GitHub to hear the day it's released.</p>
+    <div class="signup" data-until-kit><a class="btn blue" href="https://github.com/tobilobatrades-del/chartmason">★ Star on GitHub to get notified</a></div>
+    <form class="signup" hidden action="https://app.kit.com/forms/FORM_ID/subscriptions" method="post">
+      <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email address" required>
+      <button class="btn blue" type="submit">Email me at launch</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>© 2026 Tobi Sanni.</p>
+      <p>For charting only, not trading advice.</p>
+    </div>
+    <div><a href="https://github.com/tobilobatrades-del/chartmason">GitHub</a><a href="https://x.com/Tobilobatrades">X</a></div>
+  </div>
+</footer>
+</body>
+</html>
