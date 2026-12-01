@@ -1,8 +1,8 @@
 # ChartMason
 
-**Charting built by a trader. Out January 1, 2027.**
+**Charting you own, built by a trader. Free and open source on January 1, 2027.**
 
-ChartMason is the charting app I built for my own trading. Get one email on launch day by signing up at [chartmason.app](https://chartmason.app).
+ChartMason is the charting app I built for my own trading. The code isn't here yet: it lands with the release. **Star this repo and choose Watch → Custom → Releases** to get notified on launch day, or get one email by signing up at [chartmason.app](https://chartmason.app).
 
 ![ChartMason replaying the NQ New York open on 5-second bars](media/replay-5s.gif)
 
@@ -15,6 +15,7 @@ ChartMason is the charting app I built for my own trading. Get one email on laun
 - **Up to four charts in sync** (symbol, timeframe, crosshair, time range)
 - **Drawing tools:** trend lines, Fibonacci, rectangles, and long and short positions with risk/reward
 - **Alerts** on price, indicators and economic news, on your desktop and your phone
+- **Yours to change:** open source, so you can add what you need
 
 ![Four ChartMason charts replaying the Nov 18 open in sync](media/replay-4-charts.gif)
 
