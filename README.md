@@ -2,7 +2,7 @@
 
 **Charting you own, built by a trader. Free and open source, end of January 2027.**
 
-ChartMason is the charting app I built for my own trading. The code isn't here yet: it lands with the release. **Star this repo and choose Watch → Custom → Releases** to get notified on launch day, or get one email at [chartmason.app](https://chartmason.app).
+ChartMason is the charting app I built for my own trading. The code isn't here yet: it lands with the release. **Star this repo and choose Watch → Custom → Releases** to get notified on launch day, or get one email by signing up at [chartmason.app](https://chartmason.app).
 
 ![ChartMason replaying the NQ New York open on 5-second bars](media/replay-5s.gif)
 
