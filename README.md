@@ -20,14 +20,18 @@ Every feature listed above stays free.
 
 ![Four ChartMason charts replaying the Nov 18 open in sync](media/replay-4-charts.gif)
 
-## Bring your own data
+## Two ways to get your prices
 
-ChartMason runs on your own computer with your own market data. The release includes a step-by-step guide to getting tick data and loading it.
+- **Live from your broker:** sign in with your own account (TradeStation, Schwab, Interactive Brokers, OANDA, Alpaca and more) and your charts update live.
+- **Live crypto, no account:** Coinbase, Kraken, Binance and more.
+- **Your own files:** import price history you already have as CSV.
+
+ChartMason never sells you a data feed, and it runs on your own computer.
 
 ## Roadmap
 
 - [x] Charts, replay, multi-chart layouts, drawings, alerts (in daily use)
-- [ ] Data guide: where to get tick data and how to load it
+- [x] Live prices from your broker, and CSV import
 - [ ] Clean public release, with setup instructions
 
 ## Who built it
