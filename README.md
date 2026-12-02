@@ -16,7 +16,7 @@ ChartMason is the charting app I built for my own trading, and the one I use eve
 - **Drawing tools:** trend lines, Fibonacci, rectangles, and long and short positions with risk/reward
 - **Alerts** on price, indicators and economic news, on your desktop
 
-Paid extras may come later. Everything in the app stays free.
+Every feature listed above stays free.
 
 ![Four ChartMason charts replaying the Nov 18 open in sync](media/replay-4-charts.gif)
 
