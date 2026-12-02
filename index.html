@@ -6,10 +6,10 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>ChartMason: free, open-source charting for traders</title>
-<meta name="description" content="ChartMason is a charting app built by a trader. 5-second bars from your own tick data, bar replay and four charts in sync. Free and open source.">
-<meta property="og:title" content="ChartMason: free, open-source charting for traders">
-<meta property="og:description" content="5-second bars from your own tick data, bar replay and four charts in sync. Free and open source.">
+<title>ChartMason: charting for traders, built by a trader</title>
+<meta name="description" content="ChartMason is a charting app built by a trader. 5-second bars from your own tick data, bar replay and four charts in sync. The app is free and open source.">
+<meta property="og:title" content="ChartMason: charting for traders, built by a trader">
+<meta property="og:description" content="5-second bars from your own tick data, bar replay and four charts in sync. The app is free and open source.">
 <meta property="og:image" content="https://chartmason.app/media/poster-4-charts.jpg">
 <meta property="og:url" content="https://chartmason.app/">
 <meta name="twitter:card" content="summary_large_image">
@@ -77,6 +77,8 @@
   .tile b { display: block; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
   .tile code { font-family: var(--mono); font-size: 13px; color: var(--muted); }
   .checks { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 20px 0 0; padding: 0; list-style: none; color: var(--text); font-size: 15px; }
+  .freelist { justify-content: center; max-width: 760px; margin: 0 auto; }
+  .freenote { color: var(--muted); font-size: 14.5px; margin: 24px 0 0; }
   .checks li::before, .list li::before { content: "✓"; color: var(--green); margin-right: 8px; }
 
   .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
@@ -141,8 +143,8 @@
   </header>
 
   <div class="hero">
-    <h1>The open&#8209;source charting app for traders.</h1>
-    <p class="sub">5-second bars from your own tick data, bar replay that never peeks ahead, and four charts in sync. Built by a trader. Free and open source.</p>
+    <h1>Charting for traders, built by a trader.</h1>
+    <p class="sub">The ChartMason app is free and open source, with no account and no limits on charts, drawings, indicators, replay or data feeds. Paid extras may come later. Everything here stays free.</p>
     <form class="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email address" required>
       <button class="btn blue" type="submit">Email me at launch</button>
@@ -167,7 +169,7 @@
       <div class="tile"><b>Step-by-step data guide</b><code>ships with the release</code></div>
     </div>
     <ul class="checks">
-      <li>No subscription</li><li>No drawing limits</li><li>Runs on your machine</li>
+      <li>No account needed</li><li>No drawing limits</li><li>Runs on your machine</li>
     </ul>
   </div>
 </section>
@@ -193,12 +195,22 @@
 <section class="center">
   <div class="wrap">
     <h2>Everything a day trader needs on the chart.</h2>
-    <p class="lead">The tools I use every session, without a paywall in front of any of them.</p>
+    <p class="lead">Every charting tool I use each session is in the free app.</p>
     <div class="grid3">
       <div class="feat"><b>Charts down to 5 seconds</b><p>5, 15 and 30-second bars built from raw ticks, up to daily and weekly.</p></div>
       <div class="feat"><b>Drawing tools</b><p>Trend lines, Fibonacci, rectangles, and long and short positions with risk/reward.</p></div>
-      <div class="feat"><b>Alerts</b><p>Price, indicator and economic-news alerts on your desktop and your phone.</p></div>
+      <div class="feat"><b>Alerts</b><p>Price, indicator and economic-news alerts on your desktop.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="center">
+  <div class="wrap">
+    <h2>What's in the free app</h2>
+    <ul class="checks freelist">
+      <li>Charts down to 5-second bars, and chart types</li><li>Up to four charts in sync</li><li>All drawing tools</li><li>All indicators, no cap</li><li>Bar replay</li><li>Desktop alerts</li><li>Saved layouts and themes</li><li>All data feeds and CSV import</li>
+    </ul>
+    <p class="freenote">Paid extras may come later. Everything on this list stays free.</p>
   </div>
 </section>
 
@@ -220,7 +232,7 @@
           <li><b>Change the look.</b> Colors, layouts and tools are yours.</li>
           <li><b>Built with AI agents.</b> Point your coding agent at it and ask.</li>
         </ul>
-        <div class="meta">Free and open source</div>
+        <div class="meta">Free app, open source (Apache 2.0)</div>
         <div class="row">
           <a class="btn blue" href="https://github.com/tobilobatrades-del/chartmason">Star on GitHub</a>
           <a class="ghost" style="margin:0" href="https://github.com/tobilobatrades-del/agent-guardrails">How I build with AI agents ↗</a>
@@ -233,7 +245,7 @@
 <section class="final">
   <div class="wrap">
     <h2>Your charts shouldn't need a subscription.</h2>
-    <p class="lead">ChartMason is free, open source and built by a trader. Get one email the day it's released.</p>
+    <p class="lead">The ChartMason app is free and open source, and everything in it stays free. Get one email the day it's released.</p>
     <form class="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email address" required>
       <button class="btn blue" type="submit">Email me at launch</button>
