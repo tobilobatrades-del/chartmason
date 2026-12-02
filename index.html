@@ -7,9 +7,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>ChartMason: free, open-source charting for traders</title>
-<meta name="description" content="ChartMason is a charting app built by a trader. 5-second bars from your own tick data, bar replay and four charts in sync. Free and open source on January 1, 2027.">
+<meta name="description" content="ChartMason is a charting app built by a trader. 5-second bars from your own tick data, bar replay and four charts in sync. Free and open source.">
 <meta property="og:title" content="ChartMason: free, open-source charting for traders">
-<meta property="og:description" content="5-second bars from your own tick data, bar replay and four charts in sync. Free and open source on January 1, 2027.">
+<meta property="og:description" content="5-second bars from your own tick data, bar replay and four charts in sync. Free and open source.">
 <meta property="og:image" content="https://chartmason.app/media/poster-4-charts.jpg">
 <meta property="og:url" content="https://chartmason.app/">
 <meta name="twitter:card" content="summary_large_image">
@@ -58,12 +58,6 @@
   .ghost:hover { color: var(--text); }
   .tiny { margin-top: 8px; color: var(--muted); font-size: 14px; }
 
-  .countdown { display: flex; justify-content: center; gap: 10px; margin: 0 auto 30px; }
-  .countdown div { min-width: 74px; padding: 10px 8px 8px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); }
-  .countdown b { display: block; font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
-  .countdown span { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-top: 2px; }
-  .launch-date { color: var(--muted); font-size: 14px; margin: -18px 0 26px; }
-  @media (max-width: 420px) { .countdown { gap: 6px; } .countdown div { min-width: 0; flex: 1; } .countdown b { font-size: 24px; } }
   /* Product frame */
   .frame { margin: 54px auto 0; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden;
            background: #000; box-shadow: 0 30px 80px -20px rgba(59,108,246,.18); }
@@ -148,11 +142,7 @@
 
   <div class="hero">
     <h1>The open&#8209;source charting app for traders.</h1>
-    <p class="sub">5-second bars from your own tick data, bar replay that never peeks ahead, and four charts in sync. Built by a trader. Free and open source on January 1, 2027.</p>
-    <div class="countdown" id="countdown" data-launch="2027-01-01T08:00:00-05:00" aria-label="Time until ChartMason is released">
-      <div><b data-u="d">--</b><span>days</span></div><div><b data-u="h">--</b><span>hours</span></div><div><b data-u="m">--</b><span>min</span></div><div><b data-u="s">--</b><span>sec</span></div>
-    </div>
-    <p class="launch-date" id="launch-date">Release: Friday, January 1, 2027, 8:00 AM ET</p>
+    <p class="sub">5-second bars from your own tick data, bar replay that never peeks ahead, and four charts in sync. Built by a trader. Free and open source.</p>
     <form class="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email address" required>
       <button class="btn blue" type="submit">Email me at launch</button>
@@ -218,8 +208,7 @@
     <div class="fork">
       <div class="term">
         <div class="bar"><i></i><i></i><i></i><span style="margin-left:8px">~/chartmason</span></div>
-<pre><span class="c"># available January 1, 2027</span>
-<span class="p">$</span> git clone https://github.com/tobilobatrades-del/chartmason
+<pre><span class="p">$</span> git clone https://github.com/tobilobatrades-del/chartmason
 <span class="p">$</span> cd chartmason
 <span class="p">$</span> npm install
 <span class="p">$</span> npm start
@@ -231,7 +220,7 @@
           <li><b>Change the look.</b> Colors, layouts and tools are yours.</li>
           <li><b>Built with AI agents.</b> Point your coding agent at it and ask.</li>
         </ul>
-        <div class="meta">Open source · January 1, 2027</div>
+        <div class="meta">Free and open source</div>
         <div class="row">
           <a class="btn blue" href="https://github.com/tobilobatrades-del/chartmason">Star on GitHub</a>
           <a class="ghost" style="margin:0" href="https://github.com/tobilobatrades-del/agent-guardrails">How I build with AI agents ↗</a>
@@ -261,23 +250,6 @@
     <div><a href="/blog/">Blog</a><a href="https://github.com/tobilobatrades-del/chartmason">GitHub</a><a href="https://x.com/Tobilobatrades">X</a></div>
   </div>
 </footer>
-<script>
-(function () {
-  var box = document.getElementById('countdown');
-  if (!box) return;
-  var end = new Date(box.getAttribute('data-launch')).getTime();
-  function pad(n) { return n < 10 ? '0' + n : String(n); }
-  function tick() {
-    var left = Math.max(0, end - Date.now());
-    var s = Math.floor(left / 1000);
-    var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
-    for (var k in v) box.querySelector('[data-u="' + k + '"]').textContent = k === 'd' ? v[k] : pad(v[k]);
-    if (left === 0) { document.getElementById('launch-date').textContent = 'ChartMason is out. Get it on GitHub.'; clearInterval(timer); }
-  }
-  tick();
-  var timer = setInterval(tick, 1000);
-})();
-</script>
 <script data-goatcounter="https://chartmason.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
