@@ -7,9 +7,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>ChartMason: charting for traders, built by a trader</title>
-<meta name="description" content="ChartMason is a charting app built by a trader. 5-second bars from your own tick data, bar replay and four charts in sync. The app is free.">
+<meta name="description" content="ChartMason is a charting app built by a trader. 5-second bars from your own tick data, bar replay and four charts in sync. The app is free. Out January 1, 2027.">
 <meta property="og:title" content="ChartMason: charting for traders, built by a trader">
-<meta property="og:description" content="5-second bars from your own tick data, bar replay and four charts in sync. The app is free.">
+<meta property="og:description" content="5-second bars from your own tick data, bar replay and four charts in sync. The app is free. Out January 1, 2027.">
 <meta property="og:image" content="https://chartmason.app/media/poster-4-charts.jpg">
 <meta property="og:url" content="https://chartmason.app/">
 <meta name="twitter:card" content="summary_large_image">
@@ -57,6 +57,13 @@
   .ghost { display: inline-block; margin-top: 16px; color: var(--muted); font-size: 14px; text-decoration: none; }
   .ghost:hover { color: var(--text); }
   .tiny { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+  .countdown { display: flex; justify-content: center; gap: 10px; margin: 0 auto 30px; }
+  .countdown div { min-width: 74px; padding: 10px 8px 8px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); }
+  .countdown b { display: block; font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+  .countdown span { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-top: 2px; }
+  .launch-date { color: var(--muted); font-size: 14px; margin: -18px 0 26px; }
+  @media (max-width: 420px) { .countdown { gap: 6px; } .countdown div { min-width: 0; flex: 1; } .countdown b { font-size: 24px; } }
 
   /* Product frame */
   .frame { margin: 54px auto 0; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden;
@@ -145,6 +152,10 @@
   <div class="hero">
     <h1>Charting for traders, built by a trader.</h1>
     <p class="sub">The ChartMason app is free, with no account and no limits on charts, drawings, indicators, replay or data feeds.</p>
+    <div class="countdown" id="countdown" data-launch="2027-01-01T08:00:00-05:00" aria-label="Time until ChartMason is released">
+      <div><b data-u="d">--</b><span>days</span></div><div><b data-u="h">--</b><span>hours</span></div><div><b data-u="m">--</b><span>min</span></div><div><b data-u="s">--</b><span>sec</span></div>
+    </div>
+    <p class="launch-date" id="launch-date">Release: Friday, January 1, 2027, 8:00 AM ET</p>
     <form class="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email address" required>
       <button class="btn blue" type="submit">Email me at launch</button>
@@ -258,6 +269,23 @@
     <div><a href="/blog/">Blog</a><a href="https://github.com/tobilobatrades-del/chartmason">GitHub</a><a href="https://x.com/Tobilobatrades">X</a></div>
   </div>
 </footer>
+<script>
+(function () {
+  var box = document.getElementById('countdown');
+  if (!box) return;
+  var end = new Date(box.getAttribute('data-launch')).getTime();
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function tick() {
+    var left = Math.max(0, end - Date.now());
+    var s = Math.floor(left / 1000);
+    var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+    for (var k in v) box.querySelector('[data-u="' + k + '"]').textContent = k === 'd' ? v[k] : pad(v[k]);
+    if (left === 0) { document.getElementById('launch-date').textContent = 'ChartMason is out.'; clearInterval(timer); }
+  }
+  var timer = setInterval(tick, 1000);
+  tick();
+})();
+</script>
 <script data-goatcounter="https://chartmason.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
