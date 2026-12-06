@@ -4,29 +4,27 @@
 
 ChartMason is the charting app I built for my own trading, and the one I use every day. **Star this repo and choose Watch → Custom → Releases** to get notified on launch day, or get one email by signing up at [chartmason.app](https://chartmason.app).
 
-![ChartMason replaying the NQ New York open on 5-second bars](media/replay-5s.gif)
+![Four ChartMason charts replaying the Nov 18 open in sync](media/replay-4-charts.gif)
 
-*The NQ New York open on Nov 18, 2026, replayed on 5-second bars.*
+*Four charts replaying the NQ, ES, MNQ and MES New York open on Nov 18, 2026, in step.*
 
 ## What it does
 
-- **Charts down to 5 seconds**, built from raw tick data, up to daily and weekly
-- **Bar replay** as fine as 5 seconds that never shows a bar from the future, not even inside indicators
+- **Charts** from 1 minute up to daily, weekly and monthly
+- **Bar replay** that never shows a bar from the future, not even inside indicators
 - **Up to four charts in sync** (symbol, timeframe, crosshair, time range)
 - **Drawing tools:** trend lines, Fibonacci, rectangles, and long and short positions with risk/reward
 - **Alerts** on price, indicators and economic news, on your desktop
 
-Every feature listed above stays free.
-
-![Four ChartMason charts replaying the Nov 18 open in sync](media/replay-4-charts.gif)
+All of these are in the free app.
 
 ## Two ways to get your prices
 
-- **Live from your broker:** sign in with your own account (TradeStation, Schwab, Interactive Brokers, OANDA, Alpaca and more) and your charts update live.
-- **Live crypto, no account:** Coinbase, Kraken, Binance and more.
+- **Live from your broker:** sign in with your own account (TradeStation, Schwab, Interactive Brokers, OANDA and more) and your charts update live.
+- **Live crypto, no exchange account:** Binance and Binance.US today.
 - **Your own files:** import price history you already have as CSV.
 
-ChartMason never sells you a data feed, and it runs on your own computer.
+ChartMason does not sell data feeds, and it runs on your own computer.
 
 ## Roadmap
 
@@ -41,4 +39,4 @@ I'm [Tobi Sanni](https://x.com/Tobilobatrades), a trader and AI developer. I bui
 
 ---
 
-For charting only, not trading advice.
+For charting only, not trading advice. [Privacy policy](https://chartmason.app/privacy.html)

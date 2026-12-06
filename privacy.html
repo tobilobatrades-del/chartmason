@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Privacy policy - ChartMason</title>
+<meta name="description" content="What the ChartMason app and chartmason.app collect, why, how long it is kept, and how to ask us to delete it.">
+<style>
+:root {
+  --bg: #050608; --panel: #0c0d10; --panel-2: #121419; --line: #1c1f26; --line-2: #2a2e37;
+  --text: #f5f5f7; --grey: #8e8e99; --muted: #b4b4bd; --blue: #3b6cf6; --blue-hi: #5482ff;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; }
+.logo { width: 22px; height: 22px; border-radius: 6px; background: var(--text); color: #000; display: grid;
+  place-items: center; font-size: 10px; font-weight: 800; }
+.nav nav { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 10px;
+  font-size: 13.5px; font-weight: 600; border: 1px solid var(--blue); background: var(--blue); color: #fff; }
+
+.doc { max-width: 720px; margin: 0 auto; padding: 72px 0 110px; }
+.label { font-family: var(--mono); font-size: 13px; color: var(--grey); margin: 0 0 14px; }
+h1 { font-size: clamp(36px, 5.6vw, 56px); line-height: 1.05; font-weight: 600; letter-spacing: -1.2px; margin: 0 0 18px; }
+.lead { color: var(--muted); font-size: 18px; margin: 0 0 10px; }
+.updated { color: var(--grey); font-size: 14px; margin: 0 0 40px; }
+
+.short { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 22px 24px; margin: 0 0 56px; }
+.short b { display: block; font-size: 15px; margin-bottom: 10px; }
+.short ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); }
+.short li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-hi); margin: 0 12px 2px 0; }
+
+h2 { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -.5px; margin: 56px 0 6px; padding-top: 28px; border-top: 1px solid var(--line); }
+h2 small { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--blue-hi); font-weight: 500; letter-spacing: 0; margin-bottom: 8px; }
+h3 { font-size: 18px; font-weight: 600; margin: 30px 0 8px; }
+p, li { color: var(--muted); }
+.doc p { margin: 0 0 14px; }
+.doc ul { margin: 0 0 14px; padding-left: 20px; }
+.doc li { margin-bottom: 6px; }
+.doc strong { color: var(--text); font-weight: 600; }
+.doc a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.doc a:hover { text-decoration-color: var(--blue-hi); }
+dl { display: grid; grid-template-columns: 130px 1fr; gap: 0; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+dt, dd { margin: 0; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 15px; }
+dt { color: var(--text); font-weight: 600; background: var(--panel); }
+dd { color: var(--muted); }
+dt:first-of-type, dt:first-of-type + dd { border-top: 0; }
+
+footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--grey); font-size: 14px; }
+.fcols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
+.fcols h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 0 0 12px; }
+.fcols a { display: block; margin-bottom: 8px; }
+.nav nav a:hover, footer a:hover { color: var(--text); }
+
+@media (max-width: 760px) {
+  .fcols { grid-template-columns: 1fr; }
+  .nav nav a.hide { display: none; }
+  .doc { padding: 44px 0 80px; }
+  dl { grid-template-columns: 1fr; }
+  dd { border-top: 0; padding-top: 0; }
+  dt { background: none; padding-bottom: 4px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="/"><span class="logo">CM</span>ChartMason</a>
+    <nav>
+      <a class="hide" href="/blog/">Blog</a>
+      <a class="hide" href="https://x.com/iamTobiSanni">X</a>
+      <a class="hide" href="https://github.com/tobilobatrades-del/chartmason">GitHub</a>
+      <a class="btn" href="/#signup">Email me at launch</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <p class="label">Privacy</p>
+    <h1>Privacy policy</h1>
+    <p class="lead">What the ChartMason app and this website (chartmason.app) collect, why, how long we keep it, and how to ask us to delete it.</p>
+    <p class="updated">Last updated: December 5, 2026</p>
+
+    <div class="short">
+      <b>The short version</b>
+      <ul>
+        <li>The app keeps your charts, settings and broker keys on your own computer. We do not get them.</li>
+        <li>No ads. We do not sell your information or share it for ads.</li>
+        <li>This website keeps only the email address you choose to give us, and counts visits without cookies.</li>
+      </ul>
+    </div>
+
+    <p>"ChartMason", "we" and "us" mean ChartMason LLC, which decides how this information is used (in EU and UK law, the "controller"). Questions: <a href="mailto:privacy@chartmason.app">privacy@chartmason.app</a>.</p>
+
+    <h2><small>Part 1</small>The app</h2>
+
+    <h3>What stays on your computer</h3>
+    <p>Everything you make in the app is saved on your computer only: your price bars, symbols, layouts, settings, drawings and alerts. We never receive it. If you delete the app and its data folder, it is gone.</p>
+
+    <h3>Your broker and data-feed keys</h3>
+    <p>If you turn on a data feed from your own broker, you give the app your key or sign-in for it. The app:</p>
+    <ul>
+      <li>keeps it in your computer's own protected store (on Windows, the protection Windows gives each user; on a Mac, your Keychain), not in a plain file;</li>
+      <li>sends it only to that broker or feed, to get prices.</li>
+    </ul>
+    <p>We never see your keys. The app uses them to read prices. It has no way to place an order.</p>
+
+    <h3>What the app sends over the internet</h3>
+    <p>The app connects only to:</p>
+    <ul>
+      <li><strong>The data feeds you turn on.</strong> Each one gets the requests it needs to send you prices. That company's own privacy policy covers what it does with them.</li>
+      <li><strong>The update check.</strong> When it starts and every few hours, the app asks chartmason.app whether a new version is out. If one is, it downloads it from ChartMason's own download page on GitHub, checks it against our digital signature, and installs it only when you choose to restart. The check sends nothing about you or your charts.</li>
+    </ul>
+    <p>Like any request on the internet, each of these lets the other side see your computer's internet (IP) address.</p>
+    <p>The app sends no usage statistics, no tracking and no crash reports in the background. News lines on the chart come from a calendar file you choose yourself.</p>
+
+    <h3>Bug reports</h3>
+    <p>If you report a problem, the app writes an email to bugs@chartmason.app in <strong>your own email app</strong>, without your keys, account details, file paths or prices. You see exactly what is in it, and nothing is sent unless you press Send. If you send it, we get your email address and the message. We use them only to look into the problem and reply to you, and we delete them up to 12 months after the problem is closed.</p>
+
+    <h2><small>Part 2</small>This website</h2>
+
+    <h3>Email sign-up for launch news</h3>
+    <dl>
+      <dt>What</dt><dd>The email address you type in the sign-up box.</dd>
+      <dt>Why</dt><dd>To send you news about the ChartMason release and new versions. Nothing else.</dd>
+      <dt>Who keeps it</dt><dd>Kit (kit.com), the email service we use to keep the list and send the emails. Kit works for us under a data processing agreement and keeps the data in the United States. Kit also notes when and from where you signed up, and may record whether an email was opened or a link clicked.</dd>
+      <dt>Legal basis</dt><dd>Your consent. You can take it back at any time with the unsubscribe link in every email, or by writing to us.</dd>
+      <dt>How long</dt><dd>Until you unsubscribe or ask us to delete it, or until we stop sending launch news, whichever comes first.</dd>
+    </dl>
+
+    <h3>Counting visits</h3>
+    <p>We count visits with GoatCounter (goatcounter.com). It sets no cookies and stores nothing in your browser. It does not store your IP address. It records which page was opened, which site sent you, your browser and system type, screen width, language and country (worked out from your IP address, which is not kept). We see only totals, and use them to learn which pages help people.</p>
+
+    <h3>Hosting</h3>
+    <p>The website and the app downloads are hosted by GitHub. Like most hosts, GitHub may keep standard records of requests (such as IP address and time) to keep the service running and safe, under its own privacy statement.</p>
+
+    <h2><small>Part 3</small>Your rights</h2>
+    <p>Wherever you live, you can ask us to:</p>
+    <ul>
+      <li>tell you what information we have about you;</li>
+      <li>correct it;</li>
+      <li>delete it;</li>
+      <li>stop using it, or stop sending you emails.</li>
+    </ul>
+    <p>If you are in the EU or UK, you have these rights by law. You may also ask for a copy of your data to take elsewhere, and complain to your country's data protection authority.</p>
+    <p><strong>How to ask:</strong> write to <a href="mailto:privacy@chartmason.app">privacy@chartmason.app</a>. We answer within one month.</p>
+    <p>The app's data is only on your computer, so we cannot see, copy or delete it for you. You control it and can delete it at any time.</p>
+
+    <h2><small>Part 4</small>Other points</h2>
+    <ul>
+      <li><strong>Children:</strong> ChartMason is not meant for children, and we do not knowingly collect information from them.</li>
+      <li><strong>Security:</strong> the little we hold (the email list and bug-report emails) is behind passwords and shared with no one but the services named above.</li>
+      <li><strong>Changes:</strong> if we change this policy, we update the date at the top. If a change matters, we say so on this website and, for people on the email list, by email.</li>
+    </ul>
+
+    <h2><small>Contact</small>Questions</h2>
+    <p>ChartMason LLC, <a href="mailto:privacy@chartmason.app">privacy@chartmason.app</a>.</p>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap fcols">
+    <div><a class="brand" href="/" style="margin-bottom:14px"><span class="logo">CM</span>ChartMason</a>
+      <p style="margin:0">&copy; 2026 ChartMason LLC.<br>For charting only, not trading advice.</p></div>
+    <div><h4>Product</h4><a href="/#signup">Email me at launch</a></div>
+    <div><h4>Company</h4><a href="/blog/">Blog</a><a href="https://github.com/tobilobatrades-del/chartmason">GitHub</a><a href="https://x.com/iamTobiSanni">X</a><a href="/privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<script data-goatcounter="https://chartmason.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
