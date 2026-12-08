@@ -1,0 +1,4 @@
+{
+  "signed": "{\"app\":\"ChartMason\",\"kind\":\"desktop\",\"version\":\"1.0.0\",\"notes\":\"This is the first public release of ChartMason, a free charting app for traders.\",\"files\":{\"windows-x64\":{\"url\":\"https://github.com/tobilobatrades-del/chartmason-downloads/releases/download/v1.0.0/ChartMason-Setup-1.0.0.exe\",\"size\":105180280,\"sha256\":\"8d9baf6504d99dcf3352d44136fd735fba11c521ff71554c80476c06b22caeed\",\"sha512\":\"c7h3xnqfVHNVnQzVuCdP1U+MAYjzdpDxpWUu//Oea38wY+r6GxS2zOtsQvLf7YizkUCELAq8RFVE4YRFO8Kisw==\"}}}",
+  "signature": "fRxH66PeZAFxuZbfIs8+mCXJSlabd46jhf0jEARnFWJyoNx4ljMrrRoF1hv3WEKaphsD/DQ4keP/X+pl6hkVBQ=="
+}
