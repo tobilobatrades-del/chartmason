@@ -140,6 +140,33 @@ button.btn { cursor: pointer; font-family: inherit; }
 .nav nav a:hover, footer a:hover { color: var(--text); }
 @media (max-width: 420px) { .countdown { gap: 6px; } .countdown div { min-width: 0; flex: 1; } .countdown b { font-size: 22px; } }
 </style>
+<!-- i18n:head -->
+<link rel="alternate" hreflang="en" href="https://chartmason.app/">
+<link rel="alternate" hreflang="es" href="https://chartmason.app/es/">
+<link rel="alternate" hreflang="x-default" href="https://chartmason.app/">
+<style>
+/* The language picker on chartmason.app (docs/design/I18N_SITE.md): a globe, the language name and an arrow; the
+   list is a dark panel with a 1px border and 12px corners, a check mark on the current language. No framework. */
+.cm-lang { position: relative; display: inline-flex; font: 14px/1.2 -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif; }
+.cm-lang-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px;
+  background: none; color: var(--cm-lang-btn, #b4b4bd); font: inherit; cursor: pointer; white-space: nowrap; }
+.cm-lang-btn:hover, .cm-lang-btn[aria-expanded="true"] { color: var(--cm-lang-text, #f5f5f7); }
+.cm-lang-btn:focus-visible, .cm-lang-list a:focus-visible { outline: 2px solid var(--cm-lang-accent, #3b6cf6); outline-offset: 1px; }
+.cm-lang-btn svg { flex: none; }
+.cm-lang-btn .cm-lang-arrow { opacity: .8; transition: transform .15s; }
+.cm-lang-btn[aria-expanded="true"] .cm-lang-arrow { transform: rotate(180deg); }
+.cm-lang-list { position: absolute; top: calc(100% + 6px); right: 0; z-index: 50; min-width: 220px; max-width: calc(100vw - 32px); margin: 0; padding: 6px;
+  list-style: none; background: var(--cm-lang-panel, #0c0d10); border: 1px solid var(--cm-lang-line, #2a2e37); border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .55); }
+.cm-lang-list[hidden] { display: none; }
+.cm-lang-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 36px; padding: 0 10px; border-radius: 8px;
+  color: var(--cm-lang-muted, #b4b4bd); text-decoration: none; }
+.cm-lang-list a:hover, .cm-lang-list a:focus-visible { background: var(--cm-lang-hover, #121419); color: var(--cm-lang-text, #f5f5f7); text-decoration: none; }
+.cm-lang-list a[aria-current] { color: var(--cm-lang-text, #f5f5f7); }
+.cm-lang-list .cm-lang-check { color: var(--cm-lang-text, #f5f5f7); }
+@media (max-width: 560px) { .cm-lang-btn .cm-lang-name { display: none; } .cm-lang-btn { padding: 0 6px; } }
+</style>
+<!-- /i18n:head -->
 </head>
 <body>
 
@@ -152,6 +179,7 @@ button.btn { cursor: pointer; font-family: inherit; }
       <a href="/docs/">Docs</a>
       <a class="hide" href="/blog/">Blog</a>
       <a class="hide" href="https://x.com/iamTobiSanni">X</a>
+      <!-- i18n:picker --><div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="Language: English"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">English</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="/" hreflang="en" lang="en" aria-current="true"><span>English</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li></ul></div><!-- /i18n:picker -->
       <a class="btn blue sm" href="#signup">Email me at launch</a>
     </nav>
   </header>
@@ -332,5 +360,48 @@ function all() { document.querySelectorAll('[data-dots]').forEach(function (el) 
 window.addEventListener('load', all); window.addEventListener('resize', all);
 </script>
 <script data-goatcounter="https://chartmason.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- i18n:script --><script>
+// The language picker on chartmason.app (docs/design/I18N_SITE.md). The list holds plain links to the same page in each
+// language; this script only opens and closes it. Click or Enter opens it; arrow keys, Home and End move through it;
+// Escape closes it and returns to the button; a click outside or Tab away closes it.
+(function () {
+  'use strict';
+  var roots = document.querySelectorAll('[data-cm-lang]');
+  Array.prototype.forEach.call(roots, function (root) {
+    var btn = root.querySelector('.cm-lang-btn'), list = root.querySelector('.cm-lang-list');
+    if (!btn || !list) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('a')); };
+    var isOpen = function () { return !list.hidden; };
+    function open(focus) {
+      list.hidden = false; btn.setAttribute('aria-expanded', 'true');
+      if (focus) { var cur = list.querySelector('a[aria-current]') || links()[0]; if (cur) cur.focus(); }
+    }
+    function close(back) {
+      if (!isOpen()) return;
+      list.hidden = true; btn.setAttribute('aria-expanded', 'false');
+      if (back) btn.focus();
+    }
+    // a click from the keyboard (Enter or Space: detail 0) moves into the list; a mouse click only opens it
+    btn.addEventListener('click', function (ev) { if (isOpen()) close(false); else open(ev.detail === 0); });
+    btn.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); open(true); }
+    });
+    list.addEventListener('keydown', function (ev) {
+      var a = links(), i = a.indexOf(document.activeElement), n = a.length, to = -1;
+      if (ev.key === 'ArrowDown') to = (i + 1) % n;
+      else if (ev.key === 'ArrowUp') to = (i - 1 + n) % n;
+      else if (ev.key === 'Home') to = 0;
+      else if (ev.key === 'End') to = n - 1;
+      if (to >= 0) { ev.preventDefault(); a[to].focus(); }
+    });
+    // Escape is caught before the page's own Escape handlers (the docs search and menu), so it closes only this list
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && isOpen()) { ev.stopPropagation(); ev.preventDefault(); close(true); }
+    }, true);
+    document.addEventListener('click', function (ev) { if (!root.contains(ev.target)) close(false); });
+    root.addEventListener('focusout', function (ev) { if (ev.relatedTarget && !root.contains(ev.relatedTarget)) close(false); });
+  });
+})();
+</script><!-- /i18n:script -->
 </body>
 </html>

@@ -1,0 +1,20 @@
+/* The language picker on chartmason.app (docs/design/I18N_SITE.md): a globe, the language name and an arrow; the
+   list is a dark panel with a 1px border and 12px corners, a check mark on the current language. No framework. */
+.cm-lang { position: relative; display: inline-flex; font: 14px/1.2 -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif; }
+.cm-lang-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px;
+  background: none; color: var(--cm-lang-btn, #b4b4bd); font: inherit; cursor: pointer; white-space: nowrap; }
+.cm-lang-btn:hover, .cm-lang-btn[aria-expanded="true"] { color: var(--cm-lang-text, #f5f5f7); }
+.cm-lang-btn:focus-visible, .cm-lang-list a:focus-visible { outline: 2px solid var(--cm-lang-accent, #3b6cf6); outline-offset: 1px; }
+.cm-lang-btn svg { flex: none; }
+.cm-lang-btn .cm-lang-arrow { opacity: .8; transition: transform .15s; }
+.cm-lang-btn[aria-expanded="true"] .cm-lang-arrow { transform: rotate(180deg); }
+.cm-lang-list { position: absolute; top: calc(100% + 6px); right: 0; z-index: 50; min-width: 220px; max-width: calc(100vw - 32px); margin: 0; padding: 6px;
+  list-style: none; background: var(--cm-lang-panel, #0c0d10); border: 1px solid var(--cm-lang-line, #2a2e37); border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .55); }
+.cm-lang-list[hidden] { display: none; }
+.cm-lang-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 36px; padding: 0 10px; border-radius: 8px;
+  color: var(--cm-lang-muted, #b4b4bd); text-decoration: none; }
+.cm-lang-list a:hover, .cm-lang-list a:focus-visible { background: var(--cm-lang-hover, #121419); color: var(--cm-lang-text, #f5f5f7); text-decoration: none; }
+.cm-lang-list a[aria-current] { color: var(--cm-lang-text, #f5f5f7); }
+.cm-lang-list .cm-lang-check { color: var(--cm-lang-text, #f5f5f7); }
+@media (max-width: 560px) { .cm-lang-btn .cm-lang-name { display: none; } .cm-lang-btn { padding: 0 6px; } }

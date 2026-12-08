@@ -63,6 +63,9 @@ kbd { font: 11px/1 var(--font); color: var(--muted); border: 1px solid var(--lin
 .icon-btn:hover { background: var(--hover); color: var(--strong); }
 .icon-btn svg { width: 19px; height: 19px; }
 .menu-btn { display: none; margin-left: -8px; }
+/* the language picker (tools/site_i18n/picker.css) in the guide's own colours, light or dark */
+.topbar .cm-lang { --cm-lang-panel: var(--raised); --cm-lang-line: var(--line-2); --cm-lang-text: var(--strong); --cm-lang-muted: var(--text);
+  --cm-lang-hover: var(--hover); --cm-lang-btn: var(--muted); --cm-lang-accent: var(--accent); font-size: 13px; }
 .theme-btn .i-moon { display: none; }
 :root[data-theme="light"] .theme-btn .i-sun { display: none; }
 :root[data-theme="light"] .theme-btn .i-moon { display: block; }

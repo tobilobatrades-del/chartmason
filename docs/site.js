@@ -39,6 +39,8 @@
   window.CMDocsSearch = api;
 
   const root = document.documentElement;
+  // a translated guide's own words (search-index.js sets window.CM_DOCS_UI on pages that are not in English)
+  const T = Object.assign({ noResults: 'No page mentions “{q}”.', fullSize: 'Open the picture full size' }, window.CM_DOCS_UI || {});
   const $ = s => document.querySelector(s);
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window */ } } };
 
@@ -67,7 +69,7 @@
 
   // pictures open full size in a new tab
   for (const img of document.querySelectorAll('article figure img')) {
-    const a = document.createElement('a'); a.href = img.getAttribute('src'); a.target = '_blank'; a.rel = 'noopener'; a.title = 'Open the picture full size';
+    const a = document.createElement('a'); a.href = img.getAttribute('src'); a.target = '_blank'; a.rel = 'noopener'; a.title = T.fullSize;
     img.replaceWith(a); a.appendChild(img);
   }
 
@@ -96,7 +98,7 @@
     shown = q ? find(INDEX, q) : [];
     sel = 0;
     if (!q) { list.innerHTML = ''; return; }
-    if (!shown.length) { list.innerHTML = `<li class="search-empty">No page mentions “${esc(q)}”.</li>`; return; }
+    if (!shown.length) { list.innerHTML = `<li class="search-empty">${esc(T.noResults).replace('{q}', esc(q))}</li>`; return; }
     list.innerHTML = shown.map((e, k) => `<li role="option"${k === 0 ? ' class="sel" aria-selected="true"' : ''}><a href="${esc(e.u)}"><div class="sr-title">${e.h ? `${highlight(e.h, qs)} <span class="sr-page">· ${esc(e.t)}</span>` : highlight(e.t, qs)}</div><div class="sr-text">${highlight(snippet(e.x, qs), qs)}</div></a></li>`).join('');
   }
   const move = d => {
