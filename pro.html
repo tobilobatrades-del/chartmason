@@ -30,6 +30,8 @@ a { color: inherit; text-decoration: none; }
 /* nav */
 .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; }
+.brand .wm-a { font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.brand .wm-b { font-size: 17px; font-weight: 500; color: #a3a3a3; letter-spacing: -0.01em; margin-left: -9px; }
 .logo { width: 22px; height: 22px; border-radius: 6px; background: var(--text); color: #000; display: grid;
   place-items: center; font-size: 10px; font-weight: 800; }
 .nav nav { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
@@ -179,10 +181,10 @@ button.btn { cursor: pointer; font-family: inherit; }
 </style>
 <!-- /i18n:head -->
 </head><body>
-<div class="bar"><b>Free release: Friday, December 11.</b> <a href="/#signup">Get one email when it's out &rarr;</a></div>
+<div class="bar"><b>Free release: Friday, December 11.</b> <a href="#list">Pro is coming soon &rarr;</a></div>
 <div class="wrap">
   <header class="nav">
-    <a class="brand" href="/"><span class="logo">CM</span>ChartMason</a>
+    <a class="brand" href="/"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
     <nav><a href="/docs/">Docs</a><a class="hide" href="/blog/">Blog</a><a class="hide" href="https://x.com/iamTobiSanni">X</a>
       <!-- i18n:picker --><div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="Language: English"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">English</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="/pro.html" hreflang="en" lang="en" aria-current="true"><span>English</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/es/pro.html" hreflang="es" lang="es"><span>Español</span></a></li></ul></div><!-- /i18n:picker -->
       <a class="btn blue sm" href="#list">Join the Pro list</a></nav>
@@ -195,7 +197,7 @@ button.btn { cursor: pointer; font-family: inherit; }
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email address" required>
       <label for="want">Which Pro feature do you want most?</label>
       <select id="want" name="tags[]" required><option value="">Choose one</option><option value="27011283">Practice mode</option><option value="27011284">Backtesting sessions</option><option value="27011285">Journal and trade review</option><option value="27011287">AI indicator builder</option><option value="27011288">All your accounts in one view</option><option value="27011289">Risk guard</option><option value="27011290">Playbook and prop-firm mode</option><option value="27011291">Live trading</option></select>
-      <button class="btn blue" type="submit" style="justify-content:center">Join the Pro waiting list</button>
+      <button class="btn blue" type="submit" style="justify-content:center">Email me when Pro is out</button>
     </form>
     <div class="tiny" id="ok">One email when Pro is ready, and maybe one question before then. No spam. <a href="/privacy.html">Privacy policy</a>.</div>
   </div>
@@ -225,9 +227,9 @@ button.btn { cursor: pointer; font-family: inherit; }
   </div>
 </section>
 <footer><div class="wrap fcols">
-  <div><a class="brand" href="/" style="margin-bottom:14px"><span class="logo">CM</span>ChartMason</a>
+  <div><a class="brand" href="/" style="margin-bottom:14px"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
     <p style="margin:0">&copy; 2026 ChartMason LLC.<br>For charting only, not trading advice.</p></div>
-  <div><h4>Product</h4><a href="/#signup">Email me at launch</a><a href="/pro.html">Pro waiting list</a></div>
+  <div><h4>Product</h4><a href="/pro.html">Pro waiting list</a></div>
   <div><h4>Company</h4><a href="/blog/">Blog</a><a href="https://x.com/iamTobiSanni">X</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
 </div></footer>
 <script data-goatcounter="https://chartmason.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

@@ -29,7 +29,9 @@
 
   .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
   .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; text-decoration: none; }
-  .logo { width: 22px; height: 22px; border-radius: 6px; background: var(--text); color: #000; display: grid;
+  .brand .wm-a { font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.brand .wm-b { font-size: 17px; font-weight: 500; color: #a3a3a3; letter-spacing: -0.01em; margin-left: -9px; }
+.logo { width: 22px; height: 22px; border-radius: 6px; background: var(--text); color: #000; display: grid;
           place-items: center; font-size: 10px; font-weight: 800; letter-spacing: -.3px; }
   .nav nav { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--muted); }
   .nav nav a { text-decoration: none; }
@@ -92,7 +94,7 @@
 <body>
 <div class="wrap">
   <header class="nav">
-    <a class="brand" href="/"><span class="logo">CM</span>ChartMason</a>
+    <a class="brand" href="/"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
     <nav>
       <a href="/docs/">Docs</a>
       <a href="/blog/" aria-current="page">Blog</a>
@@ -104,7 +106,7 @@
     <div class="head">
       <p class="kicker">Blog</p>
       <h1>Notes from building ChartMason.</h1>
-      <p class="lead">Short, practical notes on charting, the app, and how traders use it. A new post every Wednesday.</p>
+      <p class="lead">Short, practical notes on charting, the app, and how to use it for trading. A new post every Wednesday.</p>
     </div>
 
     <!-- POSTS: newest first. Each post is one <li class="post"> inside <ol class="posts">. Remove the .empty box when the first post goes up. -->
@@ -122,12 +124,12 @@
 
     <div class="cta">
       <h3>The ChartMason app is free. Out Friday, December 11.</h3>
-      <p>Get one email the day it's released. No spam.</p>
+      <p>ChartMason Pro is coming soon. Get one email when it's ready. No spam.</p>
       <form class="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
         <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email address" required>
-        <button class="btn" type="submit">Email me at launch</button>
+        <button class="btn" type="submit">Email me when Pro is out</button>
       </form>
-      <div class="tiny">Your email is used only for launch news: <a href="/privacy.html">privacy policy</a>.</div>
+      <div class="tiny">Your email is used only for Pro news: <a href="/privacy.html">privacy policy</a>.</div>
     </div>
   </main>
 </div>
