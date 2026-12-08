@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Terms of use - ChartMason</title>
+<meta name="description" content="The rules for using the ChartMason app and chartmason.app: what you may do, what you may not, and the limits on what we promise.">
+<style>
+:root {
+  --bg: #050608; --panel: #0c0d10; --panel-2: #121419; --line: #1c1f26; --line-2: #2a2e37;
+  --text: #f5f5f7; --grey: #8e8e99; --muted: #b4b4bd; --blue: #3b6cf6; --blue-hi: #5482ff;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; }
+.logo { width: 22px; height: 22px; border-radius: 6px; background: var(--text); color: #000; display: grid;
+  place-items: center; font-size: 10px; font-weight: 800; }
+.nav nav { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 10px;
+  font-size: 13.5px; font-weight: 600; border: 1px solid var(--blue); background: var(--blue); color: #fff; }
+
+.doc { max-width: 720px; margin: 0 auto; padding: 72px 0 110px; }
+.label { font-family: var(--mono); font-size: 13px; color: var(--grey); margin: 0 0 14px; }
+h1 { font-size: clamp(36px, 5.6vw, 56px); line-height: 1.05; font-weight: 600; letter-spacing: -1.2px; margin: 0 0 18px; }
+.lead { color: var(--muted); font-size: 18px; margin: 0 0 10px; }
+.updated { color: var(--grey); font-size: 14px; margin: 0 0 40px; }
+
+.short { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 22px 24px; margin: 0 0 56px; }
+.short b { display: block; font-size: 15px; margin-bottom: 10px; }
+.short ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); }
+.short li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-hi); margin: 0 12px 2px 0; }
+
+h2 { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -.5px; margin: 56px 0 6px; padding-top: 28px; border-top: 1px solid var(--line); }
+h2 small { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--blue-hi); font-weight: 500; letter-spacing: 0; margin-bottom: 8px; }
+h3 { font-size: 18px; font-weight: 600; margin: 30px 0 8px; }
+p, li { color: var(--muted); }
+.doc p { margin: 0 0 14px; }
+.doc ul { margin: 0 0 14px; padding-left: 20px; }
+.doc li { margin-bottom: 6px; }
+.doc strong { color: var(--text); font-weight: 600; }
+.doc a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.doc a:hover { text-decoration-color: var(--blue-hi); }
+dl { display: grid; grid-template-columns: 130px 1fr; gap: 0; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+dt, dd { margin: 0; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 15px; }
+dt { color: var(--text); font-weight: 600; background: var(--panel); }
+dd { color: var(--muted); }
+dt:first-of-type, dt:first-of-type + dd { border-top: 0; }
+
+footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--grey); font-size: 14px; }
+.fcols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
+.fcols h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 0 0 12px; }
+.fcols a { display: block; margin-bottom: 8px; }
+.nav nav a:hover, footer a:hover { color: var(--text); }
+
+@media (max-width: 760px) {
+  .fcols { grid-template-columns: 1fr; }
+  .nav nav a.hide { display: none; }
+  .doc { padding: 44px 0 80px; }
+  dl { grid-template-columns: 1fr; }
+  dd { border-top: 0; padding-top: 0; }
+  dt { background: none; padding-bottom: 4px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="/"><span class="logo">CM</span>ChartMason</a>
+    <nav>
+      <a class="hide" href="/blog/">Blog</a>
+      <a class="hide" href="https://x.com/iamTobiSanni">X</a>
+      <a class="hide" href="https://github.com/tobilobatrades-del/chartmason">GitHub</a>
+      <a class="btn" href="/#signup">Email me at launch</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <p class="label">Terms</p>
+    <h1>Terms of use</h1>
+    <p class="lead">The rules for using the ChartMason app and this website (chartmason.app). By installing or using ChartMason you agree to them. If you do not agree, do not use it.</p>
+    <p class="updated">Last updated: December 7, 2026</p>
+
+    <div class="short">
+      <b>The short version</b>
+      <ul>
+        <li>ChartMason is free to use for your own trading and study.</li>
+        <li>It draws charts and alerts. It cannot place an order, and it is not trading advice.</li>
+        <li>Your data stays on your computer. Your broker's own rules and fees still apply to you.</li>
+        <li>Do not sell it, share the download, or copy its code.</li>
+      </ul>
+    </div>
+
+    <p>ChartMason LLC, a Maryland limited liability company and the maker of the app, gives you these terms. "ChartMason" in these terms means ChartMason LLC. The app shows the same terms with an "I agree" button the first time you start it.</p>
+
+    <h2><small>Part 1</small>Using the app</h2>
+
+    <h3>What you may do</h3>
+    <ul>
+      <li>Download and use ChartMason free for your own trading and study, including as a professional or funded-account trader.</li>
+      <li>Install it on the computers you use and keep copies for your own backup.</li>
+    </ul>
+
+    <h3>What you may not do</h3>
+    <ul>
+      <li>Use ChartMason to offer services to other people (for example running charts, signals or analysis for clients).</li>
+      <li>Sell, resell, rent, lend, lease or sublicense ChartMason, or charge anyone for it.</li>
+      <li>Redistribute it: do not share the download, post it elsewhere, or bundle it with something else. Point people to chartmason.app instead.</li>
+      <li>Copy, change or reuse ChartMason's code in another program, or reverse-engineer or decompile it, except where the law allows this anyway.</li>
+      <li>Remove or change the copyright line, these terms, or the third-party notices.</li>
+    </ul>
+    <p>The program stays the property of ChartMason. You get permission to use it, nothing more.</p>
+
+    <h3>Test versions</h3>
+    <p>Until the public release, ChartMason is given to a small group of testers. Test versions may have bugs, may stop working, and may be changed or withdrawn at any time. Please do not share a test download or its link.</p>
+
+    <h3>Parts made by others</h3>
+    <p>ChartMason includes parts made by others, such as the chart library and Node.js. Those parts are under their own licences, listed in the THIRD-PARTY-NOTICES file that comes with the app, and those licences apply to them. Nothing in these terms limits your rights under those licences.</p>
+
+    <h2><small>Part 2</small>Your data, your broker</h2>
+
+    <h3>Your data</h3>
+    <p>Your bars, drawings, layouts, alerts and settings stay on your computer. The app sends none of it to ChartMason. What the app and this website do collect is set out in the <a href="/privacy.html">privacy policy</a>.</p>
+
+    <h3>Your broker and data feeds</h3>
+    <p>A data feed signs in with your own account at that broker or data source. You must follow that broker's or data source's own terms and rules. Any fees those companies charge, for example exchange data fees or subscriptions, are yours to pay. ChartMason does not pay for, check or change your account with them.</p>
+    <p>Broker and data company names belong to their owners. Unless we say so in writing, those companies did not make ChartMason and do not endorse it.</p>
+
+    <h2><small>Part 3</small>Charting only, not advice</h2>
+    <ul>
+      <li>ChartMason draws charts and alerts. It cannot place, change or cancel an order with any broker.</li>
+      <li>ChartMason is not financial advice. Charts, indicators, alerts and news lines can be late, wrong or missing. Every trading decision is yours.</li>
+    </ul>
+
+    <h2><small>Part 4</small>This website</h2>
+    <p>You may read chartmason.app and link to it freely. Its text, pictures and name belong to ChartMason. The website is also given "as is", and the email sign-up is covered by the <a href="/privacy.html">privacy policy</a>.</p>
+
+    <h2><small>Part 5</small>The legal points</h2>
+
+    <h3>No warranty</h3>
+    <p>ChartMason is given "as is", with no warranty of any kind: not that it works, fits your purpose or is free of errors.</p>
+
+    <h3>Limit of liability</h3>
+    <p>As far as the law allows, ChartMason is not liable for any loss or damage from using it or being unable to use it, including trading losses. In any case, the most ChartMason owes anyone for any claim is the amount they paid ChartMason in the last 12 months or $50, whichever is more.</p>
+
+    <h3>When this permission ends</h3>
+    <p>Your permission to use ChartMason ends automatically if you break these terms. When it ends, stop using ChartMason and delete your copies of it. Your own data (bars, drawings, settings) stays yours.</p>
+
+    <h3>Which law applies</h3>
+    <p>These terms are governed by the laws of the State of Maryland, USA. Any dispute about them goes to the courts located in Maryland, except where the law of the country you live in gives you rights that cannot be taken away.</p>
+
+    <h3>Changes to these terms</h3>
+    <p>ChartMason may update these terms. We change the date at the top when we do. A new version of the app may come with new terms, shown with what changed; using that version means you accept its terms.</p>
+
+    <h2><small>Contact</small>Questions</h2>
+    <p>ChartMason LLC, <a href="mailto:support@chartmason.app">support@chartmason.app</a>, or by mail: ChartMason LLC, 306 W Redwood St, Suite 4771, Baltimore, MD 21201, USA.</p>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap fcols">
+    <div><a class="brand" href="/" style="margin-bottom:14px"><span class="logo">CM</span>ChartMason</a>
+      <p style="margin:0">&copy; 2026 ChartMason LLC.<br>For charting only, not trading advice.</p></div>
+    <div><h4>Product</h4><a href="/#signup">Email me at launch</a></div>
+    <div><h4>Company</h4><a href="/blog/">Blog</a><a href="https://github.com/tobilobatrades-del/chartmason">GitHub</a><a href="https://x.com/iamTobiSanni">X</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+  </div>
+</footer>
+
+<script data-goatcounter="https://chartmason.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
