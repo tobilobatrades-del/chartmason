@@ -165,6 +165,13 @@ button.btn { cursor: pointer; font-family: inherit; }
 .cm-lang-list a[aria-current] { color: var(--cm-lang-text, #f5f5f7); }
 .cm-lang-list .cm-lang-check { color: var(--cm-lang-text, #f5f5f7); }
 @media (max-width: 560px) { .cm-lang-btn .cm-lang-name { display: none; } .cm-lang-btn { padding: 0 6px; } }
+/* A translated menu-bar button may carry a phone label: <span class="cm-nav-long">...</span><span class="cm-nav-short">...</span> */
+.nav .cm-nav-short { display: none; }
+/* chartmason.app's menu bar on a phone: the globe joins Docs and the button on one line, and the list opens under
+   the menu bar's right edge so it stays on the screen */
+@media (max-width: 480px) { .nav nav { gap: 12px; } .nav .btn.sm { white-space: nowrap; padding: 0 12px; } .nav .cm-lang-btn { padding: 0 2px; } .nav .cm-lang-arrow { display: none; }
+  .nav .cm-nav-long { display: none; } .nav .cm-nav-short { display: inline; }
+  .nav { position: relative; } .nav .cm-lang { position: static; } .nav .cm-lang-list { top: calc(100% - 4px); right: 0; } }
 </style>
 <!-- /i18n:head -->
 </head>
