@@ -53,10 +53,10 @@
 <p><strong>“Live (delayed)” 是什么意思？</strong> 你的券商账户收到的是延迟价格，所以图表落后于市场。请向你的券商咨询实时数据。</p>
 <p><strong>实时数据源能往回取多久？</strong> 新的实时品种会立即补齐最近一天的数据，然后在后台补齐大约 30 天。需要更多历史，请导入 CSV。</p>
 <p><strong>更早的历史价格去哪里找？</strong> 从你的券商或交易平台导出，或者找数据供应商。详见<a href="importing-data.html#where-to-get-price-history">导入数据</a>。</p>
-<p><strong>需要联网吗？</strong> 只有实时数据源、检查更新，以及为新闻线自动获取美国经济数据发布日历（每天几次小下载；可以在 Settings &gt; Markers 中关闭）需要联网。导入的 K 线和图表可以离线使用。</p>
+<p><strong>需要联网吗？</strong> 只有实时数据源、检查更新、应用使用计数，以及为新闻线自动获取美国经济数据发布日历（每天几次小下载；可以在 Settings &gt; Markers 中关闭）需要联网。导入的 K 线和图表可以离线使用。</p>
 <h2 id="privacy-and-keys"><a class="anchor" href="#privacy-and-keys" aria-label="Link to this section">#</a>隐私和密钥</h2>
 <p><strong>我的数据会被发送到别处吗？</strong></p>
-<ul><li>数据源直接从你的电脑连接到你的券商。</li><li>在 Windows 上，ChartMason 会向 chartmason.app 检查是否有新版本。在 Mac 上，此版本不检查；你需要手动更新。</li><li>问题报告只通过你自己的邮件应用发送，而且只在你发送时才会发出。</li></ul>
+<ul><li>数据源直接从你的电脑连接到你的券商。</li><li>ChartMason 会向 chartmason.app 检查是否有新版本。在 Windows 上它会自动更新。在 Mac 上，会出现一个链接到下载页面的通知，你需要手动更新。</li><li>桌面应用在你打开它的每一天发送一次匿名的应用使用计数：一个在你电脑上生成的随机编号、ChartMason 版本，以及当天是否连接了实时数据源。不包含姓名、邮箱地址、图表、交易、券商密钥或账户信息。可以在首次启动画面或 <strong>Settings &gt; Desktop &gt; App use</strong> 中关闭。从 zip 运行或在浏览器中运行的副本不会发送。</li><li>问题报告只通过你自己的邮件应用发送，而且只在你发送时才会发出。</li></ul>
 <p><strong>我的券商密钥存放在哪里？安全吗？</strong> 只存放在你的电脑上。在 Windows 上，它们用你的 Windows 登录信息加密；在 Mac 上，它们存放在你的登录钥匙串中。它们不会被放进报告里。<strong>Forget keys</strong> 可以删除它们。详见<a href="connecting-a-broker.html">连接券商</a>。</p>
 <p><strong>我的数据存放在哪里？</strong> 在 ChartMason 的数据文件夹中：Windows 上是 <code>%LOCALAPPDATA%\ChartMason</code>，Mac 上是 <code>~/Library/Application Support/ChartMason</code>。详见<a href="install.html">安装</a>。</p>
 <p><strong>能在多台电脑之间同步吗？</strong> 不能。每台电脑有自己的数据文件夹。</p>
