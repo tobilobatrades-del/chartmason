@@ -136,6 +136,8 @@ article tbody tr:last-child td { border-bottom: 0; }
 article td code { white-space: nowrap; }
 /* Chinese, Japanese and Korean only: on a phone a short first column squeezed labels to one character per line */
 html[lang="zh-Hans"] article :is(th, td):first-child, html[lang="ja"] article :is(th, td):first-child, html[lang="ko"] article :is(th, td):first-child { min-width: 5.5em; }
+/* Korean breaks lines only at spaces, never inside a word. */
+html[lang="ko"] { word-break: keep-all; }
 blockquote { margin: 0 0 16px; padding: 2px 16px; border-left: 3px solid var(--line-2); color: var(--muted); }
 .callout { margin: 0 0 18px; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--line); border-left: 3px solid var(--tip); background: var(--tip-bg); }
 .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
