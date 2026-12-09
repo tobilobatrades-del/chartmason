@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schwab（测试版） - ChartMason 使用指南</title>
+<meta name="description" content="Schwab 用你自己的 Schwab 开发者应用提供美股和期货的实时价格。在 Data feed 列表中，它是 Stocks 下的 Schwab (beta)。">
+<link rel="alternate" hreflang="en" href="https://chartmason.app/docs/providers-schwab.html">
+<link rel="alternate" hreflang="es" href="https://chartmason.app/es/docs/providers-schwab.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://chartmason.app/zh-cn/docs/providers-schwab.html">
+<link rel="alternate" hreflang="x-default" href="https://chartmason.app/docs/providers-schwab.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lang.css">
+<script>try{var t=localStorage.getItem('cm-docs-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--logo-tile)"/><g transform="translate(128 128) scale(1.17) translate(-125.5 -128)"><path d="M97.78 103.25 A33 38.5 0 1 0 97.78 152.75" fill="none" stroke="var(--logo-ink)" stroke-width="24"/><path d="M123.5 177 L123.5 79 L143 79 L175 127 L207 79 L226.5 79 L226.5 177 L206.5 177 L206.5 110 L176.5 158 L173.5 158 L143.5 110 L143.5 177 Z" fill="var(--logo-ink)" stroke="var(--logo-ink)" stroke-width="4" stroke-linejoin="round"/></g></svg><span>ChartMason</span><span class="brand-docs">文档</span></a>
+  <button class="search-btn" type="button" aria-label="搜索文档"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+  <div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="语言: 简体中文"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">简体中文</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="../../docs/providers-schwab.html" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../es/docs/providers-schwab.html" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="providers-schwab.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span>简体中文</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+  <button class="icon-btn theme-btn" type="button" aria-label="切换浅色和深色模式"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-sun"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-moon"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="文档"><div class="nav-group"><div class="nav-title">入门</div><ul><li><a href="index.html" class="">简介</a></li><li><a href="install.html" class="">安装</a></li><li><a href="updating.html" class="">更新</a></li></ul></div><div class="nav-group"><div class="nav-title">图表</div><ul><li><a href="charts.html" class="">图表</a></li><li><a href="compare.html" class="">品种对比</a></li><li><a href="keyboard-shortcuts.html" class="">快捷键</a></li><li><a href="seconds-charts.html" class="">秒级图表</a></li></ul></div><div class="nav-group nav-single"><a href="drawing-tools.html" class="nav-title">画线</a></div><div class="nav-group nav-single"><a href="indicators.html" class="nav-title">指标</a></div><div class="nav-group nav-single"><a href="replay.html" class="nav-title">回放</a></div><div class="nav-group nav-single"><a href="alerts.html" class="nav-title">警报</a></div><div class="nav-group nav-single"><a href="watchlist.html" class="nav-title">自选列表</a></div><div class="nav-group"><div class="nav-title">数据与导入</div><ul><li><a href="importing-data.html" class="">导入数据</a></li><li><a href="where-to-get-data.html" class="">去哪里获取历史价格</a></li><li><a href="your-data.html" class="">你的数据文件夹</a></li></ul></div><div class="nav-group"><div class="nav-title">连接券商</div><ul><li><a href="connecting-a-broker.html" class="">工作原理</a></li><li><a href="providers-binance.html" class="">Binance（测试版）</a></li><li><a href="providers-oanda.html" class="">OANDA（测试版）</a></li><li><a href="providers-tradestation.html" class="">TradeStation</a></li><li><a href="providers-ibkr.html" class="">Interactive Brokers（测试版）</a></li><li><a href="providers-schwab.html" class="">Schwab（测试版）</a></li><li><a href="providers-projectx.html" class="">TopstepX / ProjectX（测试版）</a></li></ul></div><div class="nav-group nav-single"><a href="settings.html" class="nav-title">设置</a></div><div class="nav-group nav-single"><a href="troubleshooting.html" class="nav-title">故障排除</a></div><div class="nav-group nav-single"><a href="faq.html" class="nav-title">常见问题</a></div></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="content">
+    <article>
+      <div class="eyebrow">连接券商</div>
+      <h1>Schwab（测试版）</h1>
+      
+      <p>Schwab 用你自己的 Schwab 开发者应用提供美股和期货的实时价格。在 <strong>Data feed</strong> 列表中，它是 <strong>Stocks</strong> 下的 <strong>Schwab (beta)</strong>。</p>
+<p>测试版：这个数据源比其他的更新、经过的验证更少。如果发现任何异常，请报告。</p>
+<h2 id="what-it-gives"><a class="anchor" href="#what-it-gives" aria-label="Link to this section">#</a>提供什么</h2>
+<div class="table-wrap"><table><tbody><tr><td>市场</td><td>美股（<code>AAPL</code>、<code>BRK.B</code>）和期货（<code>ES</code>，或 <code>/ESZ26</code> 这样的具体合约）</td></tr><tr><td>K 线</td><td>1 分钟 K 线</td></tr><tr><td>过往 K 线</td><td>股票：立即获取最近一天，然后往回补齐约 30 天。<strong>期货：没有。</strong> Schwab 没有期货历史数据，所以期货从实时 K 线开始。过往数据请导入 CSV。</td></tr><tr><td>品种搜索</td><td>支持，需先登录：可按代码或名称搜索美股，以及 ChartMason 认识的期货代码</td></tr></tbody></table></div>
+<h2 id="what-you-need"><a class="anchor" href="#what-you-need" aria-label="Link to this section">#</a>你需要什么</h2>
+<ul><li>一个 Schwab 账户。</li><li><strong>你自己的 Schwab 开发者应用</strong>，在 developer.schwab.com 上创建：<ul><li>带有 <strong>Accounts and Trading Production</strong> 和 <strong>Market Data Production</strong> 两个产品（没有 Accounts and Trading，Schwab 会拒绝提供推流（streamer）信息，实时价格就无法启动）；</li><li>回调地址为 <strong><code>https://127.0.0.1:8182</code></strong>。</li></ul></li><li>Schwab 会逐个审批应用，这可能需要几天。</li></ul>
+<h2 id="steps"><a class="anchor" href="#steps" aria-label="Link to this section">#</a>步骤</h2>
+<ol><li>打开 <strong>Settings &gt; Data feeds</strong>。</li><li>在 <strong>Data feed</strong> 中选择 <strong>Schwab (beta)</strong>。</li><li>输入你应用的 <strong>App key</strong> 和 <strong>Secret</strong>。</li><li>点击 <strong>Sign in</strong>。Schwab 的登录页面会在新标签页中打开。</li><li>在那里登录。之后 Schwab 会把标签页转到一个<strong>无法加载</strong>的页面。这是正常的。</li><li>复制那个标签页的完整地址。它以 <code>https://127.0.0.1:8182/?code=</code> 开头。</li><li>回到 ChartMason，把它粘贴到 <strong>Address</strong> 框中，然后点击 <strong>Finish sign-in</strong>。</li><li>标签页会显示 <strong>Signed in, again by</strong> 加一个日期。现在输入一个 <strong>Symbol</strong>，比如 <code>AAPL</code> 或 <code>ES</code>，然后点击 <strong>Add and start</strong>。</li></ol>
+<p>粘贴错了就要重新点击 <strong>Sign in</strong>：每次登录只尝试一次。</p>
+<p><strong>Forget sign-in</strong> 会把密钥和登录信息从这台电脑上删除。</p>
+<h2 id="limits"><a class="anchor" href="#limits" aria-label="Link to this section">#</a>限制</h2>
+<ul><li><strong>Schwab 的登录总是可以交易。</strong> Schwab 没有仅限行情数据的登录方式。ChartMason 屏蔽了所有账户和下单地址，只读取行情数据。</li><li><strong>登录有效期为 7 天。</strong> Schwab 可能会提前结束它。标签页会显示日期；到期后请重新登录。</li><li>Schwab 不提供期货的过往 K 线（见上文）。</li></ul>
+<h2 id="common-errors"><a class="anchor" href="#common-errors" aria-label="Link to this section">#</a>常见错误</h2>
+<div class="table-wrap"><table><thead><tr><th>消息</th><th>该怎么做</th></tr></thead><tbody><tr><td><em>App key: not valid, the App Key of your app on developer.schwab.com</em></td><td>重新复制 App Key。</td></tr><tr><td><em>Sign in to Schwab first: type your app key and secret, then press Sign in.</em></td><td>在 <strong>Add and start</strong> 之前先登录。</td></tr><tr><td><em>that is not the address Schwab sent you back to (it starts with https://127.0.0.1:8182/?code=). Start again: press Sign in</em></td><td>复制那个无法加载的标签页的完整地址，然后从 <strong>Sign in</strong> 重新开始。</td></tr><tr><td><em>no sign-in is waiting (they last 10 minutes). Start again: press Sign in</em></td><td>重新登录，并在 10 分钟内粘贴地址。</td></tr><tr><td><em>Schwab refused the sign-in code (...). Start again: press Sign in</em></td><td>再次点击 <strong>Sign in</strong>。检查你应用的回调地址。</td></tr><tr><td><em>the sign-in ended on ..., sign in again (Settings, Data feeds)</em></td><td>7 天已到期。再次点击 <strong>Sign in</strong>。</td></tr><tr><td><em>Schwab refused the saved sign-in: Schwab ends each sign-in after 7 days, or sooner if it is revoked ...</em></td><td>数据源停止。这是 Schwab 的规则，不是故障。再次点击 <strong>Sign in</strong>，然后点击 <strong>Start</strong>。</td></tr><tr><td><em>the streamer refused the login (...); sign in again</em></td><td>再次点击 <strong>Sign in</strong>。检查你的应用是否同时带有两个产品。</td></tr></tbody></table></div>
+    </article>
+    <nav class="pager" aria-label="上一页和下一页"><a class="prev" href="providers-ibkr.html"><span class="pager-dir"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>上一页</span><span class="pager-title">Interactive Brokers（测试版）</span></a><a class="next" href="providers-projectx.html"><span class="pager-dir">下一页<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pager-title">TopstepX / ProjectX（测试版）</span></a></nav>
+    <footer class="foot">ChartMason 是一款看图软件。此版本只读取价格，没有下单按钮。</footer>
+  </main>
+  <aside class="toc" aria-label="本页内容"><div class="toc-title">本页内容</div><ul><li class="l2"><a href="#what-it-gives">提供什么</a></li><li class="l2"><a href="#what-you-need">你需要什么</a></li><li class="l2"><a href="#steps">步骤</a></li><li class="l2"><a href="#limits">限制</a></li><li class="l2"><a href="#common-errors">常见错误</a></li></ul></aside>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="搜索文档" hidden>
+  <div class="search-box">
+    <div class="search-field"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" placeholder="搜索文档" aria-label="搜索文档" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script src="search-index.js"></script>
+<script src="site.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

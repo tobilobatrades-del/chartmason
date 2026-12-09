@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChartMason 使用指南</title>
+<meta name="description" content="ChartMason 是一款免费的看图软件，支持 Windows 和 Mac。它用你自己的数据画价格图表：来自券商的实时价格，或者一个记录过往 K 线的 CSV 文件。本指南介绍免费版，应用的每个部分各有一页说明。">
+<link rel="alternate" hreflang="en" href="https://chartmason.app/docs/">
+<link rel="alternate" hreflang="es" href="https://chartmason.app/es/docs/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chartmason.app/zh-cn/docs/">
+<link rel="alternate" hreflang="x-default" href="https://chartmason.app/docs/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lang.css">
+<script>try{var t=localStorage.getItem('cm-docs-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--logo-tile)"/><g transform="translate(128 128) scale(1.17) translate(-125.5 -128)"><path d="M97.78 103.25 A33 38.5 0 1 0 97.78 152.75" fill="none" stroke="var(--logo-ink)" stroke-width="24"/><path d="M123.5 177 L123.5 79 L143 79 L175 127 L207 79 L226.5 79 L226.5 177 L206.5 177 L206.5 110 L176.5 158 L173.5 158 L143.5 110 L143.5 177 Z" fill="var(--logo-ink)" stroke="var(--logo-ink)" stroke-width="4" stroke-linejoin="round"/></g></svg><span>ChartMason</span><span class="brand-docs">文档</span></a>
+  <button class="search-btn" type="button" aria-label="搜索文档"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+  <div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="语言: 简体中文"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">简体中文</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="../../docs/index.html" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../es/docs/index.html" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="index.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span>简体中文</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+  <button class="icon-btn theme-btn" type="button" aria-label="切换浅色和深色模式"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-sun"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-moon"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="文档"><div class="nav-group"><div class="nav-title">入门</div><ul><li><a href="index.html" class="">简介</a></li><li><a href="install.html" class="">安装</a></li><li><a href="updating.html" class="">更新</a></li></ul></div><div class="nav-group"><div class="nav-title">图表</div><ul><li><a href="charts.html" class="">图表</a></li><li><a href="compare.html" class="">品种对比</a></li><li><a href="keyboard-shortcuts.html" class="">快捷键</a></li><li><a href="seconds-charts.html" class="">秒级图表</a></li></ul></div><div class="nav-group nav-single"><a href="drawing-tools.html" class="nav-title">画线</a></div><div class="nav-group nav-single"><a href="indicators.html" class="nav-title">指标</a></div><div class="nav-group nav-single"><a href="replay.html" class="nav-title">回放</a></div><div class="nav-group nav-single"><a href="alerts.html" class="nav-title">警报</a></div><div class="nav-group nav-single"><a href="watchlist.html" class="nav-title">自选列表</a></div><div class="nav-group"><div class="nav-title">数据与导入</div><ul><li><a href="importing-data.html" class="">导入数据</a></li><li><a href="where-to-get-data.html" class="">去哪里获取历史价格</a></li><li><a href="your-data.html" class="">你的数据文件夹</a></li></ul></div><div class="nav-group"><div class="nav-title">连接券商</div><ul><li><a href="connecting-a-broker.html" class="">工作原理</a></li><li><a href="providers-binance.html" class="">Binance（测试版）</a></li><li><a href="providers-oanda.html" class="">OANDA（测试版）</a></li><li><a href="providers-tradestation.html" class="">TradeStation</a></li><li><a href="providers-ibkr.html" class="">Interactive Brokers（测试版）</a></li><li><a href="providers-schwab.html" class="">Schwab（测试版）</a></li><li><a href="providers-projectx.html" class="">TopstepX / ProjectX（测试版）</a></li></ul></div><div class="nav-group nav-single"><a href="settings.html" class="nav-title">设置</a></div><div class="nav-group nav-single"><a href="troubleshooting.html" class="nav-title">故障排除</a></div><div class="nav-group nav-single"><a href="faq.html" class="nav-title">常见问题</a></div></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="content">
+    <article>
+      <div class="eyebrow">入门</div>
+      <h1>ChartMason 使用指南</h1>
+      
+      <p>ChartMason 是一款免费的看图软件，支持 Windows 和 Mac。它用你自己的数据画价格图表：来自券商的实时价格，或者一个记录过往 K 线的 CSV 文件。本指南介绍免费版，应用的每个部分各有一页说明。</p>
+<h2 id="quickstart"><a class="anchor" href="#quickstart" aria-label="Link to this section">#</a>快速上手</h2>
+<ol><li><strong>安装 ChartMason。</strong> 在 Windows 上，双击安装程序 <code>ChartMason-Setup-&lt;version&gt;.exe</code>。在 Mac 上，打开磁盘映像（<code>.dmg</code>），把 ChartMason 拖进 <strong>Applications</strong>。详见<a href="install.html">安装</a>。</li><li><strong>同意条款。</strong> 第一次打开时，阅读条款后点击 <strong>I agree</strong>。</li><li><strong>在 Welcome 界面获取价格</strong>：<strong>Show live Bitcoin prices</strong>（不需要账户）、<strong>Try with sample data</strong>、<strong>Import a CSV of your bars</strong> 或 <strong>Connect your broker</strong>。</li><li><strong>开始看图。</strong> 在图表上直接打字即可更换品种；输入一个数字（比如 <code>5</code>）再按 <strong>Enter</strong> 即可更换周期；在左侧选一个画线工具。详见<a href="charts.html">图表</a>。</li></ol>
+<figure><img src="images/welcome.png" alt="新安装的 ChartMason 的 Welcome 界面，有 Show live Bitcoin prices、Connect your broker、Import a CSV of your bars 和 Try with sample data 四个按钮" loading="lazy"></figure>
+<h2 id="how-chartmason-works"><a class="anchor" href="#how-chartmason-works" aria-label="Link to this section">#</a>ChartMason 的工作方式</h2>
+<div class="table-wrap"><table><thead><tr><th>价格从哪里来</th><th>怎样进入 ChartMason</th></tr></thead><tbody><tr><td>你的券商或数据账户</td><td>实时价格，只读，从券商直接传到你的电脑</td></tr><tr><td>一个 K 线 CSV 文件</td><td>用 <strong>Import bars</strong> 从你电脑上的文件导入</td></tr></tbody></table></div>
+<p>ChartMason 把你的 K 线、画线、布局和设置保存在你的电脑上，并在它自己的窗口里显示。</p>
+<ul><li><strong>一切都在你的电脑上运行。</strong> 你的 K 线和设置都放在你电脑上的一个文件夹里。</li><li><strong>价格从券商直接到你这里。</strong> 连接券商后，你的电脑直接和券商通信，中间不经过任何 ChartMason 服务器。</li><li><strong>只看价格。</strong> 此版本的 ChartMason 没有下单按钮。券商连接只读取价格，别的什么都不做。</li></ul>
+<h3 id="core-ideas"><a class="anchor" href="#core-ideas" aria-label="Link to this section">#</a>基本概念</h3>
+<ul><li><strong>品种</strong>：一个简短的代码，比如 <code>ES</code>、<code>AAPL</code> 或 <code>EURUSD</code>（大写字母和数字，最多 12 个字符）。每个品种都有描述、最小价格变动（tick，即价格最小的跳动单位）和交易时段。</li><li><strong>K 线</strong>：ChartMason 存储 1 分钟 K 线，更大的周期（5 分钟、1 小时、1 天等）都由它合成。</li><li><strong>获取 K 线的两种方式</strong>：导入一个过往 K 线的 CSV 文件，或者让品种跟随券商的实时数据源。同一个品种两种方式可以同时用。</li><li><strong>交易时段</strong>：一个品种的交易时间（比如 CME 期货或美股）。它决定每天从哪里开始、到哪里结束，日线和小时线才会正确。</li><li><strong>布局</strong>：一个窗口可以显示 1、2 或 4 个图表。布局可以命名保存，随时切换。</li></ul>
+<h2 id="what-you-need"><a class="anchor" href="#what-you-need" aria-label="Link to this section">#</a>你需要什么</h2>
+<ul><li><strong>Windows 10 或 11（64 位）</strong>，或 <strong>macOS 12（Monterey）或更新版本</strong>（Apple Silicon 或 Intel）。</li><li>约 <strong>320 MB</strong> 可用磁盘空间，外加存放 K 线的空间。</li><li><strong>实时价格：</strong> 加密货币什么都不需要（Binance 不需要账户）；其他市场需要你自己在受支持券商的账户。详见<a href="connecting-a-broker.html">连接券商</a>。</li><li><strong>过往 K 线：</strong> 一个 K 线 CSV 文件，或者用内置的示例数据先看看。</li></ul>
+<p>不需要另外安装任何东西，下载包里已经包含 ChartMason 需要的一切。</p>
+<hr>
+<h2 id="documentation-index"><a class="anchor" href="#documentation-index" aria-label="Link to this section">#</a>文档目录</h2>
+<h3 id="getting-started"><a class="anchor" href="#getting-started" aria-label="Link to this section">#</a>入门</h3>
+<ul><li><a href="install.html">安装 ChartMason</a>：安装程序、首次启动、关闭、卸载，以及 Windows 和 Mac 会显示的警告。</li><li><a href="faq.html">常见问题</a>：关于费用、隐私、券商、订单以及数据存放位置的常见问题。</li><li><a href="troubleshooting.html">故障排除</a>：ChartMason 打不开、图表空白或数据源中断时该怎么办。</li></ul>
+<h3 id="everyday-use"><a class="anchor" href="#everyday-use" aria-label="Link to this section">#</a>日常使用</h3>
+<ul><li><a href="charts.html">图表</a>：品种、周期、图表类型、坐标轴、缩放，以及多图表布局。</li><li><a href="keyboard-shortcuts.html">快捷键</a>：每个按键，以及如何修改。</li><li><a href="replay.html">K 线回放</a>：一根一根地回看过往 K 线。</li><li><a href="drawing-tools.html">画线工具</a>：直线、斐波那契、图形、持仓框、文字等。</li><li><a href="indicators.html">指标</a>：移动平均线、VWAP、布林带、RSI、MACD 等。</li><li><a href="alerts.html">警报</a>：价格、趋势线和指标警报。</li><li><a href="watchlist.html">自选列表</a>：按分组列出你的品种及其最新价和涨跌。</li><li><a href="compare.html">品种对比</a>：把另一个品种以百分比折线叠加到你的图表上。</li><li><a href="settings.html">设置</a>：颜色、坐标轴、主题、新闻线以及 Settings 的其他标签页。</li></ul>
+<h3 id="your-data"><a class="anchor" href="#your-data" aria-label="Link to this section">#</a>你的数据</h3>
+<ul><li><a href="importing-data.html">导入数据</a>：从 CSV 文件导入 K 线，以及去哪里获取历史价格。</li><li><a href="connecting-a-broker.html">连接券商</a>：来自你自己账户的实时价格，工作原理和限制。</li><li><a href="your-data.html">你的数据</a>：数据文件夹、备份和迁移数据。</li><li><a href="updating.html">更新 ChartMason</a>：新版本如何到来，哪些东西保持不变。</li></ul>
+<h3 id="brokers-and-data-feeds"><a class="anchor" href="#brokers-and-data-feeds" aria-label="Link to this section">#</a>券商和数据源</h3>
+<ul><li><a href="providers-binance.html">Binance（测试版）</a>：加密货币价格，不需要账户。</li><li><a href="providers-oanda.html">OANDA（测试版）</a>：外汇、贵金属和指数 CFD，使用你的 OANDA 账户。</li><li><a href="providers-tradestation.html">TradeStation</a>：美股和期货，使用你自己的 TradeStation API 密钥。</li><li><a href="providers-ibkr.html">Interactive Brokers（测试版）</a>：通过 TWS 或 IB Gateway 获取股票、期货和外汇。</li><li><a href="providers-schwab.html">Schwab（测试版）</a>：美股和期货，使用你自己的 Schwab 开发者应用。</li><li><a href="providers-projectx.html">TopstepX / ProjectX（测试版）</a>：在开通了 ProjectX API 的自营交易公司账户上看期货。</li></ul>
+    </article>
+    <nav class="pager" aria-label="上一页和下一页"><span></span><a class="next" href="install.html"><span class="pager-dir">下一页<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pager-title">安装</span></a></nav>
+    <footer class="foot">ChartMason 是一款看图软件。此版本只读取价格，没有下单按钮。</footer>
+  </main>
+  <aside class="toc" aria-label="本页内容"><div class="toc-title">本页内容</div><ul><li class="l2"><a href="#quickstart">快速上手</a></li><li class="l2"><a href="#how-chartmason-works">ChartMason 的工作方式</a></li><li class="l3"><a href="#core-ideas">基本概念</a></li><li class="l2"><a href="#what-you-need">你需要什么</a></li><li class="l2"><a href="#documentation-index">文档目录</a></li><li class="l3"><a href="#getting-started">入门</a></li><li class="l3"><a href="#everyday-use">日常使用</a></li><li class="l3"><a href="#your-data">你的数据</a></li><li class="l3"><a href="#brokers-and-data-feeds">券商和数据源</a></li></ul></aside>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="搜索文档" hidden>
+  <div class="search-box">
+    <div class="search-field"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" placeholder="搜索文档" aria-label="搜索文档" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script src="search-index.js"></script>
+<script src="site.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

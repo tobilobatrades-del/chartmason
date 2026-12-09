@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设置 - ChartMason 使用指南</title>
+<meta name="description" content="Settings 窗口用来改变所有图表的外观：颜色、坐标轴、背景、新闻线、主题和你的按键。这里也有你的实时数据源和 About 页面。">
+<link rel="alternate" hreflang="en" href="https://chartmason.app/docs/settings.html">
+<link rel="alternate" hreflang="es" href="https://chartmason.app/es/docs/settings.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://chartmason.app/zh-cn/docs/settings.html">
+<link rel="alternate" hreflang="x-default" href="https://chartmason.app/docs/settings.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lang.css">
+<script>try{var t=localStorage.getItem('cm-docs-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--logo-tile)"/><g transform="translate(128 128) scale(1.17) translate(-125.5 -128)"><path d="M97.78 103.25 A33 38.5 0 1 0 97.78 152.75" fill="none" stroke="var(--logo-ink)" stroke-width="24"/><path d="M123.5 177 L123.5 79 L143 79 L175 127 L207 79 L226.5 79 L226.5 177 L206.5 177 L206.5 110 L176.5 158 L173.5 158 L143.5 110 L143.5 177 Z" fill="var(--logo-ink)" stroke="var(--logo-ink)" stroke-width="4" stroke-linejoin="round"/></g></svg><span>ChartMason</span><span class="brand-docs">文档</span></a>
+  <button class="search-btn" type="button" aria-label="搜索文档"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+  <div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="语言: 简体中文"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">简体中文</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="../../docs/settings.html" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../es/docs/settings.html" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="settings.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span>简体中文</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+  <button class="icon-btn theme-btn" type="button" aria-label="切换浅色和深色模式"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-sun"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-moon"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="文档"><div class="nav-group"><div class="nav-title">入门</div><ul><li><a href="index.html" class="">简介</a></li><li><a href="install.html" class="">安装</a></li><li><a href="updating.html" class="">更新</a></li></ul></div><div class="nav-group"><div class="nav-title">图表</div><ul><li><a href="charts.html" class="">图表</a></li><li><a href="compare.html" class="">品种对比</a></li><li><a href="keyboard-shortcuts.html" class="">快捷键</a></li><li><a href="seconds-charts.html" class="">秒级图表</a></li></ul></div><div class="nav-group nav-single"><a href="drawing-tools.html" class="nav-title">画线</a></div><div class="nav-group nav-single"><a href="indicators.html" class="nav-title">指标</a></div><div class="nav-group nav-single"><a href="replay.html" class="nav-title">回放</a></div><div class="nav-group nav-single"><a href="alerts.html" class="nav-title">警报</a></div><div class="nav-group nav-single"><a href="watchlist.html" class="nav-title">自选列表</a></div><div class="nav-group"><div class="nav-title">数据与导入</div><ul><li><a href="importing-data.html" class="">导入数据</a></li><li><a href="where-to-get-data.html" class="">去哪里获取历史价格</a></li><li><a href="your-data.html" class="">你的数据文件夹</a></li></ul></div><div class="nav-group"><div class="nav-title">连接券商</div><ul><li><a href="connecting-a-broker.html" class="">工作原理</a></li><li><a href="providers-binance.html" class="">Binance（测试版）</a></li><li><a href="providers-oanda.html" class="">OANDA（测试版）</a></li><li><a href="providers-tradestation.html" class="">TradeStation</a></li><li><a href="providers-ibkr.html" class="">Interactive Brokers（测试版）</a></li><li><a href="providers-schwab.html" class="">Schwab（测试版）</a></li><li><a href="providers-projectx.html" class="">TopstepX / ProjectX（测试版）</a></li></ul></div><div class="nav-group nav-single"><a href="settings.html" class="nav-title">设置</a></div><div class="nav-group nav-single"><a href="troubleshooting.html" class="nav-title">故障排除</a></div><div class="nav-group nav-single"><a href="faq.html" class="nav-title">常见问题</a></div></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="content">
+    <article>
+      <div class="eyebrow">设置</div>
+      <h1>设置</h1>
+      
+      <p>Settings 窗口用来改变所有图表的外观：颜色、坐标轴、背景、新闻线、主题和你的按键。这里也有你的实时数据源和 About 页面。</p>
+<h2 id="open-settings"><a class="anchor" href="#open-settings" aria-label="Link to this section">#</a>打开 Settings</h2>
+<ul><li>点击 <strong>Settings</strong>（右上角的齿轮）。</li><li>或者右键点击图表，选择 <strong>Settings…</strong>。</li><li>或者按 <strong>Ctrl + K</strong>（Mac：<strong>Cmd + K</strong>），输入 <code>settings</code> 后按 <strong>Enter</strong>。同一个列表里还有 <strong>Settings: Appearance</strong>、<strong>Settings: Keyboard</strong>、<strong>Settings: About</strong> 和 <strong>Data feeds</strong>，它们会直接打开 Settings 的对应部分。</li><li><strong>Ctrl + Alt + A</strong> 会打开 Settings 的 <strong>Appearance</strong> 部分。</li></ul>
+<p>Settings 会以整页的形式打开，替代图表。左侧的列表把各部分归到 <strong>Chart</strong>、<strong>App</strong> 和 <strong>Connections</strong> 下；点击其中一项（<strong>Bars</strong>、<strong>Chart header</strong>、<strong>Axes</strong> 等），它就会显示在右侧。在手机上，列表先显示：点一项打开它，返回箭头可以回到列表。</p>
+<figure><img src="images/settings-bars.png" alt="Settings 窗口的 Bars 部分" loading="lazy"></figure>
+<h2 id="saving-and-saved-styles"><a class="anchor" href="#saving-and-saved-styles" aria-label="Link to this section">#</a>保存和 Saved styles</h2>
+<p>每次修改都会立即显示在图表上，并在片刻后保存。保存后右上角会出现 <strong>Saved</strong>。没有 OK 按钮：<strong>Done</strong>（或 <strong>Esc</strong>）带你回到图表，你的修改都会保留。</p>
+<p>超出范围的数字（比如 999 % 的上边距）会标成红色，并有一行说明哪些数字可用，以及改用了哪个值。</p>
+<p><strong>Saved styles &gt; Apply defaults</strong>（在 <strong>Bars</strong> 标题旁边）会把图表颜色和选项恢复为 ChartMason 的初始值并保存。之后标题下方会出现一行，点其中的 <strong>Undo</strong> 可以恢复你自己的设置。</p>
+<p>设置对所有图表和所有品种都有效，而不只是屏幕上的那一个。</p>
+<h2 id="bars"><a class="anchor" href="#bars" aria-label="Link to this section">#</a>Bars</h2>
+<p>蜡烛和 K 线的画法。</p>
+<div class="table-wrap"><table><thead><tr><th>设置</th><th>作用</th></tr></thead><tbody><tr><td><strong>Color by change from the last close</strong></td><td>K 线涨跌按与前一根 K 线比较来判断，而不是与它自己的开盘价比较。</td></tr><tr><td><strong>Fill</strong></td><td>蜡烛实体，有 <strong>Up</strong> 和 <strong>Down</strong> 两种颜色。</td></tr><tr><td><strong>Outline</strong></td><td>蜡烛边框，有 <strong>Up</strong> 和 <strong>Down</strong> 两种颜色。</td></tr><tr><td><strong>Wicks</strong></td><td>实体上下的细线（影线），有 <strong>Up</strong> 和 <strong>Down</strong> 两种颜色。</td></tr><tr><td><strong>Volume bars</strong></td><td>图表底部的成交量，有 <strong>Up</strong> 和 <strong>Down</strong> 两种颜色。</td></tr><tr><td><strong>Precision</strong></td><td>价格显示几位小数：<strong>Default</strong>（跟随品种的最小价格变动）、<strong>0 decimals</strong> 到 <strong>3 decimals</strong>，或 <strong>1/4</strong>。</td></tr></tbody></table></div>
+<p>点击颜色方块会打开取色器。选一种颜色，点 <strong>+</strong> 可以选任意颜色，用 <strong>Opacity</strong> 可以让它变透明。</p>
+<p>ChartMason 不会让上涨和下跌蜡烛同时变得不可见。如果你把它们的每个部分都隐藏了，边框会重新出现。</p>
+<h2 id="chart-header"><a class="anchor" href="#chart-header" aria-label="Link to this section">#</a>Chart header</h2>
+<p>每个图表左上角的那一行文字。</p>
+<div class="table-wrap"><table><thead><tr><th>设置</th><th>作用</th></tr></thead><tbody><tr><td><strong>Chart tag (symbol and interval)</strong></td><td>每个图表顶部显示品种和周期的小标签。</td></tr><tr><td><strong>Title</strong></td><td>品种的 <strong>Ticker</strong>（代码）或 <strong>Description</strong>（描述）。</td></tr><tr><td><strong>Chart values</strong></td><td>鼠标所在 K 线的开盘价、最高价、最低价和收盘价。</td></tr><tr><td><strong>Bar change values</strong></td><td>鼠标所在 K 线的涨跌幅，以点数和百分比表示。</td></tr><tr><td><strong>Volume</strong></td><td>标题栏中的成交量一行。</td></tr><tr><td><strong>Background</strong></td><td>标题栏后面的阴影带，让它在蜡烛上方也能看清。滑块用来调节深浅。</td></tr></tbody></table></div>
+<h2 id="axes"><a class="anchor" href="#axes" aria-label="Link to this section">#</a>Axes</h2>
+<p>侧边的价格轴和底部的时间轴。</p>
+<div class="table-wrap"><table><thead><tr><th>设置</th><th>作用</th></tr></thead><tbody><tr><td><strong>Scale mode</strong></td><td><strong>Regular</strong>（普通）、<strong>Logarithmic</strong>（对数：相同百分比的涨跌看起来一样大）或 <strong>Percent</strong>（百分比：相对显示的第一根 K 线的变化）。</td></tr><tr><td><strong>Auto scale</strong></td><td>滚动时让价格轴自动适应屏幕上的 K 线。</td></tr><tr><td><strong>Scales placement</strong></td><td>价格轴在 <strong>Right</strong>（右侧）或 <strong>Left</strong>（左侧）。</td></tr><tr><td><strong>Symbol</strong></td><td>最新价显示为坐标轴上的标签、横贯图表的线，或两者都有：<strong>Value, line</strong>、<strong>Value</strong>、<strong>Line</strong> 或 <strong>Hidden</strong>。</td></tr><tr><td><strong>Time left in the bar</strong></td><td>在最新价标签下方显示当前 K 线的剩余时间倒计时。</td></tr><tr><td><strong>High and low</strong></td><td>标出屏幕上 K 线的最高价和最低价：<strong>Hidden</strong>、<strong>Value</strong> 或 <strong>Value, line</strong>。</td></tr><tr><td><strong>Day of week on labels</strong></td><td>在日期中加上星期（比如 <code>Fri</code>）。</td></tr><tr><td><strong>Date format</strong></td><td>日期的写法，比如 <code>12 Jun 26</code> 或 <code>2026-06-12</code>。列表中会显示每一种。</td></tr><tr><td><strong>Time hours format</strong></td><td><strong>24-hours</strong>（24 小时制）或 <strong>12-hours</strong>（12 小时制）。</td></tr><tr><td><strong>Time zone</strong></td><td>图表时间所用的时区：时间轴、十字光标标签、时钟、新闻提示和回放时间。默认是 <strong>New York</strong>。可以选一个城市（比如 <strong>Los Angeles</strong>、<strong>Chicago</strong>、<strong>London</strong> 或 <strong>Tokyo</strong>）、<strong>UTC</strong>，或从 <strong>UTC−12</strong> 到 <strong>UTC+14</strong> 的固定偏移。把鼠标指向时钟列表中的名称，可以看到它的 UTC 偏移。</td></tr></tbody></table></div>
+<p>时区只改变你看到的时间。K 线、交易时段、日线和警报仍然按交易所自己的时间（美国期货是纽约时间），所以日线在每个时区都保持相同的日期。你也可以点击图表右下角的时钟来选择时区。你的选择会被保存，重启后依然有效。</p>
+<p>图表底部的 <strong>%</strong>、<strong>Log</strong> 和 <strong>Auto</strong> 按钮改变的是同样的设置。详见<a href="charts.html">图表</a>。</p>
+<h2 id="background"><a class="anchor" href="#background" aria-label="Link to this section">#</a>Background</h2>
+<p>图表的背景、网格以及 K 线周围的留白。</p>
+<div class="table-wrap"><table><thead><tr><th>设置</th><th>作用</th></tr></thead><tbody><tr><td><strong>Background</strong></td><td><strong>Solid</strong>（单色）或 <strong>Gradient</strong>（渐变：<strong>Top</strong> 和 <strong>Bottom</strong> 两种颜色）。</td></tr><tr><td><strong>Vertical grid lines</strong>、<strong>Horizontal grid lines</strong></td><td>分别打开或关闭，可设颜色以及 <strong>Solid</strong>、<strong>Dashed</strong> 或 <strong>Dotted</strong>。</td></tr><tr><td><strong>Crosshair</strong></td><td>十字光标的颜色、宽度（<strong>1px</strong> 到 <strong>4px</strong>）和线型。</td></tr><tr><td><strong>Watermark</strong></td><td>在蜡烛后面以大字显示品种和周期：<strong>Hidden</strong>、<strong>On</strong> 或 <strong>Only in replay</strong>，可设颜色。</td></tr><tr><td><strong>Text</strong></td><td>坐标轴文字的颜色和大小。</td></tr><tr><td><strong>Lines</strong></td><td>图表与价格轴、时间轴之间的分隔线。</td></tr><tr><td><strong>Top</strong></td><td>最高 K 线上方的留白，占图表高度的百分比（0 到 45）。</td></tr><tr><td><strong>Bottom</strong></td><td>最低 K 线下方的留白，占图表高度的百分比（0 到 45）。</td></tr><tr><td><strong>Right</strong></td><td>最后一根 K 线与价格轴之间保留的空 K 线数（0 到 500）。</td></tr></tbody></table></div>
+<h2 id="markers"><a class="anchor" href="#markers" aria-label="Link to this section">#</a>Markers</h2>
+<p>交易时段和新闻的标线，以及新闻前的警报。</p>
+<h3 id="events"><a class="anchor" href="#events" aria-label="Link to this section">#</a>事件</h3>
+<div class="table-wrap"><table><thead><tr><th>设置</th><th>作用</th></tr></thead><tbody><tr><td><strong>Session breaks</strong></td><td>在日内图表上，在每个交易时段开始处画一条线，可设颜色和线型。</td></tr><tr><td><strong>Continuous contract switch</strong></td><td>标出连续期货品种切换到下一个合约的位置。</td></tr><tr><td><strong>Contract switch breaks</strong></td><td>同时在每次合约切换处从上到下画一条线。</td></tr></tbody></table></div>
+<h3 id="news-lines"><a class="anchor" href="#news-lines" aria-label="Link to this section">#</a>新闻线</h3>
+<p>新闻线是 1 小时及以下周期的图表上、在经济数据发布时间处画的淡色线。</p>
+<ul><li><strong>Show news lines on 1-hour and shorter charts</strong> 用来打开或关闭它们。</li><li><strong>Automatic US release calendar</strong>（默认打开）用美国政府机构发布的数据发布日历来生成这些线：CPI、PPI、非农就业（Non-Farm Payrolls）、JOLTS、GDP、PCE、零售销售（Retail Sales）、初请失业金（Jobless Claims），以及 FOMC 声明、新闻发布会和会议纪要。每个日历每天最多下载一次。下方显示 <strong>News list last updated</strong> 和日期。关闭它，就什么都不会下载。</li><li><strong>Own file</strong> 会在此基础上添加你自己的日历。点击 <strong>Choose file</strong>，选择一个 <code>.json</code> 或 <code>.csv</code> 文件（最大 2 MB，最多 5,000 条发布）。ChartMason 会保存一份自己的副本，所以之后你可以移动原文件。<strong>Remove</strong> 停止使用它。如果你的文件和自动列表在同一分钟有同一条发布，显示你的那条。</li></ul>
+<p>CSV 日历有一个表头行，每行一条发布：</p>
+<pre><code>time,title,country,impact
+2026-12-04T08:30:00-05:00,CPI m/m,USD,high
+2026-12-04T10:00:00-05:00,ISM Services PMI,USD,medium</code></pre>
+<ul><li>每个 <code>time</code> 都必须以相对 UTC 的偏移结尾，比如 <code>-05:00</code>（或 <code>Z</code>）。没有偏移的行会被跳过。</li><li><code>impact</code> 为 <code>high</code>、<code>medium</code>、<code>low</code> 或 <code>holiday</code>。</li><li>ChartMason 无法读取的文件不会被使用，并会有消息说明原因。你原来的文件继续使用。</li><li>发布时间来自美国劳工统计局、美国经济分析局、美国人口普查局、美国劳工部和美联储理事会。ChartMason 与这些机构没有关联，也未获得它们的认可。</li></ul>
+<h3 id="news-alerts"><a class="anchor" href="#news-alerts" aria-label="Link to this section">#</a>新闻警报</h3>
+<div class="table-wrap"><table><thead><tr><th>设置</th><th>作用</th></tr></thead><tbody><tr><td><strong>Alert before news</strong></td><td>在发布前这么多分钟发出提醒（0 到 120）。0 表示不提醒。</td></tr><tr><td><strong>Impact</strong></td><td>哪些发布会提醒：<strong>Red</strong>（高）、<strong>Orange</strong>（中）、<strong>Yellow</strong>（低）。</td></tr><tr><td><strong>Countries</strong></td><td>哪些国家会提醒：<strong>US</strong>、<strong>EUR</strong>、<strong>GBP</strong>、<strong>JPY</strong>、<strong>CAD</strong>、<strong>AUD</strong>、<strong>NZD</strong>、<strong>CHF</strong>、<strong>CNY</strong>。</td></tr><tr><td><strong>Always warn for</strong></td><td><strong>CPI</strong>、<strong>NFP</strong>、<strong>PPI</strong> 和 <strong>Fed Chair speech</strong> 不论什么颜色都会提醒。</td></tr><tr><td><strong>Other names</strong></td><td>其他总要提醒的发布名称，用逗号分隔（比如 <code>GDP, Retail Sales</code>）。</td></tr><tr><td><strong>FOMC-day alert at 8:00 AM</strong></td><td>在美联储决议日的纽约时间上午 8:00 发出一次警报。</td></tr></tbody></table></div>
+<p>一条发布会提醒的条件是：它的国家被勾选并且它的影响颜色被勾选，或者它的名称在 <strong>Always warn for</strong> 中。</p>
+<figure><img src="images/settings-markers.png" alt="Settings 的 Markers 部分：带自动美国经济数据发布日历和 Own file 的 News lines，以及 News alerts" loading="lazy"></figure>
+<h2 id="appearance"><a class="anchor" href="#appearance" aria-label="Link to this section">#</a>Appearance</h2>
+<p>整个窗口的外观。这里的选择会立即显示，并立即保存。</p>
+<ul><li><strong>Appearance</strong>：<strong>System</strong>（跟随电脑的浅色或深色设置）、<strong>Light</strong> 或 <strong>Dark</strong>。顶栏上的浅色/深色按钮一键在 Light 和 Dark 之间切换。</li><li><strong>Theme</strong>：那些彩色圆圈。ChartMason 有 <strong>Default</strong>（深色时为黑色）、<strong>Ocean</strong>、<strong>Ember</strong>、<strong>Iris</strong> 和 <strong>Graphite</strong>（深色时为暖灰色）。把鼠标停在圆圈上可以看到它的名称。</li><li><strong>Interface contrast</strong>：让文字和边框更醒目（<strong>More</strong>）或更柔和（<strong>Less</strong>）。蜡烛保持原来的颜色。</li></ul>
+<p>你没有改过的图表颜色会跟随外观和主题。蜡烛、画线和指标保留各自的颜色。如果你自己选了图表背景，或者你的蜡烛在新背景上会看不见，你的图表会保留原来的颜色，卡片下方会有一条说明原因。</p>
+<figure><img src="images/settings-appearance.png" alt="Settings 窗口的 Appearance 部分" loading="lazy"></figure>
+<h3 id="your-own-themes"><a class="anchor" href="#your-own-themes" aria-label="Link to this section">#</a>你自己的主题</h3>
+<ol><li>点击 <strong>New theme</strong>。</li><li>输入 <strong>Name</strong>（最多 24 个字符）。</li><li>选择 <strong>Based on</strong>：提供其他颜色的那个主题。</li><li>选择 <strong>Accent</strong>（强调色）和 <strong>Background</strong>（背景色）。深色背景会生成 Dark 主题，浅色背景会生成 Light 主题。</li><li>点击 <strong>Save theme</strong>。</li></ol>
+<p>颜色下方的一行显示文字在你的背景上是否清晰易读。在主题有名称、并且强调色在背景上足够易读之前，<strong>Save theme</strong> 一直是灰色的。</p>
+<p>屏幕上显示的是你自己的主题时，会出现 <strong>Edit</strong>、<strong>Duplicate</strong> 和 <strong>Delete</strong>。<strong>Delete</strong> 后几秒内可以 <strong>Undo</strong>。你最多可以保存 12 个自己的主题。</p>
+<h2 id="keyboard"><a class="anchor" href="#keyboard" aria-label="Link to this section">#</a>Keyboard</h2>
+<p>所有快捷键及其按键。点击一个按键，再按下新的按键；会立即保存。<strong>Reset</strong> 恢复一个按键，<strong>Reset all</strong> 恢复所有按键。详见<a href="keyboard-shortcuts.html#change-a-key">快捷键</a>。</p>
+<h2 id="data-feeds"><a class="anchor" href="#data-feeds" aria-label="Link to this section">#</a>Data feeds</h2>
+<p>来自你的券商的实时价格。详见<a href="connecting-a-broker.html">连接券商</a>。</p>
+<h2 id="about"><a class="anchor" href="#about" aria-label="Link to this section">#</a>About</h2>
+<ul><li>ChartMason 是什么，以及 <strong>Read the terms</strong>。</li><li>ChartMason 用来画图的图表库及其声明。</li><li><strong>Report a problem…</strong>：从你自己的邮件应用发送一份简短报告。详见<a href="troubleshooting.html#report-a-problem">故障排除</a>。</li></ul>
+<h2 id="where-settings-are-kept"><a class="anchor" href="#where-settings-are-kept" aria-label="Link to this section">#</a>设置保存在哪里</h2>
+<p>你的设置保存在 ChartMason 数据文件夹中 <code>userdata</code> 文件夹里的 <code>settings.json</code> 文件中。这台电脑上的所有 ChartMason 窗口共用这些设置。详见<a href="your-data.html">你的数据</a>。</p>
+    </article>
+    <nav class="pager" aria-label="上一页和下一页"><a class="prev" href="providers-projectx.html"><span class="pager-dir"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>上一页</span><span class="pager-title">TopstepX / ProjectX（测试版）</span></a><a class="next" href="troubleshooting.html"><span class="pager-dir">下一页<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pager-title">故障排除</span></a></nav>
+    <footer class="foot">ChartMason 是一款看图软件。此版本只读取价格，没有下单按钮。</footer>
+  </main>
+  <aside class="toc" aria-label="本页内容"><div class="toc-title">本页内容</div><ul><li class="l2"><a href="#open-settings">打开 Settings</a></li><li class="l2"><a href="#saving-and-saved-styles">保存和 Saved styles</a></li><li class="l2"><a href="#bars">Bars</a></li><li class="l2"><a href="#chart-header">Chart header</a></li><li class="l2"><a href="#axes">Axes</a></li><li class="l2"><a href="#background">Background</a></li><li class="l2"><a href="#markers">Markers</a></li><li class="l3"><a href="#events">事件</a></li><li class="l3"><a href="#news-lines">新闻线</a></li><li class="l3"><a href="#news-alerts">新闻警报</a></li><li class="l2"><a href="#appearance">Appearance</a></li><li class="l3"><a href="#your-own-themes">你自己的主题</a></li><li class="l2"><a href="#keyboard">Keyboard</a></li><li class="l2"><a href="#data-feeds">Data feeds</a></li><li class="l2"><a href="#about">About</a></li><li class="l2"><a href="#where-settings-are-kept">设置保存在哪里</a></li></ul></aside>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="搜索文档" hidden>
+  <div class="search-box">
+    <div class="search-field"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" placeholder="搜索文档" aria-label="搜索文档" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script src="search-index.js"></script>
+<script src="site.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>
