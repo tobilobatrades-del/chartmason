@@ -121,10 +121,15 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--g
     <p>The app connects only to:</p>
     <ul>
       <li><strong>The data feeds you turn on.</strong> Each one gets the requests it needs to send you prices. That company's own privacy policy covers what it does with them.</li>
-      <li><strong>The update check.</strong> When it starts and every few hours, the app asks chartmason.app whether a new version is out. If one is, it downloads it from ChartMason's own download page on GitHub, checks it against our digital signature, and installs it only when you choose to restart. The check sends nothing about you or your charts.</li>
+      <li><strong>The update check.</strong> When it starts and every few hours, the app asks chartmason.app whether a new version is out. If one is, it downloads it from ChartMason's own download page on GitHub, checks it against our digital signature, and installs it only when you choose to restart. It also sends the app-use count described below, unless you turn it off. It sends nothing about your charts.</li>
     </ul>
     <p>Like any request on the internet, each of these lets the other side see your computer's internet (IP) address.</p>
-    <p>The app sends no usage statistics, no tracking and no crash reports in the background. News lines on the chart come from a calendar file you choose yourself.</p>
+    <p>Apart from that count, the app sends no usage statistics, no tracking and no crash reports in the background. News lines on the chart come from a calendar file you choose yourself.</p>
+
+    <h3>Counting app use</h3>
+    <p>When ChartMason checks for updates, it also sends two things: a random number that the app makes on your computer the first time it starts, and the version of ChartMason you use. It sends no name, email address, charts, trades, broker keys or account details. Like any request on the internet, it reaches our server with your IP address; we do not store it.</p>
+    <p>We use these numbers only to count how many copies of ChartMason are in use and how many people come back after a week or a month. We may share those totals, never the numbers themselves, with partners or investors. We delete each random number after 24 months without use.</p>
+    <p>You can turn this off in Settings. The update check then sends nothing about you, as before.</p>
 
     <h3>Bug reports</h3>
     <p>If you report a problem, the app writes an email to bugs@chartmason.app in <strong>your own email app</strong>, without your keys, account details, file paths or prices. You see exactly what is in it, and nothing is sent unless you press Send. If you send it, we get your email address and the message. We use them only to look into the problem and reply to you, and we delete them up to 12 months after the problem is closed.</p>
