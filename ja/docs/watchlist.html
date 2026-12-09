@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ウォッチリスト - ChartMason ユーザーガイド</title>
+<meta name="description" content="ウォッチリストには、よく見る銘柄を直近の価格と前の取引時間帯（セッション）の終値からの変化率付きで並べておけるので、ワンクリックで開けます。「先物」「暗号資産」のようにセクションに分けて整理することもできます。">
+<link rel="alternate" hreflang="en" href="https://chartmason.app/docs/watchlist.html">
+<link rel="alternate" hreflang="es" href="https://chartmason.app/es/docs/watchlist.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://chartmason.app/zh-cn/docs/watchlist.html">
+<link rel="alternate" hreflang="pt-BR" href="https://chartmason.app/pt-br/docs/watchlist.html">
+<link rel="alternate" hreflang="fr" href="https://chartmason.app/fr/docs/watchlist.html">
+<link rel="alternate" hreflang="de" href="https://chartmason.app/de/docs/watchlist.html">
+<link rel="alternate" hreflang="ja" href="https://chartmason.app/ja/docs/watchlist.html">
+<link rel="alternate" hreflang="x-default" href="https://chartmason.app/docs/watchlist.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lang.css">
+<script>try{var t=localStorage.getItem('cm-docs-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--logo-tile)"/><g transform="translate(128 128) scale(1.17) translate(-125.5 -128)"><path d="M97.78 103.25 A33 38.5 0 1 0 97.78 152.75" fill="none" stroke="var(--logo-ink)" stroke-width="24"/><path d="M123.5 177 L123.5 79 L143 79 L175 127 L207 79 L226.5 79 L226.5 177 L206.5 177 L206.5 110 L176.5 158 L173.5 158 L143.5 110 L143.5 177 Z" fill="var(--logo-ink)" stroke="var(--logo-ink)" stroke-width="4" stroke-linejoin="round"/></g></svg><span>ChartMason</span><span class="brand-docs">ガイド</span></a>
+  <button class="search-btn" type="button" aria-label="ガイドを検索"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>ガイドを検索</span><kbd>Ctrl K</kbd></button>
+  <div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="言語: 日本語"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">日本語</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="../../docs/watchlist.html" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../es/docs/watchlist.html" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="../../zh-cn/docs/watchlist.html" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a></li><li><a href="../../pt-br/docs/watchlist.html" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="../../fr/docs/watchlist.html" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="../../de/docs/watchlist.html" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="watchlist.html" hreflang="ja" lang="ja" aria-current="true"><span>日本語</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+  <button class="icon-btn theme-btn" type="button" aria-label="ライトモードとダークモードを切り替える"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-sun"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-moon"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="ガイド"><div class="nav-group"><div class="nav-title">はじめに</div><ul><li><a href="index.html" class="">概要</a></li><li><a href="install.html" class="">インストール</a></li><li><a href="updating.html" class="">アップデート</a></li></ul></div><div class="nav-group"><div class="nav-title">チャート</div><ul><li><a href="charts.html" class="">チャート</a></li><li><a href="compare.html" class="">銘柄の比較</a></li><li><a href="keyboard-shortcuts.html" class="">キーボードショートカット</a></li><li><a href="seconds-charts.html" class="">秒足チャート</a></li></ul></div><div class="nav-group nav-single"><a href="drawing-tools.html" class="nav-title">描画</a></div><div class="nav-group nav-single"><a href="indicators.html" class="nav-title">インジケーター</a></div><div class="nav-group nav-single"><a href="replay.html" class="nav-title">リプレイ</a></div><div class="nav-group nav-single"><a href="alerts.html" class="nav-title">アラート</a></div><div class="nav-group nav-single"><a href="watchlist.html" class="nav-title">ウォッチリスト</a></div><div class="nav-group"><div class="nav-title">データとインポート</div><ul><li><a href="importing-data.html" class="">データのインポート</a></li><li><a href="where-to-get-data.html" class="">過去の価格データの入手先</a></li><li><a href="your-data.html" class="">データフォルダー</a></li></ul></div><div class="nav-group"><div class="nav-title">証券会社との接続</div><ul><li><a href="connecting-a-broker.html" class="">仕組み</a></li><li><a href="providers-binance.html" class="">Binance（ベータ版）</a></li><li><a href="providers-oanda.html" class="">OANDA（ベータ版）</a></li><li><a href="providers-tradestation.html" class="">TradeStation</a></li><li><a href="providers-ibkr.html" class="">Interactive Brokers（ベータ版）</a></li><li><a href="providers-schwab.html" class="">Schwab（ベータ版）</a></li><li><a href="providers-projectx.html" class="">TopstepX / ProjectX（ベータ版）</a></li></ul></div><div class="nav-group nav-single"><a href="settings.html" class="nav-title">設定</a></div><div class="nav-group nav-single"><a href="troubleshooting.html" class="nav-title">トラブルシューティング</a></div><div class="nav-group nav-single"><a href="faq.html" class="nav-title">よくある質問</a></div></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="content">
+    <article>
+      <div class="eyebrow">ウォッチリスト</div>
+      <h1>ウォッチリスト</h1>
+      
+      <p>ウォッチリストには、よく見る銘柄を直近の価格と前の取引時間帯（セッション）の終値からの変化率付きで並べておけるので、ワンクリックで開けます。「先物」「暗号資産」のようにセクションに分けて整理することもできます。</p>
+<h2 id="open-the-watchlist"><a class="anchor" href="#open-the-watchlist" aria-label="Link to this section">#</a>ウォッチリストを開く</h2>
+<p>ウォッチリストは、チャートの左にあるサイドバーの最初のセクションで、ほかのセクションや <strong>Tools</strong> より上にあります。<strong>Watchlist</strong>（セクションのタイトル）をクリックするとタイトルだけに折りたたまれ、もう一度クリックすると開きます。</p>
+<p>サイドバー全体を隠すには、上部バーのいちばん左のボタンをクリックするか、<strong>Ctrl + B</strong> を押します。もう一度同じ操作をすると表示に戻ります。</p>
+<p>サイドバーの幅を変えるには、右端をドラッグします。最小幅よりも大きく狭めると、サイドバーは隠れます。</p>
+<h3 id="make-a-section-taller-or-shorter"><a class="anchor" href="#make-a-section-taller-or-shorter" aria-label="Link to this section">#</a>セクションの高さを変える</h3>
+<p>開いている 2 つのセクションの間には細い線があります。この線を上下にドラッグすると、上のセクションが高くなった分だけ下のセクションが低くなります。たとえば、<strong>Watchlist</strong> の下の線を下にドラッグすると、一度に多くの銘柄が見られます。セクションの中身が高さに収まらない場合は、セクション内をスクロールします。</p>
+<ul><li>セクションは、タイトルと約 2 行分より小さくはなりません。</li><li>サイドバー下部のレイアウトボタンと <strong>Settings</strong> ボタンは、常に表示されたままです。</li><li>線をダブルクリックすると、通常の位置に戻ります。</li><li>キーボードの場合：<strong>Tab</strong> を押して線を選択し、<strong>Up</strong> または <strong>Down</strong> で動かします。</li><li>折りたたんだセクションはタイトルだけが表示されます。もう一度開くと、設定した高さで表示されます。</li></ul>
+<p>ChartMason は、サイドバーの表示・非表示、幅、開いていたセクション、各セクションの高さを覚えていて、新しいウィンドウでも同じ状態になります。ウィンドウの高さが変わっても、各セクションは高さの比率を保ちます。ChartMason のどのウィンドウでも、同じリストが使われます。</p>
+<figure><img src="images/chart-window.png" alt="左側のサイドバー上部にあるウォッチリスト。Stocks セクションがある" loading="lazy"></figure>
+<h2 id="what-each-row-shows"><a class="anchor" href="#what-each-row-shows" aria-label="Link to this section">#</a>各行の表示内容</h2>
+<div class="table-wrap"><table><thead><tr><th>列</th><th>表示内容</th></tr></thead><tbody><tr><td><strong>Symbol</strong></td><td>銘柄名です。</td></tr><tr><td><strong>Last</strong></td><td>直近の価格です。</td></tr><tr><td><strong>Chg%</strong></td><td>前のセッションの終値からの変化率（%）です。リアルタイムの行では、上昇時はチャートの上昇色、下落時は下落色で表示されます。</td></tr></tbody></table></div>
+<p>ウォッチリストを開いている間、価格は 2 秒ごとに更新されます。</p>
+<h3 id="live-and-grey-rows"><a class="anchor" href="#live-and-grey-rows" aria-label="Link to this section">#</a>リアルタイムの行と灰色の行</h3>
+<p>ウォッチリストが自分でデータフィードを開始することはありません。</p>
+<ul><li>データフィードが<strong>リアルタイム</strong>で動いている行は、価格が通常の色で表示されます。</li><li>データフィードが動いていない行は、<strong>最後に保存された価格が灰色</strong>で表示されます。銘柄名の横には保存した時刻が表示されます。今日（ニューヨーク時間）保存したものなら <code>14:05</code> のような時刻、それ以前なら <code>Dec 3</code> のような日付です。価格にマウスを合わせると、日付と時刻がすべて表示されます。</li><li>その銘柄にデータフィードがある場合、灰色の行には再生ボタン（<strong>Start live prices from</strong> とフィード名）が表示されます。クリックすると、その銘柄のリアルタイム価格の取得が始まります。</li><li>保存されたローソク足がない銘柄は、マウスを合わせると <em>No saved price yet</em> と表示されます。</li></ul>
+<h2 id="show-a-symbol-on-the-chart"><a class="anchor" href="#show-a-symbol-on-the-chart" aria-label="Link to this section">#</a>銘柄をチャートに表示する</h2>
+<p>行をクリックします。その銘柄がアクティブなチャートに表示されます。アクティブなチャートに表示中の銘柄の行には印が付きます。</p>
+<p>キーボードの場合：<strong>↑</strong> と <strong>↓</strong> で行を移動し、<strong>Enter</strong>（または <strong>Space</strong>）を押すと銘柄が表示されます。</p>
+<h2 id="add-a-symbol"><a class="anchor" href="#add-a-symbol" aria-label="Link to this section">#</a>銘柄を追加する</h2>
+<ul><li><strong>Add symbol</strong>（パネル上部の <strong>+</strong>）をクリックします。銘柄検索が開くので、銘柄を選ぶと追加されます。検索は開いたままなので、続けて追加できます。終わったら <strong>Esc</strong> を押します。</li><li>または、どの銘柄検索でも、銘柄の横の星（<strong>Add to the watchlist</strong>）をクリックします。</li></ul>
+<p>新しい銘柄は最後のセクションの末尾に入ります。ドラッグして好きな位置に移動できます（下記参照）。</p>
+<p>リストが空のときは <em>Your watchlist is empty</em> と表示され、専用の <strong>Add symbol</strong> ボタンが表示されます。</p>
+<h2 id="remove-a-symbol"><a class="anchor" href="#remove-a-symbol" aria-label="Link to this section">#</a>銘柄を削除する</h2>
+<ul><li>行にマウスを合わせ、<strong>x</strong>（<strong>Remove from the watchlist</strong>）をクリックします。</li><li>または、キーボードで行を選択し、<strong>Delete</strong> を押します。</li><li>または、銘柄検索で塗りつぶされた星（<strong>Remove from the watchlist</strong>）をクリックします。</li></ul>
+<p>ウォッチリストから銘柄を削除しても、その銘柄のローソク足が消えたり、データフィードが止まったりすることはありません。</p>
+<h2 id="move-a-symbol"><a class="anchor" href="#move-a-symbol" aria-label="Link to this section">#</a>銘柄を移動する</h2>
+<p>行を上下にドラッグします。移動先に線が表示されるので、そこで離すと移動します。別のセクションに入れることもできます。</p>
+<h2 id="sections"><a class="anchor" href="#sections" aria-label="Link to this section">#</a>セクション</h2>
+<p>セクションを使うと、リストを名前付きのグループに分けられます。</p>
+<div class="table-wrap"><table><thead><tr><th>操作</th><th>方法</th></tr></thead><tbody><tr><td>セクションを追加する</td><td>パネル上部の <strong>Add section</strong> をクリックします。末尾に <em>New section</em> というセクションができ、すぐに名前を入力できます。</td></tr><tr><td>セクション名を変える</td><td>名前をダブルクリックします（または選択して <strong>Enter</strong> か <strong>F2</strong> を押します）。新しい名前を入力して <strong>Enter</strong> を押します。<strong>Esc</strong> を押すと元の名前のままになります。</td></tr><tr><td>セクションを移動する</td><td>名前をドラッグします。中の銘柄も一緒に移動します。</td></tr><tr><td>セクションを削除する</td><td>名前にマウスを合わせ、<strong>x</strong>（<strong>Remove the section (its symbols stay)</strong>）をクリックします。中の銘柄は上のセクションに移ります。</td></tr></tbody></table></div>
+<p>補足：</p>
+<ul><li>各セクション名の横に、含まれている銘柄の数が表示されます。</li><li>セクション名は最大 40 文字で、同じ名前のセクションは作れません。</li><li>どのセクションにも入っていない銘柄は、リストの先頭（最初のセクションより上）に表示されます。</li><li>空のセクションも作れます。</li></ul>
+<h2 id="see-also"><a class="anchor" href="#see-also" aria-label="Link to this section">#</a>関連ページ</h2>
+<ul><li><a href="charts.html">チャート</a></li><li><a href="connecting-a-broker.html">証券会社との接続</a></li><li><a href="importing-data.html">データのインポート</a></li></ul>
+    </article>
+    <nav class="pager" aria-label="前のページと次のページ"><a class="prev" href="alerts.html"><span class="pager-dir"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>前へ</span><span class="pager-title">アラート</span></a><a class="next" href="importing-data.html"><span class="pager-dir">次へ<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pager-title">データのインポート</span></a></nav>
+    <footer class="foot">ChartMason はチャートアプリです。このバージョンは価格を読み込むだけで、注文ボタンはありません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容"><div class="toc-title">このページの内容</div><ul><li class="l2"><a href="#open-the-watchlist">ウォッチリストを開く</a></li><li class="l3"><a href="#make-a-section-taller-or-shorter">セクションの高さを変える</a></li><li class="l2"><a href="#what-each-row-shows">各行の表示内容</a></li><li class="l3"><a href="#live-and-grey-rows">リアルタイムの行と灰色の行</a></li><li class="l2"><a href="#show-a-symbol-on-the-chart">銘柄をチャートに表示する</a></li><li class="l2"><a href="#add-a-symbol">銘柄を追加する</a></li><li class="l2"><a href="#remove-a-symbol">銘柄を削除する</a></li><li class="l2"><a href="#move-a-symbol">銘柄を移動する</a></li><li class="l2"><a href="#sections">セクション</a></li><li class="l2"><a href="#see-also">関連ページ</a></li></ul></aside>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="ガイドを検索" hidden>
+  <div class="search-box">
+    <div class="search-field"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" placeholder="ガイドを検索" aria-label="ガイドを検索" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script src="search-index.js"></script>
+<script src="site.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

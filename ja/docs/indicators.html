@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インジケーター - ChartMason ユーザーガイド</title>
+<meta name="description" content="このページでは、チャートにインジケーターを追加する方法、設定の変え方、非表示にする方法、削除する方法を説明します。あわせて、内蔵インジケーターのすべてについて、表示内容と主な入力項目を一覧にしています。">
+<link rel="alternate" hreflang="en" href="https://chartmason.app/docs/indicators.html">
+<link rel="alternate" hreflang="es" href="https://chartmason.app/es/docs/indicators.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://chartmason.app/zh-cn/docs/indicators.html">
+<link rel="alternate" hreflang="pt-BR" href="https://chartmason.app/pt-br/docs/indicators.html">
+<link rel="alternate" hreflang="fr" href="https://chartmason.app/fr/docs/indicators.html">
+<link rel="alternate" hreflang="de" href="https://chartmason.app/de/docs/indicators.html">
+<link rel="alternate" hreflang="ja" href="https://chartmason.app/ja/docs/indicators.html">
+<link rel="alternate" hreflang="x-default" href="https://chartmason.app/docs/indicators.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lang.css">
+<script>try{var t=localStorage.getItem('cm-docs-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--logo-tile)"/><g transform="translate(128 128) scale(1.17) translate(-125.5 -128)"><path d="M97.78 103.25 A33 38.5 0 1 0 97.78 152.75" fill="none" stroke="var(--logo-ink)" stroke-width="24"/><path d="M123.5 177 L123.5 79 L143 79 L175 127 L207 79 L226.5 79 L226.5 177 L206.5 177 L206.5 110 L176.5 158 L173.5 158 L143.5 110 L143.5 177 Z" fill="var(--logo-ink)" stroke="var(--logo-ink)" stroke-width="4" stroke-linejoin="round"/></g></svg><span>ChartMason</span><span class="brand-docs">ガイド</span></a>
+  <button class="search-btn" type="button" aria-label="ガイドを検索"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>ガイドを検索</span><kbd>Ctrl K</kbd></button>
+  <div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="言語: 日本語"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">日本語</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="../../docs/indicators.html" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../es/docs/indicators.html" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="../../zh-cn/docs/indicators.html" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a></li><li><a href="../../pt-br/docs/indicators.html" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="../../fr/docs/indicators.html" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="../../de/docs/indicators.html" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="indicators.html" hreflang="ja" lang="ja" aria-current="true"><span>日本語</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+  <button class="icon-btn theme-btn" type="button" aria-label="ライトモードとダークモードを切り替える"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-sun"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-moon"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="ガイド"><div class="nav-group"><div class="nav-title">はじめに</div><ul><li><a href="index.html" class="">概要</a></li><li><a href="install.html" class="">インストール</a></li><li><a href="updating.html" class="">アップデート</a></li></ul></div><div class="nav-group"><div class="nav-title">チャート</div><ul><li><a href="charts.html" class="">チャート</a></li><li><a href="compare.html" class="">銘柄の比較</a></li><li><a href="keyboard-shortcuts.html" class="">キーボードショートカット</a></li><li><a href="seconds-charts.html" class="">秒足チャート</a></li></ul></div><div class="nav-group nav-single"><a href="drawing-tools.html" class="nav-title">描画</a></div><div class="nav-group nav-single"><a href="indicators.html" class="nav-title">インジケーター</a></div><div class="nav-group nav-single"><a href="replay.html" class="nav-title">リプレイ</a></div><div class="nav-group nav-single"><a href="alerts.html" class="nav-title">アラート</a></div><div class="nav-group nav-single"><a href="watchlist.html" class="nav-title">ウォッチリスト</a></div><div class="nav-group"><div class="nav-title">データとインポート</div><ul><li><a href="importing-data.html" class="">データのインポート</a></li><li><a href="where-to-get-data.html" class="">過去の価格データの入手先</a></li><li><a href="your-data.html" class="">データフォルダー</a></li></ul></div><div class="nav-group"><div class="nav-title">証券会社との接続</div><ul><li><a href="connecting-a-broker.html" class="">仕組み</a></li><li><a href="providers-binance.html" class="">Binance（ベータ版）</a></li><li><a href="providers-oanda.html" class="">OANDA（ベータ版）</a></li><li><a href="providers-tradestation.html" class="">TradeStation</a></li><li><a href="providers-ibkr.html" class="">Interactive Brokers（ベータ版）</a></li><li><a href="providers-schwab.html" class="">Schwab（ベータ版）</a></li><li><a href="providers-projectx.html" class="">TopstepX / ProjectX（ベータ版）</a></li></ul></div><div class="nav-group nav-single"><a href="settings.html" class="nav-title">設定</a></div><div class="nav-group nav-single"><a href="troubleshooting.html" class="nav-title">トラブルシューティング</a></div><div class="nav-group nav-single"><a href="faq.html" class="nav-title">よくある質問</a></div></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="content">
+    <article>
+      <div class="eyebrow">インジケーター</div>
+      <h1>インジケーター</h1>
+      
+      <p>このページでは、チャートにインジケーターを追加する方法、設定の変え方、非表示にする方法、削除する方法を説明します。あわせて、内蔵インジケーターのすべてについて、表示内容と主な入力項目を一覧にしています。</p>
+<h2 id="add-an-indicator"><a class="anchor" href="#add-an-indicator" aria-label="Link to this section">#</a>インジケーターを追加する</h2>
+<ol><li>インジケーターを表示したいチャートをクリックして、アクティブなチャートにします。</li><li>上部バーの <strong>Indicators</strong> をクリックするか、チャート上で <strong>/</strong> を押します。</li><li>チャートの右側に <strong>Add indicator</strong> パネルが開きます。<strong>Search</strong> に名前を入力して探すか（例：<code>rsi</code>、<code>moving average</code>）、<strong>Momentum</strong> や <strong>Levels</strong> などのグループボタンを選ぶか、一覧をスクロールします。</li><li>行の <strong>Add</strong> をクリックします。インジケーターがすぐにチャートに表示され、その行に <strong>Added</strong> と表示されます。いくつでも追加できます。</li><li><strong>Done</strong> をクリックする（または <strong>Esc</strong> を押す）とパネルが閉じます。追加したものはそのまま残ります。</li></ol>
+<p>違うものを追加してしまったときは、パネルのタイトル下の行にある <strong>Undo</strong> をクリックします。追加するたびに数秒間表示されます。</p>
+<figure><img src="images/indicators-window.png" alt="On this chart に EMA と RSI が並んだ Add indicator パネル" loading="lazy"></figure>
+<p>知っておくと便利なこと：</p>
+<ul><li>パネルのタイトル下の行には、追加先のチャートが表示されます（例：<em>Adds to the ES chart</em>）。パネルを開いたまま別のチャートをクリックすると、追加先がそのチャートに変わります。</li><li><strong>On this chart</strong> ボタンには、そのチャートのインジケーターが一覧表示され、それぞれに <strong>Remove</strong> があります。</li><li>キーボードの場合：検索欄で <strong>Down</strong> を押すと一覧に移り、<strong>Up</strong> と <strong>Down</strong> で移動し、<strong>Enter</strong> で追加します。検索欄で <strong>Enter</strong> を押すと、最初の候補が追加されます。</li><li>同じインジケーターを複数追加できます（例：期間の違う EMA を 2 本）。その行に、チャート上にいくつあるかが表示されます。</li><li>1 つのチャートに追加できるインジケーターは最大 <strong>10</strong> 個です。</li><li>インジケーターはチャートごとに設定します。レイアウトと一緒に保存され、銘柄や時間足を変えても残ります。</li><li><strong>Ctrl + K</strong>（Mac：<strong>Cmd + K</strong>）を押し、<code>rsi</code> などの名前を入力して <strong>Enter</strong> を押しても追加できます。アクティブなチャートにすぐ追加されます。<a href="keyboard-shortcuts.html">キーボードショートカット</a>をご覧ください。</li></ul>
+<h2 id="where-indicators-show"><a class="anchor" href="#where-indicators-show" aria-label="Link to this section">#</a>インジケーターの表示場所</h2>
+<div class="table-wrap"><table><thead><tr><th>種類</th><th>表示される場所</th></tr></thead><tbody><tr><td>移動平均、VWAP、ボリンジャーバンド</td><td>価格チャート上、ローソク足に重ねて</td></tr><tr><td>出来高平均</td><td>価格チャート下部の出来高バーに重ねて</td></tr><tr><td>RSI、MACD、ストキャスティクス、ATR</td><td>価格チャートの下の専用パネル</td></tr></tbody></table></div>
+<p>価格チャートと下のパネルの間の線をドラッグすると、パネルの高さを変えられます。変えた高さはレイアウトと一緒に保存されます。</p>
+<h2 id="the-indicator-list-on-the-chart"><a class="anchor" href="#the-indicator-list-on-the-chart" aria-label="Link to this section">#</a>チャート上のインジケーター一覧</h2>
+<p>チャートヘッダー（各チャートの左上）には、<strong>2 indicators</strong> のようなボタンがあります。クリックすると、そのチャートのインジケーター一覧を表示したり隠したりできます。各行には、インジケーター名と入力値（例：<code>EMA(9)</code>、<code>RSI(14)</code>）と、マウス位置の足での値が表示されます。</p>
+<p>各行の先頭には、インジケーターの色の点があります。点をクリックするとインジケーターが非表示になり（点が中抜きになります）、もう一度クリックすると表示されます。行の末尾の <strong>⋯</strong> を押すと、短いメニューが開きます：</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>働き</th></tr></thead><tbody><tr><td><strong>Hide</strong> / <strong>Show</strong></td><td>インジケーターをチャートに残したまま非表示にします。または再び表示します。</td></tr><tr><td><strong>Settings…</strong></td><td>設定パネルを開きます。名前をダブルクリックしても同じです。</td></tr><tr><td><strong>Add alert…</strong></td><td>そのインジケーターの線の 1 本にアラートを設定します。<a href="alerts.html">アラート</a>をご覧ください。</td></tr><tr><td><strong>Remove</strong></td><td>チャートから削除します。</td></tr></tbody></table></div>
+<p>チャートの下の専用パネルに表示されるインジケーターは、パネル左上の小さなラベルに名前が表示され、その横に値が並びます。</p>
+<h2 id="change-an-indicators-settings"><a class="anchor" href="#change-an-indicators-settings" aria-label="Link to this section">#</a>インジケーターの設定を変える</h2>
+<ol><li>行の <strong>⋯</strong> をクリックして <strong>Settings…</strong> を選ぶか、名前をダブルクリックします。</li><li>チャート領域の右端にパネルが開きます（スマートフォンでは画面下部）。チャートは幅が狭くなり、パネルの横でそのまま操作できます。</li><li>入力値を変更します。変更はすぐにチャートに反映され、保存されます。OK ボタンはありません。</li><li><strong>Done</strong> をクリックする（または <strong>Esc</strong> を押す）とパネルが閉じます。</li></ol>
+<p>パネルを開いている間は、<strong>Undo changes</strong>（何か変更すると、タイトルの下に表示されます）で、パネルを開いたときの入力値に戻せます。</p>
+<p>パネル上部の <strong>Defaults</strong> メニューには 2 つの項目があります：</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>働き</th></tr></thead><tbody><tr><td><strong>Reset settings</strong></td><td>すべての入力値を初期値に戻します。<strong>Undo changes</strong> で元に戻すこともできます。</td></tr><tr><td><strong>Save as default</strong></td><td>この種類のインジケーターを新しく追加すると、どのチャート・銘柄でもこの入力値で始まります。</td></tr></tbody></table></div>
+<p>設定は、このチャートのこのインジケーター 1 つだけに適用されます（パネルに <em>Applies to this chart</em> と表示されます）。</p>
+<figure><img src="images/indicator-settings.png" alt="チャートの横に開いた EMA の設定パネル：Length、Source、Line color、Line width" loading="lazy"></figure>
+<h2 id="remove-an-indicator"><a class="anchor" href="#remove-an-indicator" aria-label="Link to this section">#</a>インジケーターを削除する</h2>
+<ul><li>チャートのインジケーター一覧で、その行の <strong>Remove</strong>（x）をクリックします。または、</li><li><strong>Indicators</strong> を開き、<strong>On this chart</strong> の下でその横の x をクリックします。</li></ul>
+<p>削除すると、<em>Removed</em> とインジケーター名の通知が出て、数秒間 <strong>Undo</strong> ボタンが表示されます。通知が出ている間は <strong>Ctrl + Z</strong> でも元に戻せます。</p>
+<h2 id="built-in-indicators"><a class="anchor" href="#built-in-indicators" aria-label="Link to this section">#</a>内蔵インジケーター</h2>
+<p><strong>Add indicator</strong> パネルでは、次のグループに分けて表示されます。</p>
+<h3 id="moving-averages"><a class="anchor" href="#moving-averages" aria-label="Link to this section">#</a>移動平均</h3>
+<div class="table-wrap"><table><thead><tr><th>インジケーター</th><th>表示内容</th><th>主な入力項目（初期値）</th></tr></thead><tbody><tr><td><strong>Simple moving average</strong>（SMA）</td><td>直近の足の単純な平均です。</td><td><strong>Length</strong>（9）、<strong>Source</strong>（close）</td></tr><tr><td><strong>Exponential moving average</strong>（EMA）</td><td>新しい足ほど重みを大きくした平均で、早めに向きを変えます。</td><td><strong>Length</strong>（9）、<strong>Source</strong>（close）</td></tr></tbody></table></div>
+<h3 id="bands"><a class="anchor" href="#bands" aria-label="Link to this section">#</a>バンド</h3>
+<div class="table-wrap"><table><thead><tr><th>インジケーター</th><th>表示内容</th><th>主な入力項目（初期値）</th></tr></thead><tbody><tr><td><strong>Volume-weighted average price</strong>（VWAP）</td><td>取引時間帯（セッション）、週、または月の始まりからの、出来高で重み付けした平均価格です。上下にバンドを表示できます。</td><td><strong>Anchor period</strong>（Session。ほかに Week、Month）、<strong>Source</strong>（hlc3）、<strong>Bands calculation mode</strong>（Standard deviation または Percentage）、<strong>Band 1</strong>（オン、1）、<strong>Band 2</strong>（オフ、2）、<strong>Band 3</strong>（オフ、3）、<strong>Fill between bands</strong>（オン）</td></tr><tr><td><strong>Bollinger Bands</strong>（BB）</td><td>中心の平均線（ベース）と、その上下のバンドです。値動きが大きくなるとバンドが広がります。</td><td><strong>Length</strong>（20）、<strong>Basis MA type</strong>（SMA）、<strong>Source</strong>（close）、<strong>StdDev</strong>（2）、<strong>Background</strong>（オン）</td></tr></tbody></table></div>
+<p>VWAP には出来高が必要です。出来高のない足では、値の欄に <em>no volume</em> と表示されます。</p>
+<h3 id="oscillators"><a class="anchor" href="#oscillators" aria-label="Link to this section">#</a>オシレーター</h3>
+<div class="table-wrap"><table><thead><tr><th>インジケーター</th><th>表示内容</th><th>主な入力項目（初期値）</th></tr></thead><tbody><tr><td><strong>Relative strength index</strong>（RSI）</td><td>直近の上昇と下落のどちらが強いかを 0 から 100 で示します。</td><td><strong>Length</strong>（14）、<strong>Source</strong>（close）、<strong>Smoothing line</strong>（オン、SMA）、<strong>Smoothing length</strong>（14）、<strong>Upper level</strong>（70）、<strong>Lower level</strong>（30）、<strong>Middle line (50)</strong>（オン）</td></tr><tr><td><strong>Moving average convergence divergence</strong>（MACD）</td><td>短期と長期の平均の差（MACD ライン）、その平均（シグナルライン）、そしてこの 2 本の差を棒で示したもの（ヒストグラム）です。</td><td><strong>Fast length</strong>（12）、<strong>Slow length</strong>（26）、<strong>Source</strong>（close）、<strong>Signal smoothing</strong>（9）、<strong>Oscillator MA type</strong>（EMA）、<strong>Signal line MA type</strong>（EMA）</td></tr><tr><td><strong>Stochastic</strong>（Stoch）</td><td>直近の足の高値から安値までの範囲の中で、終値がどこにあるかを 0 から 100 で示します。%K がメインの線で、%D はその平均です。</td><td><strong>%K length</strong>（14）、<strong>%K smoothing</strong>（1）、<strong>%D smoothing</strong>（3）、<strong>Upper level</strong>（80）、<strong>Lower level</strong>（20）、<strong>Middle line (50)</strong>（オン）</td></tr></tbody></table></div>
+<p>MACD のヒストグラムは 4 色です。0 より上か下か、そして伸びているか縮んでいるかで色が変わります。</p>
+<h3 id="volatility"><a class="anchor" href="#volatility" aria-label="Link to this section">#</a>ボラティリティ</h3>
+<div class="table-wrap"><table><thead><tr><th>インジケーター</th><th>表示内容</th><th>主な入力項目（初期値）</th></tr></thead><tbody><tr><td><strong>Average true range</strong>（ATR）</td><td>1 本の足で価格が平均どれだけ動くかを、価格の単位で示します。</td><td><strong>Length</strong>（14）、<strong>Smoothing</strong>（RMA。ほかに SMA、EMA、WMA）</td></tr></tbody></table></div>
+<h3 id="volume"><a class="anchor" href="#volume" aria-label="Link to this section">#</a>出来高</h3>
+<div class="table-wrap"><table><thead><tr><th>インジケーター</th><th>表示内容</th><th>主な入力項目（初期値）</th></tr></thead><tbody><tr><td><strong>Volume average</strong>（Vol MA）</td><td>直近の足の平均出来高を、出来高バーに重ねた線で示します。</td><td><strong>Length</strong>（20）</td></tr></tbody></table></div>
+<p>追加すると出来高バーがオンになります。あとで出来高バーをオフにすると、値の欄に <em>volume off</em> と表示されます。</p>
+<h3 id="events"><a class="anchor" href="#events" aria-label="Link to this section">#</a>イベント</h3>
+<p><strong>News events</strong> は、経済指標などのニュースの発表時刻に線を引きます。1 時間足以下のすべてのチャートに表示されます。これは <strong>Add indicator</strong> パネルのチェックボックスで、1 つのチャートに追加するインジケーターではありません。発表予定は、米国の発表カレンダー（自動）と、ご自身で追加したカレンダーファイル（追加した場合）から読み込みます。<strong>Settings &gt; Markers</strong> をご覧ください。</p>
+<h3 id="inputs-most-indicators-share"><a class="anchor" href="#inputs-most-indicators-share" aria-label="Link to this section">#</a>多くのインジケーターに共通の入力項目</h3>
+<div class="table-wrap"><table><thead><tr><th>入力項目</th><th>意味</th></tr></thead><tbody><tr><td><strong>Length</strong></td><td>インジケーターが何本前までの足を見るか。</td></tr><tr><td><strong>Source</strong></td><td>使う価格：close、open、high、low、hl2（高値と安値の平均）、hlc3（高値・安値・終値の平均）、ohlc4（4 つすべての平均）。</td></tr><tr><td><strong>Line color</strong>、<strong>Line width</strong></td><td>線の見た目（太さは 1 から 4）。</td></tr><tr><td><strong>Background</strong></td><td>2 本の線や水準の間の塗りつぶしと、その色。</td></tr></tbody></table></div>
+<h2 id="indicators-and-heikin-ashi"><a class="anchor" href="#indicators-and-heikin-ashi" aria-label="Link to this section">#</a>インジケーターと平均足</h2>
+<p><strong>Heikin Ashi</strong> チャートでも、インジケーターは平均化したローソク足ではなく実際の価格を使います。<a href="charts.html">チャート</a>をご覧ください。</p>
+<h2 id="see-also"><a class="anchor" href="#see-also" aria-label="Link to this section">#</a>関連ページ</h2>
+<ul><li><a href="charts.html">チャート</a></li><li><a href="alerts.html">アラート</a></li><li><a href="keyboard-shortcuts.html">キーボードショートカット</a></li></ul>
+    </article>
+    <nav class="pager" aria-label="前のページと次のページ"><a class="prev" href="drawing-tools.html"><span class="pager-dir"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>前へ</span><span class="pager-title">描画ツール</span></a><a class="next" href="replay.html"><span class="pager-dir">次へ<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pager-title">バーリプレイ</span></a></nav>
+    <footer class="foot">ChartMason はチャートアプリです。このバージョンは価格を読み込むだけで、注文ボタンはありません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容"><div class="toc-title">このページの内容</div><ul><li class="l2"><a href="#add-an-indicator">インジケーターを追加する</a></li><li class="l2"><a href="#where-indicators-show">インジケーターの表示場所</a></li><li class="l2"><a href="#the-indicator-list-on-the-chart">チャート上のインジケーター一覧</a></li><li class="l2"><a href="#change-an-indicators-settings">インジケーターの設定を変える</a></li><li class="l2"><a href="#remove-an-indicator">インジケーターを削除する</a></li><li class="l2"><a href="#built-in-indicators">内蔵インジケーター</a></li><li class="l3"><a href="#moving-averages">移動平均</a></li><li class="l3"><a href="#bands">バンド</a></li><li class="l3"><a href="#oscillators">オシレーター</a></li><li class="l3"><a href="#volatility">ボラティリティ</a></li><li class="l3"><a href="#volume">出来高</a></li><li class="l3"><a href="#events">イベント</a></li><li class="l3"><a href="#inputs-most-indicators-share">多くのインジケーターに共通の入力項目</a></li><li class="l2"><a href="#indicators-and-heikin-ashi">インジケーターと平均足</a></li><li class="l2"><a href="#see-also">関連ページ</a></li></ul></aside>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="ガイドを検索" hidden>
+  <div class="search-box">
+    <div class="search-field"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" placeholder="ガイドを検索" aria-label="ガイドを検索" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script src="search-index.js"></script>
+<script src="site.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

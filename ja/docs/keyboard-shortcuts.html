@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キーボードショートカット - ChartMason ユーザーガイド</title>
+<meta name="description" content="ChartMason で使うキーの一覧です。同じ一覧はアプリのメニュー、ツールチップ、コマンドボックス、そして Settings &amp;gt; Keyboard にも表示され、そこでキーを変更できます。">
+<link rel="alternate" hreflang="en" href="https://chartmason.app/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="es" href="https://chartmason.app/es/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://chartmason.app/zh-cn/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="pt-BR" href="https://chartmason.app/pt-br/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="fr" href="https://chartmason.app/fr/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="de" href="https://chartmason.app/de/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="ja" href="https://chartmason.app/ja/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="x-default" href="https://chartmason.app/docs/keyboard-shortcuts.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lang.css">
+<script>try{var t=localStorage.getItem('cm-docs-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--logo-tile)"/><g transform="translate(128 128) scale(1.17) translate(-125.5 -128)"><path d="M97.78 103.25 A33 38.5 0 1 0 97.78 152.75" fill="none" stroke="var(--logo-ink)" stroke-width="24"/><path d="M123.5 177 L123.5 79 L143 79 L175 127 L207 79 L226.5 79 L226.5 177 L206.5 177 L206.5 110 L176.5 158 L173.5 158 L143.5 110 L143.5 177 Z" fill="var(--logo-ink)" stroke="var(--logo-ink)" stroke-width="4" stroke-linejoin="round"/></g></svg><span>ChartMason</span><span class="brand-docs">ガイド</span></a>
+  <button class="search-btn" type="button" aria-label="ガイドを検索"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>ガイドを検索</span><kbd>Ctrl K</kbd></button>
+  <div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="言語: 日本語"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">日本語</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="../../docs/keyboard-shortcuts.html" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../es/docs/keyboard-shortcuts.html" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="../../zh-cn/docs/keyboard-shortcuts.html" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a></li><li><a href="../../pt-br/docs/keyboard-shortcuts.html" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="../../fr/docs/keyboard-shortcuts.html" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="../../de/docs/keyboard-shortcuts.html" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="keyboard-shortcuts.html" hreflang="ja" lang="ja" aria-current="true"><span>日本語</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+  <button class="icon-btn theme-btn" type="button" aria-label="ライトモードとダークモードを切り替える"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-sun"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-moon"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="ガイド"><div class="nav-group"><div class="nav-title">はじめに</div><ul><li><a href="index.html" class="">概要</a></li><li><a href="install.html" class="">インストール</a></li><li><a href="updating.html" class="">アップデート</a></li></ul></div><div class="nav-group"><div class="nav-title">チャート</div><ul><li><a href="charts.html" class="">チャート</a></li><li><a href="compare.html" class="">銘柄の比較</a></li><li><a href="keyboard-shortcuts.html" class="">キーボードショートカット</a></li><li><a href="seconds-charts.html" class="">秒足チャート</a></li></ul></div><div class="nav-group nav-single"><a href="drawing-tools.html" class="nav-title">描画</a></div><div class="nav-group nav-single"><a href="indicators.html" class="nav-title">インジケーター</a></div><div class="nav-group nav-single"><a href="replay.html" class="nav-title">リプレイ</a></div><div class="nav-group nav-single"><a href="alerts.html" class="nav-title">アラート</a></div><div class="nav-group nav-single"><a href="watchlist.html" class="nav-title">ウォッチリスト</a></div><div class="nav-group"><div class="nav-title">データとインポート</div><ul><li><a href="importing-data.html" class="">データのインポート</a></li><li><a href="where-to-get-data.html" class="">過去の価格データの入手先</a></li><li><a href="your-data.html" class="">データフォルダー</a></li></ul></div><div class="nav-group"><div class="nav-title">証券会社との接続</div><ul><li><a href="connecting-a-broker.html" class="">仕組み</a></li><li><a href="providers-binance.html" class="">Binance（ベータ版）</a></li><li><a href="providers-oanda.html" class="">OANDA（ベータ版）</a></li><li><a href="providers-tradestation.html" class="">TradeStation</a></li><li><a href="providers-ibkr.html" class="">Interactive Brokers（ベータ版）</a></li><li><a href="providers-schwab.html" class="">Schwab（ベータ版）</a></li><li><a href="providers-projectx.html" class="">TopstepX / ProjectX（ベータ版）</a></li></ul></div><div class="nav-group nav-single"><a href="settings.html" class="nav-title">設定</a></div><div class="nav-group nav-single"><a href="troubleshooting.html" class="nav-title">トラブルシューティング</a></div><div class="nav-group nav-single"><a href="faq.html" class="nav-title">よくある質問</a></div></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="content">
+    <article>
+      <div class="eyebrow">チャート</div>
+      <h1>キーボードショートカット</h1>
+      
+      <p>ChartMason で使うキーの一覧です。同じ一覧はアプリのメニュー、ツールチップ、コマンドボックス、そして <strong>Settings &gt; Keyboard</strong> にも表示され、そこでキーを変更できます。</p>
+<p>Mac では、コマンドボックス、元に戻す、やり直しの操作について、このページの <strong>Ctrl</strong> を <strong>Cmd</strong> に読み替えてください。</p>
+<p>ほとんどのキーは、チャートにフォーカスがあるときに使えます。先にチャートをクリックしてください。入力欄に文字を入力している間は働きません。</p>
+<h2 id="the-command-box"><a class="anchor" href="#the-command-box" aria-label="Link to this section">#</a>コマンドボックス</h2>
+<p>どこでも <strong>Ctrl + K</strong>（Mac：<strong>Cmd + K</strong>）を押すとコマンドボックスが開きます。したいことを入力して <strong>Enter</strong> を押します：</p>
+<div class="table-wrap"><table><thead><tr><th>入力するもの</th><th>結果</th></tr></thead><tbody><tr><td>銘柄（<code>ES</code> など）</td><td>その銘柄をチャートに表示</td></tr><tr><td>ツール（<code>fib</code> など）</td><td>その描画ツール</td></tr><tr><td>インジケーター（<code>rsi</code> など）</td><td>そのインジケーター</td></tr><tr><td>時間足（<code>5m</code> など）</td><td>その時間足</td></tr><tr><td>操作（<code>replay</code>、<code>light mode</code>、<code>report</code> など）</td><td>その操作</td></tr></tbody></table></div>
+<p>先頭に <code>&gt;</code> を入力すると、操作だけが表示されます。<strong>↑</strong> と <strong>↓</strong> で移動し、<strong>Esc</strong> で閉じます。ショートカットがある行には、そのショートカットが表示されます。</p>
+<h2 id="general"><a class="anchor" href="#general" aria-label="Link to this section">#</a>全般</h2>
+<div class="table-wrap"><table><thead><tr><th>キー</th><th>働き</th></tr></thead><tbody><tr><td><strong>Ctrl + K</strong></td><td>コマンドボックス：銘柄、ツール、インジケーター、時間足、操作を検索</td></tr><tr><td><strong>A–Z</strong></td><td>銘柄検索（チャート上で銘柄を入力し始める）</td></tr><tr><td><strong>0–9</strong></td><td>時間足の変更（チャート上で数字を入力。例：5 を入力して Enter）</td></tr><tr><td><strong>,</strong></td><td>空の時間足入力欄（続けて D、W、M のいずれかを入力して Enter）</td></tr><tr><td><strong>/</strong></td><td>インジケーター</td></tr><tr><td><strong>Alt + A</strong></td><td>アラートを作成</td></tr><tr><td><strong>Ctrl + S</strong></td><td>レイアウトを保存</td></tr><tr><td><strong>Ctrl + Alt + A</strong></td><td>Settings：Appearance</td></tr><tr><td><strong>F6</strong></td><td>上部バー、描画ツール、チャート、サイドパネルの間を移動（Shift + F6 で逆方向）</td></tr><tr><td><strong>Ctrl + Alt + Shift + A</strong></td><td>外観の切り替え：System、Light、Dark</td></tr><tr><td><strong>↑ ↓</strong></td><td>リスト（お気に入り、保存したレイアウト、アラート）を上下に移動。Home と End で先頭と末尾へ</td></tr><tr><td><strong>F2</strong></td><td>Load layout で選んだ保存済みレイアウトの名前を変更</td></tr></tbody></table></div>
+<h2 id="drawing"><a class="anchor" href="#drawing" aria-label="Link to this section">#</a>描画</h2>
+<div class="table-wrap"><table><thead><tr><th>キー</th><th>働き</th></tr></thead><tbody><tr><td><strong>Ctrl + Z</strong></td><td>元に戻す</td></tr><tr><td><strong>Ctrl + Y</strong></td><td>やり直し（Ctrl + Shift + Z でも可）</td></tr><tr><td><strong>Esc</strong></td><td>開いているメニューを閉じる。メニューがなければ Cross（描画を終了）</td></tr><tr><td><strong>Alt + T</strong></td><td>トレンドライン</td></tr><tr><td><strong>Alt + H</strong></td><td>水平線</td></tr><tr><td><strong>Alt + V</strong></td><td>垂直線</td></tr><tr><td><strong>Alt + Shift + R</strong></td><td>四角形</td></tr><tr><td><strong>Alt + F</strong></td><td>フィボナッチ・リトレースメント</td></tr><tr><td><strong>Delete</strong></td><td>選択した描画を削除（Backspace でも可）</td></tr></tbody></table></div>
+<h2 id="chart"><a class="anchor" href="#chart" aria-label="Link to this section">#</a>チャート</h2>
+<div class="table-wrap"><table><thead><tr><th>キー</th><th>働き</th></tr></thead><tbody><tr><td><strong>Alt + R</strong></td><td>チャートの表示をリセット</td></tr><tr><td><strong>Alt + Shift + →</strong></td><td>最新の足までスクロール</td></tr><tr><td><strong>Alt + L</strong></td><td>対数スケールのオン／オフ</td></tr><tr><td><strong>Alt + P</strong></td><td>パーセントスケールのオン／オフ</td></tr></tbody></table></div>
+<h2 id="snapshot"><a class="anchor" href="#snapshot" aria-label="Link to this section">#</a>スナップショット</h2>
+<div class="table-wrap"><table><thead><tr><th>キー</th><th>働き</th></tr></thead><tbody><tr><td><strong>Ctrl + Alt + S</strong></td><td>画像をダウンロード</td></tr><tr><td><strong>Ctrl + Shift + S</strong></td><td>画像をコピー</td></tr><tr><td><strong>Alt + S</strong></td><td>リンクをコピー</td></tr></tbody></table></div>
+<h2 id="replay"><a class="anchor" href="#replay" aria-label="Link to this section">#</a>リプレイ</h2>
+<div class="table-wrap"><table><thead><tr><th>キー</th><th>働き</th></tr></thead><tbody><tr><td><strong>Shift + ↓</strong></td><td>再生／一時停止</td></tr><tr><td><strong>Shift + ←</strong></td><td>1 ステップ戻る</td></tr><tr><td><strong>Shift + →</strong></td><td>1 本進む</td></tr></tbody></table></div>
+<h2 id="change-a-key"><a class="anchor" href="#change-a-key" aria-label="Link to this section">#</a>キーを変更する</h2>
+<ol><li><strong>Settings &gt; Keyboard</strong> を開きます。すべてのショートカットが一覧表示されます。</li><li>変更したいキーをクリックし、新しいキーを押します。<strong>Esc</strong> を押すと、変更せずに終了します。</li><li>新しいキーはすぐに保存されます。<strong>Reset</strong> でキーを元に戻せます。</li></ol>
+<p>次の場合、ChartMason はそのキーを受け付けず、理由を表示します：</p>
+<ul><li>すでに別の操作で使われている。</li><li>文字や数字を単独で使おうとしている（これらは銘柄や時間足の入力に使われます。<strong>Ctrl</strong> か <strong>Alt</strong> を組み合わせてください）。</li><li>ブラウザーが自身で使うキーである（例：<strong>Ctrl + W</strong>、<strong>Ctrl + T</strong>、<strong>F5</strong>、<strong>F12</strong>）。</li></ul>
+<p><strong>Reset</strong> は 1 つのキーを元に戻します。<strong>Reset all</strong> はすべてのキーを元に戻します。メニュー、ツールチップ、コマンドボックスには、設定したキーが表示されます。</p>
+<p>次のキーは変更できません：銘柄の入力（<strong>A–Z</strong>）、時間足の入力（<strong>0–9</strong>）、リストの矢印キー、<strong>Esc</strong>。</p>
+    </article>
+    <nav class="pager" aria-label="前のページと次のページ"><a class="prev" href="compare.html"><span class="pager-dir"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>前へ</span><span class="pager-title">銘柄の比較</span></a><a class="next" href="seconds-charts.html"><span class="pager-dir">次へ<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pager-title">秒足チャート</span></a></nav>
+    <footer class="foot">ChartMason はチャートアプリです。このバージョンは価格を読み込むだけで、注文ボタンはありません。</footer>
+  </main>
+  <aside class="toc" aria-label="このページの内容"><div class="toc-title">このページの内容</div><ul><li class="l2"><a href="#the-command-box">コマンドボックス</a></li><li class="l2"><a href="#general">全般</a></li><li class="l2"><a href="#drawing">描画</a></li><li class="l2"><a href="#chart">チャート</a></li><li class="l2"><a href="#snapshot">スナップショット</a></li><li class="l2"><a href="#replay">リプレイ</a></li><li class="l2"><a href="#change-a-key">キーを変更する</a></li></ul></aside>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="ガイドを検索" hidden>
+  <div class="search-box">
+    <div class="search-field"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" placeholder="ガイドを検索" aria-label="ガイドを検索" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script src="search-index.js"></script>
+<script src="site.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>
