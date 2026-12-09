@@ -134,6 +134,8 @@ article th { text-align: left; font-weight: 600; color: var(--strong); backgroun
 article th, article td { padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 article tbody tr:last-child td { border-bottom: 0; }
 article td code { white-space: nowrap; }
+/* Chinese and Japanese only: on a phone a short first column squeezed labels to one character per line */
+html[lang="zh-Hans"] article :is(th, td):first-child, html[lang="ja"] article :is(th, td):first-child { min-width: 5.5em; }
 blockquote { margin: 0 0 16px; padding: 2px 16px; border-left: 3px solid var(--line-2); color: var(--muted); }
 .callout { margin: 0 0 18px; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--line); border-left: 3px solid var(--tip); background: var(--tip-bg); }
 .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
