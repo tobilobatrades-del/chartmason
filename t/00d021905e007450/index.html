@@ -2,182 +2,156 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>ChartMason test download</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Download ChartMason</title>
+<meta name="description" content="Download ChartMason 1.0.0, a free desktop charting app, for Mac and Windows.">
 <style>
-  /* Colours and fonts are the app's own (public/style.css, dark first; light when the computer asks for it). */
-  :root {
-    color-scheme: dark;
-    --font: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", sans-serif;
-    --bg: #000000; --dlg: #1e1e1e; --bar-bg: #131313; --field: #171717; --hover: #2e2e2e;
-    --border: #303030; --line: #262626; --edge: #434343;
-    --text: #b8b8b8; --strong: #f2f2f2; --muted: #b4b4b4; --faint: #8c8c8c;
-    --accent: #2962ff; --accent-hover: #1e53e5; --on-accent: #ffffff; --link: #6e9bff; --link-hover: #8fb2ff;
-    --up: #089981; --wait: #f0b90b; --tile: #2e2e2e; --tile-text: #f4f4f2;
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      color-scheme: light;
-      --bg: #ffffff; --dlg: #ffffff; --bar-bg: #ffffff; --field: #f0f3fa; --hover: #f0f3fa;
-      --border: #e0e3eb; --line: #e0e3eb; --edge: #d1d4dc;
-      --text: #2a2e39; --strong: #131722; --muted: #6a6d78; --faint: #6f727d;
-      --link: #2962ff; --link-hover: #1e53e5; --up: #089981; --wait: #a86400; --tile: #2e2e2e; --tile-text: #f4f4f2;
-    }
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 var(--font); }
-  a { color: var(--link); }
-  a:hover { color: var(--link-hover); }
-  .top { display: flex; align-items: center; gap: 10px; padding: 0 16px; height: 48px; background: var(--bar-bg);
-    border-bottom: 1px solid var(--border); }
-  .top svg { width: 28px; height: 28px; flex: none; }
-  .top .name { color: var(--strong); font-weight: 600; font-size: 16px; }
-  .top .tag { margin-left: auto; font-size: 12px; color: var(--wait); border: 1px solid var(--edge); border-radius: 999px;
-    padding: 2px 10px; white-space: nowrap; }
-  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 48px; }
-  h1 { color: var(--strong); font-size: 30px; line-height: 1.2; margin: 0 0 8px; font-weight: 600; }
-  h2 { color: var(--strong); font-size: 19px; margin: 0 0 12px; font-weight: 600; }
-  h3 { color: var(--strong); font-size: 15px; margin: 16px 0 6px; font-weight: 600; }
-  p { margin: 0 0 10px; }
-  .lead { font-size: 17px; color: var(--muted); margin-bottom: 14px; }
-  .meta { font-size: 13px; color: var(--faint); margin-bottom: 24px; }
-  .notice { border: 1px solid var(--edge); border-left: 3px solid var(--wait); background: var(--dlg); border-radius: 6px;
-    padding: 12px 14px; margin: 0 0 28px; color: var(--strong); }
-  .downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-  .dl { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 64px; padding: 10px 18px;
-    border-radius: 6px; background: var(--accent); border: 1px solid var(--accent); color: var(--on-accent);
-    text-decoration: none; }
-  .dl:hover { background: var(--accent-hover); color: var(--on-accent); }
-  .dl:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
-  .dl b { font-size: 16px; font-weight: 600; }
-  .dl span { font-size: 13px; opacity: .9; }
-  .needs { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
-  section { background: var(--dlg); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 16px; }
-  ol, ul { margin: 0 0 10px; padding-left: 22px; }
-  li { margin-bottom: 6px; }
-  code, .sum { font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace; font-size: 13px; }
-  code { background: var(--field); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
-  .sums { display: grid; gap: 8px; margin: 10px 0 12px; }
-  .sumrow { background: var(--field); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
-  .sumrow .file { color: var(--strong); font-size: 13px; margin-bottom: 2px; }
-  .sum { color: var(--text); overflow-wrap: anywhere; user-select: all; }
-  .warn { color: var(--strong); }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .ok { color: var(--up); }
-  footer { color: var(--faint); font-size: 13px; text-align: center; padding-top: 12px; }
-  @media (max-width: 640px) {
-    h1 { font-size: 25px; }
-    .downloads, .cols { grid-template-columns: 1fr; gap: 10px; }
-    section { padding: 16px; }
-    .top .tag { font-size: 11px; }
-  }
+/* VOICE work: a quiet download page, same family as the chartmason.app home page
+   IDEA a release shelf: one row per system, each file a small card, nothing else competing
+   PICTURE the cards themselves, centred under the title
+   COLOUR the home page's near-black ground, white ink, grey text, its blue only for the version and focus
+   TYPE the home page's system face (Inter / Segoe UI), mono for commands
+   LAYOUT home page nav on top, one 560px centred column, cards two across; stacks to one on a phone */
+:root {
+  color-scheme: dark;
+  --bg: #050608; --panel: #0c0d10; --panel-2: #121419; --line: #1c1f26; --line-2: #2a2e37;
+  --text: #f5f5f7; --grey: #8e8e99; --muted: #b4b4bd; --blue: #3b6cf6; --blue-hi: #5482ff;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { background: var(--bg); }
+body { margin: 0; color: var(--text); overflow-x: clip;
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; }
+.logo { width: 22px; height: 22px; border-radius: 6px; background: var(--text); color: #000; display: grid; place-items: center; font-size: 10px; font-weight: 800; }
+.nav nav { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+.nav nav a:hover, footer a:hover, .note a:hover { color: var(--text); }
+
+main { max-width: 600px; margin: 0 auto; padding: 72px max(20px, env(safe-area-inset-right, 0px)) 90px max(20px, env(safe-area-inset-left, 0px)); }
+.head { text-align: center; margin-bottom: 52px; }
+.head h1 { display: inline-flex; align-items: center; gap: 14px; margin: 0; font-size: clamp(30px, 5vw, 40px); line-height: 1.1; font-weight: 600; letter-spacing: -.9px; }
+.mark { width: 42px; height: 42px; border-radius: 11px; background: var(--text); color: #000; display: grid; place-items: center; font-size: 16px; font-weight: 800; letter-spacing: 0; flex: none; }
+.pill { display: inline-flex; gap: 8px; margin-top: 18px; padding: 5px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--panel); font-size: 13px; color: var(--muted); }
+.pill b { color: var(--text); font-weight: 600; }
+
+.os { margin-bottom: 38px; }
+.os h2 { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; letter-spacing: -.1px; }
+.os h2 svg { width: 15px; height: 15px; fill: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); transition: border-color .15s, background .15s; }
+.card:hover { border-color: var(--line-2); background: var(--panel-2); }
+.card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.card .ic { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--bg); display: grid; place-items: center; font-size: 10px; font-weight: 800; color: var(--muted); flex: none; }
+.card b { display: block; font-size: 14.5px; font-weight: 600; }
+.card span { display: block; font-size: 12.5px; color: var(--grey); }
+.card .arrow { margin-left: auto; color: var(--grey); font-size: 15px; }
+.card:hover .arrow { color: var(--text); }
+.note { margin: 10px 0 0; font-size: 13.5px; color: var(--grey); }
+.note a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.note b { color: var(--muted); font-weight: 600; }
+
+.cmd { display: inline-block; margin: 6px 6px 0 0; padding: 7px 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel); font: 12.5px/1.4 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+.facts li { position: relative; padding-left: 18px; }
+.facts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-hi); }
+.foot-note { margin-top: 44px; text-align: center; font-size: 13.5px; color: var(--grey); }
+.foot-note a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+
+footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--grey); font-size: 14px; }
+.fcols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
+.fcols h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 0 0 12px; }
+.fcols a { display: block; margin-bottom: 8px; }
+.fcols a.brand { display: flex; color: var(--text); }
+.fcols p { margin: 0; }
+@media (max-width: 600px) {
+  main { padding-top: 48px; }
+  .head h1 { gap: 10px; }
+  .mark { width: 34px; height: 34px; font-size: 13px; border-radius: 9px; }
+  .cards, .fcols { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
-<header class="top">
-  <svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--tile)"/><g transform="translate(128 128) scale(1.17) translate(-125.5 -128)"><path d="M97.78 103.25 A33 38.5 0 1 0 97.78 152.75" fill="none" stroke="var(--tile-text)" stroke-width="24"/><path d="M123.5 177 L123.5 79 L143 79 L175 127 L207 79 L226.5 79 L226.5 177 L206.5 177 L206.5 110 L176.5 158 L173.5 158 L143.5 110 L143.5 177 Z" fill="var(--tile-text)" stroke="var(--tile-text)" stroke-width="4" stroke-linejoin="round"/></g></svg>
-  <span class="name">ChartMason</span>
-  <span class="tag">Test version</span>
-</header>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="/"><span class="logo">CM</span>ChartMason</a>
+    <nav>
+      <a href="/docs/">Help</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+  </header>
+</div>
 
 <main>
-  <h1>Thank you for testing ChartMason</h1>
-  <p class="lead">A free charting app for traders. It runs on your own computer and opens in your web browser.
-    This is a test version, so some things might break. Your reports help us fix them.</p>
-  <p class="meta">Version 0.1.2 &middot; Built Sat, Dec 5, 2026</p>
-
-  <div class="notice"><b>Please do not share this page.</b> The test is for invited people only. Please do not pass on
-    the link or the download files. If a friend wants to try it, tell us and we will invite them.</div>
-
-  <div class="downloads">
-    <a class="dl" href="https://github.com/tobilobatrades-del/chartmason-downloads/releases/download/v0.1.2/ChartMason-0.1.2-win-x64.zip"><b>Download for Windows</b><span>Windows 10 or 11, 64-bit &middot; zip file</span></a>
-    <a class="dl" href="https://github.com/tobilobatrades-del/chartmason-downloads/releases/download/v0.1.2/ChartMason-0.1.2-mac.tar.gz"><b>Download for Mac</b><span>macOS 13.5 or newer &middot; tar.gz file</span></a>
+  <div class="head">
+    <h1><span class="mark">CM</span>Download ChartMason</h1>
+    <div><span class="pill"><b>v1.0.0</b> Free &middot; Mac and Windows</span></div>
   </div>
-  <p class="needs">You need a web browser and nothing else. Everything ChartMason needs is inside the download.</p>
+  <p class="note" style="border:1px solid currentColor;border-radius:8px;padding:10px 12px"><b>Please do not share this page.</b> The test is for invited people only. Please do not pass on
+    the link or the download files. If a friend wants to try it, tell us and we will invite them.</p>
 
-  <section aria-labelledby="install">
-    <h2 id="install">Install and start</h2>
-    <div class="cols">
-      <div>
-        <h3>Windows</h3>
-        <ol>
-          <li>Your browser might say the file is not commonly downloaded. Choose <b>Keep</b> (or <b>Keep anyway</b>).</li>
-          <li>Right-click the zip file and pick <b>Extract All...</b>. Do not run it from inside the zip.</li>
-          <li>Open the new folder and double-click <b>ChartMason.cmd</b>.</li>
-          <li>If a blue box says <span class="warn">"Windows protected your PC"</span>, click <b>More info</b>, then
-            <b>Run anyway</b>. You do this once.</li>
-          <li>Your browser opens ChartMason. The first time, it shows its terms: read them and press <b>I agree</b>.
-            Keep the black window open while you use it.</li>
-        </ol>
-        <p><b>To stop:</b> close the black window, or double-click <b>Stop ChartMason.cmd</b>.</p>
-      </div>
-      <div>
-        <h3>Mac</h3>
-        <ol>
-          <li>Double-click the downloaded file. It unpacks into a folder. Move it where you like.</li>
-          <li>Open the folder and double-click <b>ChartMason.command</b>.</li>
-          <li>The first time, the Mac says <span class="warn">"ChartMason.command" Not Opened</span> (older macOS: it
-            "cannot be opened because it is from an unidentified developer"). Click <b>Done</b> or <b>OK</b>.</li>
-          <li>Open <b>System Settings &gt; Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. Then
-            double-click <b>ChartMason.command</b> again. You do this once.</li>
-          <li>Your browser opens ChartMason. The first time, it shows its terms: read them and press <b>I agree</b>.
-            Keep the Terminal window open while you use it.</li>
-        </ol>
-        <p><b>To stop:</b> close the Terminal window, or double-click <b>Stop ChartMason.command</b>.</p>
-      </div>
+  <section class="os" aria-labelledby="mac">
+    <h2 id="mac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>macOS</h2>
+    <div class="cards">
+      <a class="card" href="https://github.com/tobilobatrades-del/chartmason-downloads/releases/download/v1.0.0/ChartMason-1.0.0-mac-arm64.dmg">
+        <span class="ic">CM</span><div><b>Apple Silicon</b><span>M1 or newer &middot; .dmg &middot; 115 MB</span></div><span class="arrow" aria-hidden="true">&darr;</span></a>
+      <a class="card" href="https://github.com/tobilobatrades-del/chartmason-downloads/releases/download/v1.0.0/ChartMason-1.0.0-mac-x64.dmg">
+        <span class="ic">CM</span><div><b>Intel</b><span>Older Macs &middot; .dmg &middot; 121 MB</span></div><span class="arrow" aria-hidden="true">&darr;</span></a>
     </div>
+    <p class="note">macOS 12 or newer. Open the .dmg and drag <b>ChartMason</b> into Applications. Not sure which chip?
+      Apple menu &gt; About This Mac.</p>
   </section>
 
-  <section aria-labelledby="check">
-    <h2 id="check">Check your download (if you like)</h2>
-    <p>These numbers prove the file arrived whole and unchanged. Your computer works out the same number from your file.</p>
-    <div class="sums">
-      <div class="sumrow"><div class="file">Windows zip</div><div class="sum">b1bd774d9c380b1469f5b96b420979ad3903a519f528a5107025820dadf67100</div></div>
-      <div class="sumrow"><div class="file">Mac tar.gz</div><div class="sum">9cdf62ccd47d3cb6641e5329d91592a851e59beda2990d116002cb6428000dd9</div></div>
+  <section class="os" aria-labelledby="win">
+    <h2 id="win"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.5 10 3.4v7.8H2zM11 3.3 22 2v9.2H11zM2 12.2h8V20l-8-1.1zM11 12.2h11V22l-11-1.5z"/></svg>Windows</h2>
+    <div class="cards">
+      <a class="card" href="https://github.com/tobilobatrades-del/chartmason-downloads/releases/download/v1.0.0/ChartMason-Setup-1.0.0.exe">
+        <span class="ic">CM</span><div><b>Windows 10, 11</b><span>64-bit &middot; signed .exe &middot; 100 MB</span></div><span class="arrow" aria-hidden="true">&darr;</span></a>
     </div>
-    <p><b>Windows</b> (PowerShell, in the folder with the file): <code>Get-FileHash ChartMason-*-win-x64.zip</code></p>
-    <p><b>Mac</b> (Terminal, in the folder with the file): <code>shasum -a 256 ChartMason-*-mac.tar.gz</code></p>
+    <p class="note">Seeing <b>"Windows protected your PC"</b>? ChartMason is new, and Windows shows this for new apps until
+      enough people install them. Click <b>More info</b>, then <b>Run anyway</b>. The publisher shown is Oluwatobiloba Sanni,
+      ChartMason's founder.</p>
   </section>
 
-  <section aria-labelledby="try">
-    <h2 id="try">What to try</h2>
-    <ul>
-      <li><b>Charts and drawings:</b> change symbols and timeframes, try the chart types, draw trend lines and Fibonacci.</li>
-      <li><b>Bar replay:</b> click <b>Bar replay</b>, pick a past bar, then step forward or press play.</li>
-      <li><b>Layouts:</b> several charts in one window, saved under a name with <b>Ctrl + S</b>.</li>
-      <li><b>Watchlist and symbol search:</b> last price and change in percent, sections, drag to reorder.</li>
-      <li><b>Compare:</b> put a second symbol on the chart in percent.</li>
-      <li><b>Alerts:</b> on a price, on a trend line, or on an indicator such as RSI crossing a level.</li>
-      <li><b>Live prices</b> with your own account, in <b>Settings &gt; Data feeds</b>.</li>
-      <li><b>CSV import</b> of your own bars, or <b>Try with sample data</b> on the Welcome screen.</li>
-    </ul>
+  <section class="os" aria-labelledby="check">
+    <h2 id="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4z"/></svg>Check your download</h2>
+    <p class="note" style="margin-top:0">Your computer works out a fingerprint of each file. It should match these:</p>
+    <p class="note"><b>Windows installer</b><br><span class="cmd">8d9baf6504d99dcf3352d44136fd735fba11c521ff71554c80476c06b22caeed</span></p>
+    <p class="note"><b>Mac, Apple Silicon</b><br><span class="cmd">9fff14da2e059dabecb60666cfc9c7cb058ab769be1c2b3e13f71ab4ba5783c1</span></p>
+    <p class="note"><b>Mac, Intel</b><br><span class="cmd">dde56c3b6e5955825e35eb1cb8f16dd93e6aff8f063fae39227dcd299adea937</span></p>
+    <span class="cmd">Get-FileHash ChartMason-Setup-*.exe</span>
+    <span class="cmd">shasum -a 256 ChartMason-*-mac-*.dmg</span>
   </section>
 
-  <section aria-labelledby="report">
-    <h2 id="report">How to report a problem</h2>
-    <ol>
-      <li>In ChartMason, open <b>Settings &gt; About &gt; Report a problem</b>, or press <b>Ctrl + K</b> and type
-        <b>report</b>.</li>
-      <li>Say what happened, then click <b>Open email</b>. Nothing is sent until you send the email yourself.</li>
-      <li>If no email app opens, click <b>Copy report</b> and paste it into an email to
-        <a href="mailto:bugs@chartmason.app">bugs@chartmason.app</a>.</li>
-    </ol>
-    <p>If the app will not start at all, email <a href="mailto:bugs@chartmason.app">bugs@chartmason.app</a> with what
-      the window said.</p>
-  </section>
-
-  <section aria-labelledby="terms">
-    <h2 id="terms">Good to know</h2>
-    <ul>
-      <li><span class="ok">Charting only.</span> ChartMason cannot place orders. Data feeds read prices only.</li>
+  <section class="os" aria-labelledby="know">
+    <h2 id="know"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>Good to know</h2>
+    <ul class="facts">
+      <li>This version reads prices only and has no order button.</li>
+      <li>Your charts, layouts and settings stay on your computer.</li>
+      <li>Updates arrive inside the app, and it asks before installing one.</li>
       <li>Not financial advice. Every trading choice is yours.</li>
-      <li>Your charts and settings stay on your computer.</li>
-      <li>ChartMason is free to use. By using it you agree to the <a href="terms.html">terms</a>.</li>
     </ul>
   </section>
 
-  <footer>ChartMason &middot; Test version &middot; Please do not share this page.</footer>
+  <p class="foot-note">Need a hand? Read the <a href="/docs/install.html">install guide</a>. By downloading you agree to
+    the <a href="terms.html">terms</a>.</p>
 </main>
+
+<footer>
+  <div class="wrap fcols">
+    <div><a class="brand" href="/" style="margin-bottom:14px"><span class="logo">CM</span>ChartMason</a>
+      <p>&copy; 2026 ChartMason LLC.<br>For charting only, not trading advice.</p></div>
+    <div><h4>Product</h4><a href="/download.html">Download</a><a href="/docs/">Help</a><a href="/pro.html">Pro waiting list</a></div>
+    <div><h4>Company</h4><a href="/blog/">Blog</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+  </div>
+</footer>
 </body>
 </html>
