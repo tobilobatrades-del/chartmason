@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:4a7acec6299d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>ChartMason Pro: entre na lista de espera</title>
+<meta name="description" content="O ChartMason Pro adiciona prática, backtesting, um diário de trades, ferramentas de risco e um criador de indicadores com IA ao app de gráficos gratuito. Ainda não saiu: entre na lista de espera.">
+<meta property="og:title" content="ChartMason Pro: entre na lista de espera">
+<meta property="og:description" content="Prática, backtesting, um diário de trades, ferramentas de risco e um criador de indicadores com IA, no mesmo app. Os gráficos continuam gratuitos.">
+<meta property="og:image" content="https://chartmason.app/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ChartMason: gráficos para traders, feitos por um trader. chartmason.app">
+<meta property="og:url" content="https://chartmason.app/pt-br/pro.html">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --bg: #050608; --panel: #0c0d10; --panel-2: #121419; --line: #1c1f26; --line-2: #2a2e37;
+  --text: #f5f5f7; --grey: #8e8e99; --muted: #b4b4bd; --blue: #3b6cf6; --blue-hi: #5482ff;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* 5 announcement bar */
+.bar { border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--muted); text-align: center; padding: 9px 16px; }
+.bar b { color: var(--text); font-weight: 600; }
+.bar a { color: var(--text); margin-left: 8px; }
+
+/* nav */
+.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; }
+.brand .wm-a { font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.brand .wm-b { font-size: 17px; font-weight: 500; color: #a3a3a3; letter-spacing: -0.01em; margin-left: -9px; }
+.logo { width: 22px; height: 22px; border-radius: 6px; background: var(--text); color: #000; display: grid;
+  place-items: center; font-size: 10px; font-weight: 800; }
+.nav nav { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px;
+  font-size: 15px; font-weight: 600; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--text); }
+.btn.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.sm { height: 34px; padding: 0 14px; font-size: 13.5px; }
+
+/* 9 two-tone headline */
+.hero { padding: 84px 0 0; }
+h1 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.03; font-weight: 600; letter-spacing: -1.6px; margin: 0 0 26px; max-width: 900px; }
+h1 span, h2 span { color: var(--grey); display: block; }
+.sub { font-size: 18px; color: var(--muted); max-width: 560px; margin: 0 0 30px; }
+.cta { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.cta small { color: var(--grey); font-size: 13.5px; }
+
+/* 11 screenshot on our own dot pattern */
+.stage { position: relative; margin-top: 64px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
+  padding: 96px 80px 0; background: #07080b; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage .shot { position: relative; border: 1px solid var(--line-2); border-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden;
+  box-shadow: 0 -20px 80px -20px rgba(59,108,246,.25); }
+.shot img { display: block; width: 100%; }
+.cap { color: var(--grey); font-size: 13.5px; margin: 14px 0 0; }
+
+/* 1 + 10 numbered label left, story right */
+section { padding: 120px 0; border-top: 1px solid #101217; }
+.row { display: grid; grid-template-columns: 220px 1fr; gap: 40px; }
+.label { font-family: var(--mono); font-size: 13px; color: var(--grey); padding-top: 12px; }
+.label b { color: var(--blue-hi); font-weight: 500; margin-right: 10px; }
+h2 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; font-weight: 600; letter-spacing: -.9px; margin: 0 0 20px; }
+.body { color: var(--muted); font-size: 17px; max-width: 600px; margin: 0 0 36px; }
+.stage.small { margin-top: 0; padding: 40px 40px 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.tile { background: var(--panel); padding: 24px; }
+.tile b { display: block; font-weight: 600; margin-bottom: 6px; }
+.tile p { margin: 0; color: var(--grey); font-size: 14.5px; }
+.tile svg { display: block; margin-bottom: 18px; }
+
+/* 13 trust grid */
+.trust { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.trust div { background: var(--panel); padding: 28px; }
+.trust svg { display: block; margin-bottom: 16px; }
+.trust b { display: block; font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+.trust p { margin: 0; color: var(--grey); font-size: 15px; }
+
+ul.ticks { list-style: none; padding: 0; margin: 0 0 36px; display: grid; gap: 10px; color: var(--muted); }
+ul.ticks li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-hi); margin: 0 12px 2px 0; }
+
+/* 14 closing line */
+.final { position: relative; text-align: center; padding: 150px 0 170px; overflow: hidden; }
+.final canvas { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 60%; }
+.final h2 { font-size: clamp(40px, 6vw, 68px); letter-spacing: -1.4px; position: relative; }
+.final .cta { justify-content: center; position: relative; }
+
+/* 8 footer */
+footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--grey); font-size: 14px; }
+.fcols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
+.fcols h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 0 0 12px; }
+.fcols a { display: block; margin-bottom: 8px; }
+
+/* other pages strip (mockup only) */
+.other { background: #0a0b0e; border-top: 1px dashed var(--line-2); padding: 70px 0 90px; }
+.note { font-family: var(--mono); font-size: 12px; color: var(--blue-hi); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 18px; }
+.pages { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.page { border: 1px solid var(--line-2); border-radius: 14px; background: var(--bg); padding: 26px; }
+.page h3 { margin: 0 0 4px; font-size: 22px; font-weight: 600; letter-spacing: -.3px; }
+.page h3 span { color: var(--grey); }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--panel); }
+.card b { display: block; font-size: 14px; }
+.card p { margin: 2px 0 0; color: var(--grey); font-size: 13px; }
+.entry { margin-top: 18px; border-left: 1px solid var(--line-2); padding-left: 18px; }
+.entry .d { font-family: var(--mono); font-size: 12px; color: var(--grey); }
+.entry b { display: block; margin: 4px 0 8px; }
+.entry .mini { height: 90px; border-radius: 8px; border: 1px solid var(--line); background: center/cover; margin-bottom: 10px; }
+.entry h5 { margin: 10px 0 4px; font-size: 12px; color: var(--grey); text-transform: uppercase; letter-spacing: .6px; }
+.entry ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+
+@media (max-width: 760px) {
+  .row { grid-template-columns: 1fr; gap: 10px; }
+  .tiles, .trust, .pages, .cards, .fcols { grid-template-columns: 1fr; }
+  .stage { padding: 24px 16px 0; }
+  .nav nav a.hide { display: none; }
+}
+
+.countdown { display: flex; gap: 10px; margin: 0 0 12px; }
+.countdown div { min-width: 74px; padding: 10px 8px 8px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); text-align: center; }
+.countdown b { display: block; font-size: 28px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.countdown span { display: block; font-size: 12px; color: var(--grey); margin-top: 2px; }
+.launch-date { color: var(--grey); font-size: 14px; margin: 0 0 22px; }
+.signup { display: flex; gap: 8px; flex-wrap: wrap; max-width: 470px; }
+.signup input { flex: 1 1 220px; min-width: 0; height: 44px; padding: 0 14px; border-radius: 10px; font-size: 16px;
+  border: 1px solid var(--line-2); background: var(--panel); color: var(--text); }
+.signup input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+button.btn { cursor: pointer; font-family: inherit; }
+.tiny { margin-top: 10px; color: var(--grey); font-size: 13.5px; }
+.tiny a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.tiny a:hover { color: var(--text); }
+.final .signup { margin: 0 auto; justify-content: center; position: relative; }
+.final .tiny { position: relative; }
+.shot video { display: block; width: 100%; height: auto; }
+.nav nav a:hover, footer a:hover { color: var(--text); }
+@media (max-width: 420px) { .countdown { gap: 6px; } .countdown div { min-width: 0; flex: 1; } .countdown b { font-size: 22px; } }
+
+:root:not([data-theme="light"]) { --bg: #050608; --text: #f5f5f7; }
+:root[data-theme="dark"] { --bg: #050608; --text: #f5f5f7; }
+.signup.col { flex-direction: column; max-width: 470px; }
+.signup.col input, .signup.col select { flex: 0 0 auto; width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; font-size: 16px;
+  border: 1px solid var(--line-2); background: var(--panel); color: var(--text); font-family: inherit; }
+.signup.col label { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.tag { font-family: var(--mono); font-size: 11px; color: var(--grey); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; margin-left: 8px; vertical-align: 2px; }
+.preview { position: sticky; top: 0; z-index: 9; background: #121419; border-bottom: 1px solid var(--line-2); color: var(--muted); font-size: 13.5px; text-align: center; padding: 8px 16px; }
+</style><!-- i18n:head -->
+<link rel="alternate" hreflang="en" href="https://chartmason.app/pro.html">
+<link rel="alternate" hreflang="es" href="https://chartmason.app/es/pro.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://chartmason.app/zh-cn/pro.html">
+<link rel="alternate" hreflang="pt-BR" href="https://chartmason.app/pt-br/pro.html">
+<link rel="alternate" hreflang="x-default" href="https://chartmason.app/pro.html">
+<style>
+/* The language picker on chartmason.app (docs/design/I18N_SITE.md): a globe, the language name and an arrow; the
+   list is a dark panel with a 1px border and 12px corners, a check mark on the current language. No framework. */
+.cm-lang { position: relative; display: inline-flex; font: 14px/1.2 -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif; }
+.cm-lang-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px;
+  background: none; color: var(--cm-lang-btn, #b4b4bd); font: inherit; cursor: pointer; white-space: nowrap; }
+.cm-lang-btn:hover, .cm-lang-btn[aria-expanded="true"] { color: var(--cm-lang-text, #f5f5f7); }
+.cm-lang-btn:focus-visible, .cm-lang-list a:focus-visible { outline: 2px solid var(--cm-lang-accent, #3b6cf6); outline-offset: 1px; }
+.cm-lang-btn svg { flex: none; }
+.cm-lang-btn .cm-lang-arrow { opacity: .8; transition: transform .15s; }
+.cm-lang-btn[aria-expanded="true"] .cm-lang-arrow { transform: rotate(180deg); }
+.cm-lang-list { position: absolute; top: calc(100% + 6px); right: 0; z-index: 50; min-width: 220px; max-width: calc(100vw - 32px); margin: 0; padding: 6px;
+  list-style: none; background: var(--cm-lang-panel, #0c0d10); border: 1px solid var(--cm-lang-line, #2a2e37); border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .55); }
+.cm-lang-list[hidden] { display: none; }
+.cm-lang-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 36px; padding: 0 10px; border-radius: 8px;
+  color: var(--cm-lang-muted, #b4b4bd); text-decoration: none; }
+.cm-lang-list a:hover, .cm-lang-list a:focus-visible { background: var(--cm-lang-hover, #121419); color: var(--cm-lang-text, #f5f5f7); text-decoration: none; }
+.cm-lang-list a[aria-current] { color: var(--cm-lang-text, #f5f5f7); }
+.cm-lang-list .cm-lang-check { color: var(--cm-lang-text, #f5f5f7); }
+@media (max-width: 560px) { .cm-lang-btn .cm-lang-name { display: none; } .cm-lang-btn { padding: 0 6px; } }
+/* A translated menu-bar button may carry a phone label: <span class="cm-nav-long">...</span><span class="cm-nav-short">...</span> */
+.nav .cm-nav-short { display: none; }
+/* chartmason.app's menu bar on a phone: the globe joins Docs and the button on one line, and the list opens under
+   the menu bar's right edge so it stays on the screen */
+@media (max-width: 480px) { .nav nav { gap: 12px; } .nav .btn.sm { white-space: nowrap; padding: 0 12px; } .nav .cm-lang-btn { padding: 0 2px; } .nav .cm-lang-arrow { display: none; }
+  .nav .cm-nav-long { display: none; } .nav .cm-nav-short { display: inline; }
+  .nav { position: relative; } .nav .cm-lang { position: static; } .nav .cm-lang-list { top: calc(100% - 4px); right: 0; } }
+</style>
+<!-- /i18n:head -->
+</head><body>
+<div class="bar"><b>Lançamento gratuito: sexta-feira, 11 de dezembro.</b> <a href="#list">O Pro chega em breve &rarr;</a></div>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="/pt-br/"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
+    <nav><a href="/pt-br/docs/">Docs</a><a class="hide" href="/blog/">Blog (English)</a><a class="hide" href="https://x.com/iamTobiSanni">X</a>
+      <!-- i18n:picker --><div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="Idioma: Português (Brasil)"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">Português (Brasil)</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="/pro.html" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/pro.html" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/zh-cn/pro.html" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a></li><li><a href="/pt-br/pro.html" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span>Português (Brasil)</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div><!-- /i18n:picker -->
+      <a class="btn blue sm" href="#list"><span class="cm-nav-long">Entrar na lista do Pro</span><span class="cm-nav-short">Entrar na lista</span></a></nav>
+  </header>
+  <div class="hero" style="padding-bottom:96px">
+    <h1>ChartMason Pro.<span>As ferramentas que fazem de você um trader melhor.</span></h1>
+    <p class="sub">Os gráficos continuam gratuitos, sem limites. O Pro adiciona ferramentas de prática, teste, revisão e risco no mesmo app. Ele ainda não saiu: entre na lista e diga o que devemos construir primeiro.</p>
+    <form class="signup col" id="list" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
+      <input type="hidden" name="tags[]" value="27011281">
+      <input type="email" name="email_address" placeholder="you@example.com" aria-label="Endereço de e-mail" required>
+      <label for="want">Qual recurso do Pro você mais quer?</label>
+      <select id="want" name="tags[]" required><option value="">Escolha um</option><option value="27011283">Modo de prática</option><option value="27011284">Sessões de backtesting</option><option value="27011285">Diário e revisão de trades</option><option value="27011287">Criador de indicadores com IA</option><option value="27011288">Todas as suas contas numa só tela</option><option value="27011289">Proteção de risco</option><option value="27011290">Playbook e modo mesa proprietária</option><option value="27011291">Trading ao vivo</option></select>
+      <button class="btn blue" type="submit" style="justify-content:center">Me avise quando o Pro sair</button>
+    </form>
+    <div class="tiny" id="ok">Um e-mail quando o Pro estiver pronto, e talvez uma pergunta antes disso. Sem spam. <a href="/privacy.html">Política de privacidade (English)</a>.</div>
+  </div>
+</div>
+<section>
+  <div class="wrap row">
+    <div class="label"><b>01</b>O que tem no Pro</div>
+    <div>
+      <h2>Uma assinatura.<span>Em vez de um site de replay, um diário e uma ferramenta de risco separados.</span></h2>
+      <p class="body">Tudo continua rodando no seu próprio computador, com a sua própria corretora. O preço ainda não está definido. Quem está na lista fica sabendo primeiro.</p>
+      <div class="tiles"><div class="tile"><b>Modo de prática</b><p>Faça o replay de um pregão passado sem ver o que vem depois, faça trades e veja como você se saiu.</p></div><div class="tile"><b>Sessões de backtesting</b><p>Escolha um mercado, uma data de início e um saldo inicial. Opere barra a barra, pause e continue depois.</p></div><div class="tile"><b>Diário e revisão de trades</b><p>Seus trades nos seus gráficos, com notas, tags e estatísticas que mostram o que funciona para você.</p></div><div class="tile"><b>Criador de indicadores com IA</b><p>Descreva o indicador que você quer com palavras simples. A IA o escreve e o coloca no seu gráfico, usando a sua própria chave de IA.</p></div><div class="tile"><b>Todas as suas contas numa só tela</b><p>Opera mais de uma conta, como várias contas de mesa proprietária? Veja o saldo, as posições abertas e o lucro e prejuízo de cada uma lado a lado, com um total combinado do dia.</p></div><div class="tile"><b>Proteção de risco</b><p>Defina seus próprios limites diários. O ChartMason avisa quando você chegar perto.</p></div><div class="tile"><b>Playbook e modo mesa proprietária</b><p>Seus setups e regras num só lugar, e treinos sob as regras de mesas proprietárias.</p></div><div class="tile"><b>Trading ao vivo<span class="tag">planejado</span></b><p>Envie e gerencie ordens reais com a sua própria corretora, direto no gráfico.</p></div></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap row">
+    <div class="label"><b>02</b>O grátis continua grátis</div>
+    <div>
+      <h2>Os gráficos são gratuitos.<span>Isso não muda quando o Pro chegar.</span></h2>
+      <ul class="ticks" style="margin-bottom:0">
+        <li>Todas as ferramentas de desenho e todos os indicadores, sem limites</li>
+        <li>Replay de barras e quatro gráficos sincronizados</li>
+        <li>Gráficos de segundos: barras de 5, 15 e 30 segundos</li>
+        <li>Preços ao vivo da sua própria corretora, e alertas na área de trabalho</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap fcols">
+  <div><a class="brand" href="/pt-br/" style="margin-bottom:14px"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
+    <p style="margin:0">&copy; 2026 ChartMason LLC.<br>Apenas para gráficos, não é recomendação de trading.</p></div>
+  <div><h4>Produto</h4><a href="/pt-br/pro.html">Lista de espera do Pro</a></div>
+  <div><h4>Empresa</h4><a href="/blog/">Blog (English)</a><a href="https://x.com/iamTobiSanni">X</a><a href="/privacy.html">Privacidade (English)</a><a href="/terms.html">Termos (English)</a></div>
+</div></footer>
+<script data-goatcounter="https://chartmason.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- i18n:script --><script>
+// The language picker on chartmason.app (docs/design/I18N_SITE.md). The list holds plain links to the same page in each
+// language; this script only opens and closes it. Click or Enter opens it; arrow keys, Home and End move through it;
+// Escape closes it and returns to the button; a click outside or Tab away closes it.
+(function () {
+  'use strict';
+  var roots = document.querySelectorAll('[data-cm-lang]');
+  Array.prototype.forEach.call(roots, function (root) {
+    var btn = root.querySelector('.cm-lang-btn'), list = root.querySelector('.cm-lang-list');
+    if (!btn || !list) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('a')); };
+    var isOpen = function () { return !list.hidden; };
+    function open(focus) {
+      list.hidden = false; btn.setAttribute('aria-expanded', 'true');
+      if (focus) { var cur = list.querySelector('a[aria-current]') || links()[0]; if (cur) cur.focus(); }
+    }
+    function close(back) {
+      if (!isOpen()) return;
+      list.hidden = true; btn.setAttribute('aria-expanded', 'false');
+      if (back) btn.focus();
+    }
+    // a click from the keyboard (Enter or Space: detail 0) moves into the list; a mouse click only opens it
+    btn.addEventListener('click', function (ev) { if (isOpen()) close(false); else open(ev.detail === 0); });
+    btn.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); open(true); }
+    });
+    list.addEventListener('keydown', function (ev) {
+      var a = links(), i = a.indexOf(document.activeElement), n = a.length, to = -1;
+      if (ev.key === 'ArrowDown') to = (i + 1) % n;
+      else if (ev.key === 'ArrowUp') to = (i - 1 + n) % n;
+      else if (ev.key === 'Home') to = 0;
+      else if (ev.key === 'End') to = n - 1;
+      if (to >= 0) { ev.preventDefault(); a[to].focus(); }
+    });
+    // Escape is caught before the page's own Escape handlers (the docs search and menu), so it closes only this list
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && isOpen()) { ev.stopPropagation(); ev.preventDefault(); close(true); }
+    }, true);
+    document.addEventListener('click', function (ev) { if (!root.contains(ev.target)) close(false); });
+    root.addEventListener('focusout', function (ev) { if (ev.relatedTarget && !root.contains(ev.relatedTarget)) close(false); });
+  });
+})();
+</script><!-- /i18n:script -->
+</body></html>
