@@ -74,6 +74,13 @@
   .signup input { flex: 1 1 220px; min-width: 0; height: 44px; padding: 0 14px; border-radius: 10px; font-size: 15px;
                   border: 1px solid var(--line-2); background: #000; color: var(--text); }
   .signup input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .signup.bq { max-width: 520px; }
+  .signup.bq input { flex-basis: 100%; }
+  .signup select.broker { flex: 1 1 300px; min-width: 0; height: 44px; padding: 0 10px; border-radius: 10px; font-size: 15px; font-family: inherit;
+    border: 1px solid var(--line-2); background: #000; color: var(--text); color-scheme: dark; cursor: pointer; }
+  .signup select.broker:has(option[value=""]:checked) { color: var(--dim); }
+  .signup select.broker option { color: var(--text); background: var(--panel); }
+  .signup select.broker:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
   .btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 18px;
          border-radius: 10px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer;
          border: 1px solid var(--blue); background: var(--blue); color: #fff; }
@@ -128,8 +135,9 @@
     <div class="cta">
       <h3>The ChartMason app is free, and out now.</h3>
       <p>Get one email when Pro is out. No spam.</p>
-      <form class="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
+      <form class="signup bq" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
         <input type="email" name="email_address" placeholder="you@example.com" aria-label="Email address" required>
+        <select class="broker" name="fields[broker]" aria-label="Which broker do you use? (optional)"><option value="">Which broker do you use? (optional)</option><option value="Interactive Brokers">Interactive Brokers</option><option value="TradeStation">TradeStation</option><option value="Schwab">Schwab</option><option value="tastytrade">tastytrade</option><option value="Topstep / ProjectX">Topstep / ProjectX</option><option value="Tradovate">Tradovate</option><option value="OANDA">OANDA</option><option value="Alpaca">Alpaca</option><option value="Other">Other</option><option value="I don't use a broker yet">I don't use a broker yet</option></select>
         <button class="btn" type="submit">Email me when Pro is out</button>
       </form>
       <div class="tiny">We'll email you about ChartMason releases, including Pro when it's ready. <a href="/privacy.html">Privacy policy</a>.</div>
