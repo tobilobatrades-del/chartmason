@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="i18n-source" content="index.html sha256:27d48e5d0141">
+<meta name="i18n-source" content="index.html sha256:6d4dd055ae5a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -203,7 +203,7 @@ button.btn { cursor: pointer; font-family: inherit; }
 </head>
 <body>
 
-<div class="bar"><b>免费版发布：12 月 11 日（周五）</b> <a href="#signup">ChartMason Pro 即将推出 &rarr;</a></div>
+<div class="bar"><b>免费版发布：12 月 11 日（周五）</b> <a href="#signup">发布时收到邮件通知 &rarr;</a></div>
 
 <div class="wrap">
   <header class="nav">
@@ -214,28 +214,27 @@ button.btn { cursor: pointer; font-family: inherit; }
       <a class="hide" href="/blog/">博客 (English)</a>
       <a class="hide" href="https://x.com/iamTobiSanni">X</a>
       <!-- i18n:picker --><div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="语言: 简体中文"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">简体中文</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/zh-cn/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span>简体中文</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/fr/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li><li><a href="/ko/" hreflang="ko" lang="ko"><span>한국어</span></a></li><li><a href="/pl/" hreflang="pl" lang="pl"><span>Polski</span></a></li><li><a href="/ru/" hreflang="ru" lang="ru"><span>Русский</span></a></li></ul></div><!-- /i18n:picker -->
-      <a class="btn blue sm" href="#signup"><span class="cm-nav-long">Pro 发布时通知我</span><span class="cm-nav-short">通知我</span></a>
+      <a class="btn blue sm" href="#signup"><span class="cm-nav-long">发布时通知我</span><span class="cm-nav-short">通知我</span></a>
     </nav>
   </header>
 
   <div class="hero">
-    <a class="pro-pill" href="/zh-cn/pro.html"><b>PRO</b>ChartMason Pro 即将推出 <span>了解更多 &rarr;</span></a>
     <h1>交易者为交易者打造的看图软件。<span>免费。你的数据留在你的电脑上。</span></h1>
     <p class="sub">一款适用于 Windows 和 Mac 的桌面看图软件。价格数据用你自己的，来自你的券商或你自己的文件；每个图表、画线和指标都保存在你自己的电脑上。</p>
     <div class="countdown" id="countdown" data-launch="2026-12-15T13:00:00-05:00" aria-label="距离 ChartMason 发布还有多久">
       <div><b data-u="d">--</b><span>天</span></div><div><b data-u="h">--</b><span>小时</span></div><div><b data-u="m">--</b><span>分</span></div><div><b data-u="s">--</b><span>秒</span></div>
     </div>
     <p class="launch-date" id="launch-date">发布时间：2026 年 12 月 15 日（周二）下午 1:00（美东时间 ET）。免费版从 12 月 11 日（周五）起在本网站提供。</p>
-    <p class="pro-ask">ChartMason Pro 即将推出。发布时只给你发一封邮件：</p>
+    <p class="pro-ask">ChartMason 发布时，只给你发一封邮件：</p>
     <form class="signup" id="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="电子邮箱" required>
-      <button class="btn blue" type="submit">Pro 发布时通知我</button>
+      <button class="btn blue" type="submit">发布时通知我</button>
     </form>
-    <div class="tiny">Pro 准备好时只发一封邮件。绝无垃圾邮件。</div>
+    <div class="tiny">我们会通过邮件告诉你 ChartMason 的发布消息，包括 Pro 准备好的时候。绝无垃圾邮件。</div>
 
     <div class="stage" data-dots="hero">
       <canvas></canvas>
-      <div class="shot"><video src="/media/replay-4-charts.mp4" poster="/media/poster-4-charts.jpg" autoplay muted loop playsinline preload="metadata" aria-label="四个 ChartMason 图表同步回放 11 月 18 日的开盘"></video></div>
+      <div class="shot"><video src="/media/replay-4-charts.mp4?v=b" poster="/media/poster-4-charts.jpg?v=b" autoplay muted loop playsinline preload="metadata" aria-label="四个 ChartMason 图表同步回放 11 月 18 日的开盘"></video></div>
     </div>
     <p class="cap">四个图表同步回放 2026 年 11 月 18 日 NQ、ES、MNQ 和 MES 的纽约开盘。</p>
   </div>
@@ -340,9 +339,9 @@ button.btn { cursor: pointer; font-family: inherit; }
     <h2>看清市场。<span>没有任何干扰。</span></h2>
     <form class="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="电子邮箱" required>
-      <button class="btn blue" type="submit">Pro 发布时通知我</button>
+      <button class="btn blue" type="submit">发布时通知我</button>
     </form>
-    <div class="tiny">免费。12 月 11 日（周五）发布。<br>你的邮箱只用于 Pro 相关消息：<a href="/privacy.html">隐私政策 (English)</a>。</div>
+    <div class="tiny">免费。12 月 11 日（周五）发布。<br>我们会通过邮件告诉你 ChartMason 的发布消息，包括 Pro 准备好的时候。<a href="/privacy.html">隐私政策 (English)</a>。</div>
   </div>
 </div>
 
