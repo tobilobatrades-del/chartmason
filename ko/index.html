@@ -149,6 +149,15 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--g
 .signup input { flex: 1 1 220px; min-width: 0; height: 44px; padding: 0 14px; border-radius: 10px; font-size: 16px;
   border: 1px solid var(--line-2); background: var(--panel); color: var(--text); }
 .signup input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+/* Download button: the page's one large call to action, under the opening lines */
+.dl-row { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin: 0 0 38px; }
+.btn.dl { height: 54px; padding: 0 26px 0 22px; gap: 10px; border-radius: 12px; font-size: 17px; white-space: nowrap;
+  box-shadow: 0 12px 36px -12px rgba(59,108,246,.7), inset 0 1px 0 rgba(255,255,255,.18); transition: background .15s, border-color .15s; }
+.btn.dl:hover { background: var(--blue-hi); border-color: var(--blue-hi); }
+.btn.dl:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: 3px; }
+.btn.dl svg { flex: none; }
+.dl-os { color: var(--grey); font-size: 14px; }
+@media (max-width: 480px) { .btn.dl { width: 100%; justify-content: center; } .dl-row { gap: 10px; } .dl-os { width: 100%; text-align: center; } }
 button.btn { cursor: pointer; font-family: inherit; }
 .tiny { margin-top: 10px; color: var(--grey); font-size: 13.5px; }
 .tiny a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
@@ -222,6 +231,7 @@ button.btn { cursor: pointer; font-family: inherit; }
   <div class="hero">
     <h1>트레이더가 만든, 트레이더를 위한 차트.<span>무료입니다. 데이터는 내 컴퓨터에 그대로 있습니다.</span></h1>
     <p class="sub">Windows와 Mac용 데스크톱 차트 앱입니다. 가격 데이터는 내 증권사나 내 파일에서 가져오고, 모든 차트, 그리기, 지표는 내 컴퓨터에 보관합니다.</p>
+    <div class="dl-row"><a class="btn blue dl" href="/ko/download.html"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5v9m-3.6-3.6L9 11.5l3.6-3.6M3 14.5h12"/></svg>ChartMason 다운로드</a><span class="dl-os">Windows &middot; Mac</span></div>
     <div class="countdown" id="countdown" data-launch="2026-12-15T13:00:00-05:00" aria-label="ChartMason 출시까지 남은 시간">
       <div><b data-u="d">--</b><span>일</span></div><div><b data-u="h">--</b><span>시간</span></div><div><b data-u="m">--</b><span>분</span></div><div><b data-u="s">--</b><span>초</span></div>
     </div>
@@ -250,7 +260,7 @@ button.btn { cursor: pointer; font-family: inherit; }
       <div class="tiles">
         <div class="tile">
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5482ff" stroke-width="1.6"><rect x="5" y="9" width="30" height="22" rx="3"/><path d="M10 25l6-6 5 4 8-9"/></svg>
-          <b>증권사에서 실시간으로</b><p>TradeStation, Schwab, Interactive Brokers, OANDA 등.</p></div>
+          <b>증권사에서 실시간으로</b><p>Interactive Brokers, TradeStation, OANDA 등.</p></div>
         <div class="tile">
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5482ff" stroke-width="1.6"><circle cx="20" cy="20" r="13"/><path d="M16 14h6a3 3 0 010 6h-6m0 0h7a3 3 0 010 6h-7V14m2-3v3m3-3v3m-3 12v3m3-3v3"/></svg>
           <b>암호화폐 실시간, 거래소 계정 필요 없음</b><p>현재 Binance와 Binance.US를 지원합니다.</p></div>
@@ -294,7 +304,7 @@ button.btn { cursor: pointer; font-family: inherit; }
   <div class="wrap row">
     <div class="label"><b>04</b>내 데이터</div>
     <div>
-      <h2>내 차트는 나만의 것.<span>ChartMason은 내가 하는 일을 전혀 보지 않습니다.</span></h2>
+      <h2>내 차트는 나만의 것.<span>ChartMason은 내 차트, 거래, 키를 절대 보지 않습니다.</span></h2>
       <p class="body">모든 것이 내 컴퓨터에서 실행됩니다. 나와 증권사 사이에 ChartMason 서버는 없습니다.</p>
       <div class="trust">
         <div>
