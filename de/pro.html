@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:4a7acec6299d">
+<html lang="de"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:940926a94c43">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -149,6 +149,7 @@ button.btn { cursor: pointer; font-family: inherit; }
 .signup.col input, .signup.col select { flex: 0 0 auto; width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; font-size: 16px;
   border: 1px solid var(--line-2); background: var(--panel); color: var(--text); font-family: inherit; }
 .signup.col label { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.signup.col select.broker option { color: var(--text); background: var(--panel); }
 .tag { font-family: var(--mono); font-size: 11px; color: var(--grey); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; margin-left: 8px; vertical-align: 2px; }
 .preview { position: sticky; top: 0; z-index: 9; background: #121419; border-bottom: 1px solid var(--line-2); color: var(--muted); font-size: 13.5px; text-align: center; padding: 8px 16px; }
 </style><!-- i18n:head -->
@@ -210,6 +211,8 @@ button.btn { cursor: pointer; font-family: inherit; }
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="E-Mail-Adresse" required>
       <label for="want">Welche Pro-Funktion wollen Sie am meisten?</label>
       <select id="want" name="tags[]" required><option value="">Bitte wählen</option><option value="27011283">Übungsmodus</option><option value="27011284">Backtesting-Sitzungen</option><option value="27011285">Journal und Trade-Auswertung</option><option value="27011287">KI-Indikator-Builder</option><option value="27011288">Alle Ihre Konten in einer Ansicht</option><option value="27011289">Risikowächter</option><option value="27011290">Playbook und Prop-Firm-Modus</option></select>
+      <label for="broker">Welchen Broker nutzen Sie? (optional)</label>
+      <select class="broker" id="broker" name="fields[broker]"><option value="">Bitte wählen oder leer lassen</option><option value="Interactive Brokers">Interactive Brokers</option><option value="TradeStation">TradeStation</option><option value="Schwab">Schwab</option><option value="tastytrade">tastytrade</option><option value="Topstep / ProjectX">Topstep / ProjectX</option><option value="Tradovate">Tradovate</option><option value="OANDA">OANDA</option><option value="Alpaca">Alpaca</option><option value="Other">Anderer</option><option value="I don't use a broker yet">Ich nutze noch keinen Broker</option></select>
       <button class="btn blue" type="submit" style="justify-content:center">Benachrichtigen, wenn Pro erscheint</button>
     </form>
     <div class="tiny" id="ok">Eine E-Mail, wenn Pro fertig ist, und vielleicht vorher eine Frage. Kein Spam. <a href="/privacy.html">Datenschutzerklärung (English)</a>.</div>
