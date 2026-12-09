@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>키보드 단축키 - ChartMason 사용자 가이드</title>
+<meta name="description" content="ChartMason에서 쓰는 키입니다. 같은 목록이 앱의 메뉴, 툴팁, 명령 상자, 그리고 키를 바꿀 수 있는 Settings &amp;gt; Keyboard에도 나옵니다.">
+<link rel="alternate" hreflang="en" href="https://chartmason.app/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="es" href="https://chartmason.app/es/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://chartmason.app/zh-cn/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="pt-BR" href="https://chartmason.app/pt-br/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="fr" href="https://chartmason.app/fr/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="de" href="https://chartmason.app/de/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="ja" href="https://chartmason.app/ja/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="ko" href="https://chartmason.app/ko/docs/keyboard-shortcuts.html">
+<link rel="alternate" hreflang="x-default" href="https://chartmason.app/docs/keyboard-shortcuts.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lang.css">
+<script>try{var t=localStorage.getItem('cm-docs-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--logo-tile)"/><g transform="translate(128 128) scale(1.17) translate(-125.5 -128)"><path d="M97.78 103.25 A33 38.5 0 1 0 97.78 152.75" fill="none" stroke="var(--logo-ink)" stroke-width="24"/><path d="M123.5 177 L123.5 79 L143 79 L175 127 L207 79 L226.5 79 L226.5 177 L206.5 177 L206.5 110 L176.5 158 L173.5 158 L143.5 110 L143.5 177 Z" fill="var(--logo-ink)" stroke="var(--logo-ink)" stroke-width="4" stroke-linejoin="round"/></g></svg><span>ChartMason</span><span class="brand-docs">가이드</span></a>
+  <button class="search-btn" type="button" aria-label="가이드 검색"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>가이드 검색</span><kbd>Ctrl K</kbd></button>
+  <div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="언어: 한국어"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">한국어</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="../../docs/keyboard-shortcuts.html" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../es/docs/keyboard-shortcuts.html" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="../../zh-cn/docs/keyboard-shortcuts.html" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a></li><li><a href="../../pt-br/docs/keyboard-shortcuts.html" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="../../fr/docs/keyboard-shortcuts.html" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="../../de/docs/keyboard-shortcuts.html" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="../../ja/docs/keyboard-shortcuts.html" hreflang="ja" lang="ja"><span>日本語</span></a></li><li><a href="keyboard-shortcuts.html" hreflang="ko" lang="ko" aria-current="true"><span>한국어</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+  <button class="icon-btn theme-btn" type="button" aria-label="라이트 모드와 다크 모드 전환"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-sun"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-moon"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="가이드"><div class="nav-group"><div class="nav-title">시작하기</div><ul><li><a href="index.html" class="">소개</a></li><li><a href="install.html" class="">설치</a></li><li><a href="updating.html" class="">업데이트</a></li></ul></div><div class="nav-group"><div class="nav-title">차트</div><ul><li><a href="charts.html" class="">차트</a></li><li><a href="compare.html" class="">종목 비교</a></li><li><a href="keyboard-shortcuts.html" class="">키보드 단축키</a></li><li><a href="seconds-charts.html" class="">초봉 차트</a></li></ul></div><div class="nav-group nav-single"><a href="drawing-tools.html" class="nav-title">그리기</a></div><div class="nav-group nav-single"><a href="indicators.html" class="nav-title">지표</a></div><div class="nav-group nav-single"><a href="replay.html" class="nav-title">리플레이</a></div><div class="nav-group nav-single"><a href="alerts.html" class="nav-title">알림</a></div><div class="nav-group nav-single"><a href="watchlist.html" class="nav-title">관심 종목</a></div><div class="nav-group"><div class="nav-title">데이터와 가져오기</div><ul><li><a href="importing-data.html" class="">데이터 가져오기</a></li><li><a href="where-to-get-data.html" class="">과거 가격 데이터 구하는 곳</a></li><li><a href="your-data.html" class="">데이터 폴더</a></li></ul></div><div class="nav-group"><div class="nav-title">증권사 연결</div><ul><li><a href="connecting-a-broker.html" class="">작동 방식</a></li><li><a href="providers-binance.html" class="">Binance(베타)</a></li><li><a href="providers-oanda.html" class="">OANDA(베타)</a></li><li><a href="providers-tradestation.html" class="">TradeStation</a></li><li><a href="providers-ibkr.html" class="">Interactive Brokers(베타)</a></li><li><a href="providers-schwab.html" class="">Schwab(베타)</a></li><li><a href="providers-projectx.html" class="">TopstepX / ProjectX(베타)</a></li></ul></div><div class="nav-group nav-single"><a href="settings.html" class="nav-title">설정</a></div><div class="nav-group nav-single"><a href="troubleshooting.html" class="nav-title">문제 해결</a></div><div class="nav-group nav-single"><a href="faq.html" class="nav-title">자주 묻는 질문</a></div></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="content">
+    <article>
+      <div class="eyebrow">차트</div>
+      <h1>키보드 단축키</h1>
+      
+      <p>ChartMason에서 쓰는 키입니다. 같은 목록이 앱의 메뉴, 툴팁, 명령 상자, 그리고 키를 바꿀 수 있는 <strong>Settings &gt; Keyboard</strong>에도 나옵니다.</p>
+<p>Mac에서는 명령 상자, 실행 취소, 다시 실행에 이 페이지의 <strong>Ctrl</strong> 대신 <strong>Cmd</strong>를 씁니다.</p>
+<p>대부분의 키는 차트에 포커스가 있을 때 작동합니다. 먼저 차트를 클릭하세요. 입력 상자에 타이핑하는 동안에는 작동하지 않습니다.</p>
+<h2 id="the-command-box"><a class="anchor" href="#the-command-box" aria-label="Link to this section">#</a>명령 상자</h2>
+<p>어디서든 <strong>Ctrl + K</strong>(Mac: <strong>Cmd + K</strong>)를 누르면 명령 상자가 열립니다. 원하는 것을 입력하고 <strong>Enter</strong>를 누릅니다:</p>
+<div class="table-wrap"><table><thead><tr><th>입력</th><th>결과</th></tr></thead><tbody><tr><td>종목, <code>ES</code></td><td>그 종목을 차트에 표시</td></tr><tr><td>도구, <code>fib</code></td><td>그 그리기 도구</td></tr><tr><td>지표, <code>rsi</code></td><td>그 지표</td></tr><tr><td>시간 단위, <code>5m</code></td><td>그 시간 단위</td></tr><tr><td>동작, <code>replay</code>, <code>light mode</code>, <code>report</code></td><td>그 동작</td></tr></tbody></table></div>
+<p>먼저 <code>&gt;</code>를 입력하면 동작만 보입니다. <strong>↑</strong>와 <strong>↓</strong>로 이동하고 <strong>Esc</strong>로 닫습니다. 단축키가 있는 줄에는 단축키가 함께 나옵니다.</p>
+<h2 id="general"><a class="anchor" href="#general" aria-label="Link to this section">#</a>일반</h2>
+<div class="table-wrap"><table><thead><tr><th>키</th><th>하는 일</th></tr></thead><tbody><tr><td><strong>Ctrl + K</strong></td><td>명령 상자: 종목, 도구, 지표, 시간 단위, 동작 찾기</td></tr><tr><td><strong>A–Z</strong></td><td>종목 검색(차트에서 종목 이름을 입력하기 시작)</td></tr><tr><td><strong>0–9</strong></td><td>시간 단위 변경(차트에서 숫자 입력, 예: 5 다음 Enter)</td></tr><tr><td><strong>,</strong></td><td>빈 시간 단위 상자(이어서 D, W 또는 M과 Enter)</td></tr><tr><td><strong>/</strong></td><td>지표</td></tr><tr><td><strong>Alt + A</strong></td><td>알림 만들기</td></tr><tr><td><strong>Ctrl + S</strong></td><td>레이아웃 저장</td></tr><tr><td><strong>Ctrl + Alt + A</strong></td><td>설정: Appearance</td></tr><tr><td><strong>F6</strong></td><td>상단 바, 그리기 도구, 차트, 사이드 패널 사이를 이동(Shift + F6은 반대 방향)</td></tr><tr><td><strong>Ctrl + Alt + Shift + A</strong></td><td>화면 모드 전환: System, Light, Dark</td></tr><tr><td><strong>↑ ↓</strong></td><td>목록(즐겨찾기, 저장된 레이아웃, 알림)에서 위아래로 이동. Home과 End는 처음과 끝으로 이동</td></tr><tr><td><strong>F2</strong></td><td>Load layout에서 고른 저장된 레이아웃 이름 바꾸기</td></tr></tbody></table></div>
+<h2 id="drawing"><a class="anchor" href="#drawing" aria-label="Link to this section">#</a>그리기</h2>
+<div class="table-wrap"><table><thead><tr><th>키</th><th>하는 일</th></tr></thead><tbody><tr><td><strong>Ctrl + Z</strong></td><td>실행 취소</td></tr><tr><td><strong>Ctrl + Y</strong></td><td>다시 실행(Ctrl + Shift + Z도 됨)</td></tr><tr><td><strong>Esc</strong></td><td>열린 메뉴 닫기. 열린 메뉴가 없으면 Cross(그리기 멈춤)</td></tr><tr><td><strong>Alt + T</strong></td><td>추세선</td></tr><tr><td><strong>Alt + H</strong></td><td>수평선</td></tr><tr><td><strong>Alt + V</strong></td><td>수직선</td></tr><tr><td><strong>Alt + Shift + R</strong></td><td>사각형</td></tr><tr><td><strong>Alt + F</strong></td><td>피보나치 되돌림</td></tr><tr><td><strong>Delete</strong></td><td>선택한 그리기 삭제(Backspace도 됨)</td></tr></tbody></table></div>
+<h2 id="chart"><a class="anchor" href="#chart" aria-label="Link to this section">#</a>차트</h2>
+<div class="table-wrap"><table><thead><tr><th>키</th><th>하는 일</th></tr></thead><tbody><tr><td><strong>Alt + R</strong></td><td>차트 보기 초기화</td></tr><tr><td><strong>Alt + Shift + →</strong></td><td>가장 최근 봉으로 스크롤</td></tr><tr><td><strong>Alt + L</strong></td><td>로그 축 켜기/끄기</td></tr><tr><td><strong>Alt + P</strong></td><td>퍼센트 축 켜기/끄기</td></tr></tbody></table></div>
+<h2 id="snapshot"><a class="anchor" href="#snapshot" aria-label="Link to this section">#</a>스냅샷</h2>
+<div class="table-wrap"><table><thead><tr><th>키</th><th>하는 일</th></tr></thead><tbody><tr><td><strong>Ctrl + Alt + S</strong></td><td>이미지 다운로드</td></tr><tr><td><strong>Ctrl + Shift + S</strong></td><td>이미지 복사</td></tr><tr><td><strong>Alt + S</strong></td><td>링크 복사</td></tr></tbody></table></div>
+<h2 id="replay"><a class="anchor" href="#replay" aria-label="Link to this section">#</a>리플레이</h2>
+<div class="table-wrap"><table><thead><tr><th>키</th><th>하는 일</th></tr></thead><tbody><tr><td><strong>Shift + ↓</strong></td><td>재생 또는 일시 정지</td></tr><tr><td><strong>Shift + ←</strong></td><td>한 단계 뒤로</td></tr><tr><td><strong>Shift + →</strong></td><td>봉 하나 앞으로</td></tr></tbody></table></div>
+<h2 id="change-a-key"><a class="anchor" href="#change-a-key" aria-label="Link to this section">#</a>키 바꾸기</h2>
+<ol><li><strong>Settings &gt; Keyboard</strong>를 엽니다. 모든 단축키가 나옵니다.</li><li>바꾸려는 키를 클릭하고 새 키를 누릅니다. <strong>Esc</strong>를 누르면 바꾸지 않고 멈춥니다.</li><li>새 키는 바로 저장됩니다. <strong>Reset</strong>을 누르면 그 키가 원래대로 돌아갑니다.</li></ol>
+<p>다음과 같은 경우 ChartMason은 키를 받아들이지 않고 이유를 알려 줍니다:</p>
+<ul><li>다른 동작이 이미 그 키를 쓰는 경우.</li><li>글자나 숫자 하나만 쓴 경우(이런 키는 종목이나 시간 단위를 입력하는 데 쓰입니다. <strong>Ctrl</strong>이나 <strong>Alt</strong>를 함께 쓰세요).</li><li>브라우저가 자체적으로 쓰는 키인 경우(예: <strong>Ctrl + W</strong>, <strong>Ctrl + T</strong>, <strong>F5</strong>, <strong>F12</strong>).</li></ul>
+<p><strong>Reset</strong>은 키 하나를, <strong>Reset all</strong>은 모든 키를 원래대로 돌립니다. 메뉴, 툴팁, 명령 상자에는 내가 정한 키가 나옵니다.</p>
+<p>다음 키는 바꿀 수 없습니다: 종목 입력(<strong>A–Z</strong>), 시간 단위 입력(<strong>0–9</strong>), 목록 화살표, <strong>Esc</strong>.</p>
+    </article>
+    <nav class="pager" aria-label="이전 페이지와 다음 페이지"><a class="prev" href="compare.html"><span class="pager-dir"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>이전</span><span class="pager-title">종목 비교</span></a><a class="next" href="seconds-charts.html"><span class="pager-dir">다음<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pager-title">초봉 차트</span></a></nav>
+    <footer class="foot">ChartMason은 차트 앱입니다. 이 버전은 가격만 읽으며 주문 버튼이 없습니다.</footer>
+  </main>
+  <aside class="toc" aria-label="이 페이지의 내용"><div class="toc-title">이 페이지의 내용</div><ul><li class="l2"><a href="#the-command-box">명령 상자</a></li><li class="l2"><a href="#general">일반</a></li><li class="l2"><a href="#drawing">그리기</a></li><li class="l2"><a href="#chart">차트</a></li><li class="l2"><a href="#snapshot">스냅샷</a></li><li class="l2"><a href="#replay">리플레이</a></li><li class="l2"><a href="#change-a-key">키 바꾸기</a></li></ul></aside>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="가이드 검색" hidden>
+  <div class="search-box">
+    <div class="search-field"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" placeholder="가이드 검색" aria-label="가이드 검색" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script src="search-index.js"></script>
+<script src="site.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

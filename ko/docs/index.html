@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChartMason 사용자 가이드</title>
+<meta name="description" content="ChartMason은 Windows와 Mac에서 쓰는 무료 차트 소프트웨어입니다. 직접 가져온 데이터로 가격 차트를 그립니다. 증권사의 실시간 가격을 쓰거나, 과거 봉이 담긴 CSV 파일을 쓸 수 있습니다. 이 가이드는 무료 버전을 다루며, 앱의 각 부분마다 페이지가 하나씩 있습니다.">
+<link rel="alternate" hreflang="en" href="https://chartmason.app/docs/">
+<link rel="alternate" hreflang="es" href="https://chartmason.app/es/docs/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chartmason.app/zh-cn/docs/">
+<link rel="alternate" hreflang="pt-BR" href="https://chartmason.app/pt-br/docs/">
+<link rel="alternate" hreflang="fr" href="https://chartmason.app/fr/docs/">
+<link rel="alternate" hreflang="de" href="https://chartmason.app/de/docs/">
+<link rel="alternate" hreflang="ja" href="https://chartmason.app/ja/docs/">
+<link rel="alternate" hreflang="ko" href="https://chartmason.app/ko/docs/">
+<link rel="alternate" hreflang="x-default" href="https://chartmason.app/docs/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lang.css">
+<script>try{var t=localStorage.getItem('cm-docs-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--logo-tile)"/><g transform="translate(128 128) scale(1.17) translate(-125.5 -128)"><path d="M97.78 103.25 A33 38.5 0 1 0 97.78 152.75" fill="none" stroke="var(--logo-ink)" stroke-width="24"/><path d="M123.5 177 L123.5 79 L143 79 L175 127 L207 79 L226.5 79 L226.5 177 L206.5 177 L206.5 110 L176.5 158 L173.5 158 L143.5 110 L143.5 177 Z" fill="var(--logo-ink)" stroke="var(--logo-ink)" stroke-width="4" stroke-linejoin="round"/></g></svg><span>ChartMason</span><span class="brand-docs">가이드</span></a>
+  <button class="search-btn" type="button" aria-label="가이드 검색"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>가이드 검색</span><kbd>Ctrl K</kbd></button>
+  <div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="언어: 한국어"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">한국어</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="../../docs/index.html" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../es/docs/index.html" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="../../zh-cn/docs/index.html" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a></li><li><a href="../../pt-br/docs/index.html" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="../../fr/docs/index.html" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="../../de/docs/index.html" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="../../ja/docs/index.html" hreflang="ja" lang="ja"><span>日本語</span></a></li><li><a href="index.html" hreflang="ko" lang="ko" aria-current="true"><span>한국어</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+  <button class="icon-btn theme-btn" type="button" aria-label="라이트 모드와 다크 모드 전환"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-sun"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-moon"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="가이드"><div class="nav-group"><div class="nav-title">시작하기</div><ul><li><a href="index.html" class="">소개</a></li><li><a href="install.html" class="">설치</a></li><li><a href="updating.html" class="">업데이트</a></li></ul></div><div class="nav-group"><div class="nav-title">차트</div><ul><li><a href="charts.html" class="">차트</a></li><li><a href="compare.html" class="">종목 비교</a></li><li><a href="keyboard-shortcuts.html" class="">키보드 단축키</a></li><li><a href="seconds-charts.html" class="">초봉 차트</a></li></ul></div><div class="nav-group nav-single"><a href="drawing-tools.html" class="nav-title">그리기</a></div><div class="nav-group nav-single"><a href="indicators.html" class="nav-title">지표</a></div><div class="nav-group nav-single"><a href="replay.html" class="nav-title">리플레이</a></div><div class="nav-group nav-single"><a href="alerts.html" class="nav-title">알림</a></div><div class="nav-group nav-single"><a href="watchlist.html" class="nav-title">관심 종목</a></div><div class="nav-group"><div class="nav-title">데이터와 가져오기</div><ul><li><a href="importing-data.html" class="">데이터 가져오기</a></li><li><a href="where-to-get-data.html" class="">과거 가격 데이터 구하는 곳</a></li><li><a href="your-data.html" class="">데이터 폴더</a></li></ul></div><div class="nav-group"><div class="nav-title">증권사 연결</div><ul><li><a href="connecting-a-broker.html" class="">작동 방식</a></li><li><a href="providers-binance.html" class="">Binance(베타)</a></li><li><a href="providers-oanda.html" class="">OANDA(베타)</a></li><li><a href="providers-tradestation.html" class="">TradeStation</a></li><li><a href="providers-ibkr.html" class="">Interactive Brokers(베타)</a></li><li><a href="providers-schwab.html" class="">Schwab(베타)</a></li><li><a href="providers-projectx.html" class="">TopstepX / ProjectX(베타)</a></li></ul></div><div class="nav-group nav-single"><a href="settings.html" class="nav-title">설정</a></div><div class="nav-group nav-single"><a href="troubleshooting.html" class="nav-title">문제 해결</a></div><div class="nav-group nav-single"><a href="faq.html" class="nav-title">자주 묻는 질문</a></div></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="content">
+    <article>
+      <div class="eyebrow">시작하기</div>
+      <h1>ChartMason 가이드</h1>
+      
+      <p>ChartMason은 Windows와 Mac에서 쓰는 무료 차트 소프트웨어입니다. 직접 가져온 데이터로 가격 차트를 그립니다. 증권사의 실시간 가격을 쓰거나, 과거 봉이 담긴 CSV 파일을 쓸 수 있습니다. 이 가이드는 무료 버전을 다루며, 앱의 각 부분마다 페이지가 하나씩 있습니다.</p>
+<h2 id="quickstart"><a class="anchor" href="#quickstart" aria-label="Link to this section">#</a>빠른 시작</h2>
+<ol><li><strong>ChartMason을 설치합니다.</strong> Windows에서는 설치 파일 <code>ChartMason-Setup-&lt;version&gt;.exe</code>를 더블 클릭합니다. Mac에서는 디스크 이미지(<code>.dmg</code>)를 열고 ChartMason을 <strong>Applications</strong>로 드래그합니다. <a href="install.html">설치</a>를 참고하세요.</li><li><strong>이용 약관에 동의합니다.</strong> 처음 실행할 때 약관을 읽고 <strong>I agree</strong>를 누릅니다.</li><li><strong>Welcome</strong> 화면에서 <strong>가격 데이터를 가져옵니다</strong>: <strong>Show live Bitcoin prices</strong>(계정 필요 없음), <strong>Try with sample data</strong>, <strong>Import a CSV of your bars</strong>, <strong>Connect your broker</strong> 중 하나를 고릅니다.</li><li><strong>차트를 봅니다.</strong> 차트 위에서 바로 타이핑하면 종목이 바뀌고, 숫자(예: <code>5</code>)를 입력하고 <strong>Enter</strong>를 누르면 시간 단위가 바뀝니다. 왼쪽에서 그리기 도구를 고를 수 있습니다. <a href="charts.html">차트</a>를 참고하세요.</li></ol>
+<figure><img src="images/welcome.png" alt="새로 설치한 ChartMason의 Welcome 화면. Show live Bitcoin prices, Connect your broker, Import a CSV of your bars, Try with sample data 버튼이 있습니다" loading="lazy"></figure>
+<h2 id="how-chartmason-works"><a class="anchor" href="#how-chartmason-works" aria-label="Link to this section">#</a>ChartMason의 작동 방식</h2>
+<div class="table-wrap"><table><thead><tr><th>가격이 오는 곳</th><th>ChartMason에 들어오는 방식</th></tr></thead><tbody><tr><td>증권사 또는 데이터 서비스 계정</td><td>실시간 가격을 읽기 전용으로, 증권사에서 내 컴퓨터로 바로</td></tr><tr><td>봉 데이터가 담긴 CSV 파일</td><td><strong>Import bars</strong>로 내 컴퓨터의 파일에서</td></tr></tbody></table></div>
+<p>ChartMason은 봉, 그리기, 레이아웃, 설정을 내 컴퓨터에 보관하고 자체 창에 보여 줍니다.</p>
+<ul><li><strong>모든 것이 내 컴퓨터에서 실행됩니다.</strong> 봉 데이터와 설정은 내 컴퓨터의 폴더 하나에 그대로 있습니다.</li><li><strong>가격은 증권사에서 나에게 바로 옵니다.</strong> 증권사를 연결하면 내 컴퓨터가 그 증권사와 직접 통신합니다. ChartMason 서버를 거치는 것은 없습니다.</li><li><strong>가격만 읽습니다.</strong> 이 버전의 ChartMason에는 주문 버튼이 없습니다. 증권사 연결은 가격만 읽고 그 밖의 일은 하지 않습니다.</li></ul>
+<h3 id="core-ideas"><a class="anchor" href="#core-ideas" aria-label="Link to this section">#</a>기본 개념</h3>
+<ul><li><strong>종목(심볼)</strong>: <code>ES</code>, <code>AAPL</code>, <code>EURUSD</code>처럼 짧은 이름입니다(영문 대문자와 숫자, 최대 12자). 종목마다 설명, 틱 크기(가장 작은 가격 단위), 거래 시간대(세션)가 있습니다.</li><li><strong>봉</strong>: ChartMason은 1분봉을 저장합니다. 그보다 큰 시간 단위(5분, 1시간, 1일 등)는 모두 1분봉으로 만듭니다.</li><li><strong>봉을 얻는 두 가지 방법</strong>: 과거 봉이 담긴 CSV 파일을 가져오거나, 종목이 증권사의 실시간 데이터 피드를 따라가게 합니다. 같은 종목에 두 방법을 함께 쓸 수도 있습니다.</li><li><strong>세션</strong>: 종목의 거래 시간입니다(예: CME 선물, 미국 주식). 하루가 어디서 시작하고 끝나는지 정하므로 일봉과 시간봉이 올바르게 만들어집니다.</li><li><strong>레이아웃</strong>: 창 하나에 차트를 1개, 2개 또는 4개 띄울 수 있습니다. 레이아웃에 이름을 붙여 저장하고 서로 바꿔 가며 쓸 수 있습니다.</li></ul>
+<h2 id="what-you-need"><a class="anchor" href="#what-you-need" aria-label="Link to this section">#</a>필요한 것</h2>
+<ul><li><strong>Windows 10 또는 11(64비트)</strong>, 또는 <strong>macOS 12(Monterey) 이상</strong>(Apple Silicon 또는 Intel).</li><li>디스크 여유 공간 약 <strong>320MB</strong>와 봉 데이터를 둘 공간.</li><li><strong>실시간 가격을 쓰려면:</strong> 암호화폐는 아무것도 필요 없습니다(Binance는 계정이 필요 없음). 그 밖에는 지원하는 증권사의 본인 계정이 필요합니다. <a href="connecting-a-broker.html">증권사 연결</a>을 참고하세요.</li><li><strong>과거 봉을 쓰려면:</strong> 봉 데이터가 담긴 CSV 파일이 필요합니다. 둘러보기만 할 때는 내장된 샘플 데이터를 쓰면 됩니다.</li></ul>
+<p>따로 설치할 것은 없습니다. 다운로드 하나에 ChartMason에 필요한 모든 것이 들어 있습니다.</p>
+<hr>
+<h2 id="documentation-index"><a class="anchor" href="#documentation-index" aria-label="Link to this section">#</a>문서 목차</h2>
+<h3 id="getting-started"><a class="anchor" href="#getting-started" aria-label="Link to this section">#</a>시작하기</h3>
+<ul><li><a href="install.html">ChartMason 설치</a>: 설치 파일, 첫 실행, 종료, 제거, 그리고 Windows와 Mac이 보여 주는 경고.</li><li><a href="faq.html">자주 묻는 질문</a>: 비용, 개인정보, 증권사, 주문, 데이터 보관 위치에 관한 흔한 질문.</li><li><a href="troubleshooting.html">문제 해결</a>: ChartMason이 시작되지 않거나, 차트가 비어 있거나, 피드가 멈출 때 할 일.</li></ul>
+<h3 id="everyday-use"><a class="anchor" href="#everyday-use" aria-label="Link to this section">#</a>일상적인 사용</h3>
+<ul><li><a href="charts.html">차트</a>: 종목, 시간 단위, 차트 유형, 축, 확대/축소, 여러 차트 레이아웃.</li><li><a href="keyboard-shortcuts.html">키보드 단축키</a>: 모든 키와 키를 바꾸는 방법.</li><li><a href="replay.html">바 리플레이</a>: 과거 봉을 한 개씩 넘겨 보기.</li><li><a href="drawing-tools.html">그리기 도구</a>: 선, 피보나치, 도형, 포지션 박스, 텍스트 등.</li><li><a href="indicators.html">지표</a>: 이동평균, VWAP, 볼린저 밴드, RSI, MACD 등.</li><li><a href="alerts.html">알림</a>: 가격, 추세선, 지표에 거는 알림.</li><li><a href="watchlist.html">관심 종목</a>: 내 종목의 최근 가격과 변동을 섹션별로 보기.</li><li><a href="compare.html">종목 비교</a>: 다른 종목을 퍼센트 단위의 선으로 내 차트에 겹쳐 보기.</li><li><a href="settings.html">설정</a>: 색상, 축, 테마, 뉴스 선 등 Settings의 각 탭.</li></ul>
+<h3 id="your-data"><a class="anchor" href="#your-data" aria-label="Link to this section">#</a>내 데이터</h3>
+<ul><li><a href="importing-data.html">데이터 가져오기</a>: CSV 파일에서 봉을 가져오는 방법과 과거 가격 데이터를 구하는 곳.</li><li><a href="connecting-a-broker.html">증권사 연결</a>: 내 계정의 실시간 가격, 작동 방식과 한계.</li><li><a href="your-data.html">내 데이터</a>: 데이터 폴더, 백업, 데이터 옮기기.</li><li><a href="updating.html">ChartMason 업데이트</a>: 새 버전이 오는 방식과 그대로 유지되는 것.</li></ul>
+<h3 id="brokers-and-data-feeds"><a class="anchor" href="#brokers-and-data-feeds" aria-label="Link to this section">#</a>증권사와 데이터 피드</h3>
+<ul><li><a href="providers-binance.html">Binance(베타)</a>: 암호화폐 가격, 계정 필요 없음.</li><li><a href="providers-oanda.html">OANDA(베타)</a>: 외환, 금속, 지수 CFD. OANDA 계정으로 사용.</li><li><a href="providers-tradestation.html">TradeStation</a>: 미국 주식과 선물. 본인의 TradeStation API 키로 사용.</li><li><a href="providers-ibkr.html">Interactive Brokers(베타)</a>: TWS 또는 IB Gateway를 통한 주식, 선물, 외환.</li><li><a href="providers-schwab.html">Schwab(베타)</a>: 미국 주식과 선물. 본인의 Schwab 개발자 앱으로 사용.</li><li><a href="providers-projectx.html">TopstepX / ProjectX(베타)</a>: ProjectX API 접근 권한이 있는 프롭 펌 계정의 선물.</li></ul>
+    </article>
+    <nav class="pager" aria-label="이전 페이지와 다음 페이지"><span></span><a class="next" href="install.html"><span class="pager-dir">다음<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pager-title">설치</span></a></nav>
+    <footer class="foot">ChartMason은 차트 앱입니다. 이 버전은 가격만 읽으며 주문 버튼이 없습니다.</footer>
+  </main>
+  <aside class="toc" aria-label="이 페이지의 내용"><div class="toc-title">이 페이지의 내용</div><ul><li class="l2"><a href="#quickstart">빠른 시작</a></li><li class="l2"><a href="#how-chartmason-works">ChartMason의 작동 방식</a></li><li class="l3"><a href="#core-ideas">기본 개념</a></li><li class="l2"><a href="#what-you-need">필요한 것</a></li><li class="l2"><a href="#documentation-index">문서 목차</a></li><li class="l3"><a href="#getting-started">시작하기</a></li><li class="l3"><a href="#everyday-use">일상적인 사용</a></li><li class="l3"><a href="#your-data">내 데이터</a></li><li class="l3"><a href="#brokers-and-data-feeds">증권사와 데이터 피드</a></li></ul></aside>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="가이드 검색" hidden>
+  <div class="search-box">
+    <div class="search-field"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" placeholder="가이드 검색" aria-label="가이드 검색" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script src="search-index.js"></script>
+<script src="site.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>

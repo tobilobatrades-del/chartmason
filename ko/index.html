@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="i18n-source" content="index.html sha256:27d48e5d0141">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>ChartMason: 트레이더가 만든, 트레이더를 위한 차트 앱</title>
+<meta name="description" content="ChartMason은 트레이더가 만든 무료 데스크톱 차트 앱입니다. 내 증권사의 실시간 차트, 바 리플레이, 네 개 차트 동기화를 지원합니다.">
+<meta property="og:title" content="ChartMason: 트레이더가 만든, 트레이더를 위한 차트 앱">
+<meta property="og:description" content="무료 데스크톱 차트 앱. 내 증권사의 실시간 차트, 바 리플레이, 네 개 차트 동기화를 지원합니다.">
+<meta property="og:image" content="https://chartmason.app/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ChartMason: 트레이더가 만든, 트레이더를 위한 차트 앱. chartmason.app">
+<meta property="og:url" content="https://chartmason.app/ko/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@iamTobiSanni">
+<style>
+:root {
+  --bg: #050608; --panel: #0c0d10; --panel-2: #121419; --line: #1c1f26; --line-2: #2a2e37;
+  --text: #f5f5f7; --grey: #8e8e99; --muted: #b4b4bd; --blue: #3b6cf6; --blue-hi: #5482ff;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* 5 announcement bar */
+.bar { border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--muted); text-align: center; padding: 9px 16px; }
+.bar b { color: var(--text); font-weight: 600; }
+.bar a { color: var(--text); margin-left: 8px; }
+
+/* nav */
+.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; }
+.brand .wm-a { font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.brand .wm-b { font-size: 17px; font-weight: 500; color: #a3a3a3; letter-spacing: -0.01em; margin-left: -9px; }
+.logo { width: 22px; height: 22px; border-radius: 6px; background: var(--text); color: #000; display: grid;
+  place-items: center; font-size: 10px; font-weight: 800; }
+.pro-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 26px; padding: 6px 14px 6px 6px; border-radius: 999px;
+  border: 1px solid rgba(84,130,255,.45); background: linear-gradient(90deg, rgba(59,108,246,.22), rgba(59,108,246,.06)); color: var(--text);
+  font-size: 14.5px; font-weight: 500; text-decoration: none; }
+.pro-pill b { background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; }
+.pro-pill span { color: var(--muted); }
+.pro-pill:hover { border-color: var(--blue-hi); }
+.pro-ask { margin: 26px 0 10px; font-size: 15px; font-weight: 600; color: var(--text); }
+@media (max-width: 560px) { .nav nav .nav-pro { display: none; } }
+@media (max-width: 440px) { .pro-pill { font-size: 13.5px; } .pro-pill span { display: none; } }
+.nav-pro { display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
+.nav-pro i { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: #fff; background: var(--blue); padding: 2px 6px; border-radius: 999px; }
+.nav nav { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px;
+  font-size: 15px; font-weight: 600; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--text); }
+.btn.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.sm { height: 34px; padding: 0 14px; font-size: 13.5px; }
+
+/* 9 two-tone headline */
+.hero { padding: 84px 0 0; }
+h1 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.03; font-weight: 600; letter-spacing: -1.6px; margin: 0 0 26px; max-width: 900px; }
+h1 span, h2 span { color: var(--grey); display: block; }
+.sub { font-size: 18px; color: var(--muted); max-width: 560px; margin: 0 0 30px; }
+.cta { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.cta small { color: var(--grey); font-size: 13.5px; }
+
+/* 11 screenshot on our own dot pattern */
+.stage { position: relative; margin-top: 64px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
+  padding: 96px 80px 0; background: #07080b; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage .shot { position: relative; border: 1px solid var(--line-2); border-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden;
+  box-shadow: 0 -20px 80px -20px rgba(59,108,246,.25); }
+.shot img { display: block; width: 100%; }
+.cap { color: var(--grey); font-size: 13.5px; margin: 14px 0 0; }
+
+/* 1 + 10 numbered label left, story right */
+section { padding: 120px 0; border-top: 1px solid #101217; }
+.row { display: grid; grid-template-columns: 220px 1fr; gap: 40px; }
+.label { font-family: var(--mono); font-size: 13px; color: var(--grey); padding-top: 12px; }
+.label b { color: var(--blue-hi); font-weight: 500; margin-right: 10px; }
+h2 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; font-weight: 600; letter-spacing: -.9px; margin: 0 0 20px; }
+.body { color: var(--muted); font-size: 17px; max-width: 600px; margin: 0 0 36px; }
+.stage.small { margin-top: 0; padding: 40px 40px 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.tile { background: var(--panel); padding: 24px; }
+.tile b { display: block; font-weight: 600; margin-bottom: 6px; }
+.tile p { margin: 0; color: var(--grey); font-size: 14.5px; }
+.tile svg { display: block; margin-bottom: 18px; }
+
+/* 13 trust grid */
+.trust { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.trust div { background: var(--panel); padding: 28px; }
+.trust svg { display: block; margin-bottom: 16px; }
+.trust b { display: block; font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+.trust p { margin: 0; color: var(--grey); font-size: 15px; }
+
+ul.ticks { list-style: none; padding: 0; margin: 0 0 36px; display: grid; gap: 10px; color: var(--muted); }
+ul.ticks li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-hi); margin: 0 12px 2px 0; }
+
+/* 14 closing line */
+.final { position: relative; text-align: center; padding: 150px 0 170px; overflow: hidden; }
+.final canvas { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 60%; }
+.final h2 { font-size: clamp(40px, 6vw, 68px); letter-spacing: -1.4px; position: relative; }
+.final .cta { justify-content: center; position: relative; }
+
+/* 8 footer */
+footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--grey); font-size: 14px; }
+.fcols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
+.fcols h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 0 0 12px; }
+.fcols a { display: block; margin-bottom: 8px; }
+
+/* other pages strip (mockup only) */
+.other { background: #0a0b0e; border-top: 1px dashed var(--line-2); padding: 70px 0 90px; }
+.note { font-family: var(--mono); font-size: 12px; color: var(--blue-hi); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 18px; }
+.pages { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.page { border: 1px solid var(--line-2); border-radius: 14px; background: var(--bg); padding: 26px; }
+.page h3 { margin: 0 0 4px; font-size: 22px; font-weight: 600; letter-spacing: -.3px; }
+.page h3 span { color: var(--grey); }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--panel); }
+.card b { display: block; font-size: 14px; }
+.card p { margin: 2px 0 0; color: var(--grey); font-size: 13px; }
+.entry { margin-top: 18px; border-left: 1px solid var(--line-2); padding-left: 18px; }
+.entry .d { font-family: var(--mono); font-size: 12px; color: var(--grey); }
+.entry b { display: block; margin: 4px 0 8px; }
+.entry .mini { height: 90px; border-radius: 8px; border: 1px solid var(--line); background: center/cover; margin-bottom: 10px; }
+.entry h5 { margin: 10px 0 4px; font-size: 12px; color: var(--grey); text-transform: uppercase; letter-spacing: .6px; }
+.entry ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+
+@media (max-width: 760px) {
+  .row { grid-template-columns: 1fr; gap: 10px; }
+  .tiles, .trust, .pages, .cards, .fcols { grid-template-columns: 1fr; }
+  .stage { padding: 24px 16px 0; }
+  .nav nav a.hide { display: none; }
+}
+
+.countdown { display: flex; gap: 10px; margin: 0 0 12px; }
+.countdown div { min-width: 74px; padding: 10px 8px 8px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); text-align: center; }
+.countdown b { display: block; font-size: 28px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.countdown span { display: block; font-size: 12px; color: var(--grey); margin-top: 2px; }
+.launch-date { color: var(--grey); font-size: 14px; margin: 0 0 22px; }
+.signup { display: flex; gap: 8px; flex-wrap: wrap; max-width: 470px; }
+.signup input { flex: 1 1 220px; min-width: 0; height: 44px; padding: 0 14px; border-radius: 10px; font-size: 16px;
+  border: 1px solid var(--line-2); background: var(--panel); color: var(--text); }
+.signup input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+button.btn { cursor: pointer; font-family: inherit; }
+.tiny { margin-top: 10px; color: var(--grey); font-size: 13.5px; }
+.tiny a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.tiny a:hover { color: var(--text); }
+.final .signup { margin: 0 auto; justify-content: center; position: relative; }
+.final .tiny { position: relative; }
+.shot video { display: block; width: 100%; height: auto; }
+.nav nav a:hover, footer a:hover { color: var(--text); }
+@media (max-width: 420px) { .countdown { gap: 6px; } .countdown div { min-width: 0; flex: 1; } .countdown b { font-size: 22px; } }
+</style>
+<!-- i18n:head -->
+<link rel="alternate" hreflang="en" href="https://chartmason.app/">
+<link rel="alternate" hreflang="es" href="https://chartmason.app/es/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chartmason.app/zh-cn/">
+<link rel="alternate" hreflang="pt-BR" href="https://chartmason.app/pt-br/">
+<link rel="alternate" hreflang="fr" href="https://chartmason.app/fr/">
+<link rel="alternate" hreflang="de" href="https://chartmason.app/de/">
+<link rel="alternate" hreflang="ja" href="https://chartmason.app/ja/">
+<link rel="alternate" hreflang="ko" href="https://chartmason.app/ko/">
+<link rel="alternate" hreflang="x-default" href="https://chartmason.app/">
+<style>
+/* The language picker on chartmason.app (docs/design/I18N_SITE.md): a globe, the language name and an arrow; the
+   list is a dark panel with a 1px border and 12px corners, a check mark on the current language. No framework. */
+.cm-lang { position: relative; display: inline-flex; font: 14px/1.2 -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif; }
+.cm-lang-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px;
+  background: none; color: var(--cm-lang-btn, #b4b4bd); font: inherit; cursor: pointer; white-space: nowrap; }
+.cm-lang-btn:hover, .cm-lang-btn[aria-expanded="true"] { color: var(--cm-lang-text, #f5f5f7); }
+.cm-lang-btn:focus-visible, .cm-lang-list a:focus-visible { outline: 2px solid var(--cm-lang-accent, #3b6cf6); outline-offset: 1px; }
+.cm-lang-btn svg { flex: none; }
+.cm-lang-btn .cm-lang-arrow { opacity: .8; transition: transform .15s; }
+.cm-lang-btn[aria-expanded="true"] .cm-lang-arrow { transform: rotate(180deg); }
+.cm-lang-list { position: absolute; top: calc(100% + 6px); right: 0; z-index: 50; min-width: 220px; max-width: calc(100vw - 32px); margin: 0; padding: 6px;
+  list-style: none; background: var(--cm-lang-panel, #0c0d10); border: 1px solid var(--cm-lang-line, #2a2e37); border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .55); }
+.cm-lang-list[hidden] { display: none; }
+.cm-lang-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 36px; padding: 0 10px; border-radius: 8px;
+  color: var(--cm-lang-muted, #b4b4bd); text-decoration: none; }
+.cm-lang-list a:hover, .cm-lang-list a:focus-visible { background: var(--cm-lang-hover, #121419); color: var(--cm-lang-text, #f5f5f7); text-decoration: none; }
+.cm-lang-list a[aria-current] { color: var(--cm-lang-text, #f5f5f7); }
+.cm-lang-list .cm-lang-check { color: var(--cm-lang-text, #f5f5f7); }
+@media (max-width: 560px) { .cm-lang-btn .cm-lang-name { display: none; } .cm-lang-btn { padding: 0 6px; } }
+/* A translated menu-bar button may carry a phone label: <span class="cm-nav-long">...</span><span class="cm-nav-short">...</span> */
+.nav .cm-nav-short { display: none; }
+/* chartmason.app's menu bar on a phone: the globe joins Docs and the button on one line, and the list opens under
+   the menu bar's right edge so it stays on the screen */
+@media (max-width: 480px) { .nav nav { gap: 12px; } .nav .btn.sm { white-space: nowrap; padding: 0 12px; } .nav .cm-lang-btn { padding: 0 2px; } .nav .cm-lang-arrow { display: none; }
+  .nav .cm-nav-long { display: none; } .nav .cm-nav-short { display: inline; }
+  .nav { position: relative; } .nav .cm-lang { position: static; } .nav .cm-lang-list { top: calc(100% - 4px); right: 0; } }
+</style>
+<!-- /i18n:head -->
+</head>
+<body>
+
+<div class="bar"><b>무료 버전 출시: 12월 11일(금)</b> <a href="#signup">ChartMason Pro 곧 출시 &rarr;</a></div>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="#"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
+    <nav>
+      <a class="nav-pro" href="/ko/pro.html">Pro <i>곧 출시</i></a>
+      <a href="/ko/docs/">가이드</a>
+      <a class="hide" href="/blog/">블로그 (English)</a>
+      <a class="hide" href="https://x.com/iamTobiSanni">X</a>
+      <!-- i18n:picker --><div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="언어: 한국어"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">한국어</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/zh-cn/" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/fr/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li><li><a href="/ko/" hreflang="ko" lang="ko" aria-current="true"><span>한국어</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div><!-- /i18n:picker -->
+      <a class="btn blue sm" href="#signup"><span class="cm-nav-long">Pro 출시 때 이메일 받기</span><span class="cm-nav-short">알림 받기</span></a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <a class="pro-pill" href="/ko/pro.html"><b>PRO</b>ChartMason Pro 곧 출시 <span>자세히 보기 &rarr;</span></a>
+    <h1>트레이더가 만든, 트레이더를 위한 차트.<span>무료입니다. 데이터는 내 컴퓨터에 그대로 있습니다.</span></h1>
+    <p class="sub">Windows와 Mac용 데스크톱 차트 앱입니다. 가격 데이터는 내 증권사나 내 파일에서 가져오고, 모든 차트, 그리기, 지표는 내 컴퓨터에 보관합니다.</p>
+    <div class="countdown" id="countdown" data-launch="2026-12-15T13:00:00-05:00" aria-label="ChartMason 출시까지 남은 시간">
+      <div><b data-u="d">--</b><span>일</span></div><div><b data-u="h">--</b><span>시간</span></div><div><b data-u="m">--</b><span>분</span></div><div><b data-u="s">--</b><span>초</span></div>
+    </div>
+    <p class="launch-date" id="launch-date">출시: 2026년 12월 15일(화) 오후 1:00(미국 동부 시간, ET). 무료 앱은 12월 11일(금)부터 이 사이트에서 받을 수 있습니다.</p>
+    <p class="pro-ask">ChartMason Pro가 곧 나옵니다. 출시되면 이메일을 한 번 보내 드립니다:</p>
+    <form class="signup" id="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
+      <input type="email" name="email_address" placeholder="you@example.com" aria-label="이메일 주소" required>
+      <button class="btn blue" type="submit">Pro 출시 때 이메일 받기</button>
+    </form>
+    <div class="tiny">Pro가 준비되면 이메일을 한 통 보내 드립니다. 스팸은 보내지 않습니다.</div>
+
+    <div class="stage" data-dots="hero">
+      <canvas></canvas>
+      <div class="shot"><video src="/media/replay-4-charts.mp4" poster="/media/poster-4-charts.jpg" autoplay muted loop playsinline preload="metadata" aria-label="11월 18일 개장을 동기화해서 리플레이하는 ChartMason 차트 네 개"></video></div>
+    </div>
+    <p class="cap">2026년 11월 18일 뉴욕 개장을 NQ, ES, MNQ, MES 차트 네 개로 나란히 리플레이하는 모습입니다.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap row">
+    <div class="label"><b>01</b>가격 데이터</div>
+    <div>
+      <h2>가격 데이터는 직접 가져오세요.<span>증권사의 실시간 데이터든, 내 파일이든 됩니다.</span></h2>
+      <p class="body">증권사에 로그인하면 차트가 실시간으로 업데이트됩니다. 이미 가진 과거 가격 데이터를 불러올 수도 있습니다. ChartMason은 데이터 피드를 판매하지 않습니다. 가격은 내 증권사에서 옵니다.</p>
+      <div class="tiles">
+        <div class="tile">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5482ff" stroke-width="1.6"><rect x="5" y="9" width="30" height="22" rx="3"/><path d="M10 25l6-6 5 4 8-9"/></svg>
+          <b>증권사에서 실시간으로</b><p>TradeStation, Schwab, Interactive Brokers, OANDA 등.</p></div>
+        <div class="tile">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5482ff" stroke-width="1.6"><circle cx="20" cy="20" r="13"/><path d="M16 14h6a3 3 0 010 6h-6m0 0h7a3 3 0 010 6h-7V14m2-3v3m3-3v3m-3 12v3m3-3v3"/></svg>
+          <b>암호화폐 실시간, 거래소 계정 필요 없음</b><p>현재 Binance와 Binance.US를 지원합니다.</p></div>
+        <div class="tile">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5482ff" stroke-width="1.6"><path d="M11 5h13l7 7v23H11z"/><path d="M24 5v7h7M15 20h12M15 25h12M15 30h8"/></svg>
+          <b>내 파일</b><p>과거 가격 데이터를 CSV로 가져옵니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap row">
+    <div class="label"><b>02</b>리플레이</div>
+    <div>
+      <h2>네 개 시장, 하나의 리플레이.<span>모든 차트가 함께 움직이므로 어느 시장이 앞서는지 보입니다.</span></h2>
+      <ul class="ticks" style="margin-bottom:0">
+        <li>종목, 시간 단위, 십자선, 시각을 맞춘 차트 최대 네 개</li>
+        <li>지표 안에서도 미래의 봉은 절대 보여 주지 않음</li>
+        <li>그리기는 여러 창 사이에서 동기화됨</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap row">
+    <div class="label"><b>03</b>차트에서</div>
+    <div>
+      <h2>매 세션 쓰는 도구.<span>모두 무료 앱에 들어 있고, 개수 제한이 없습니다.</span></h2>
+      <div class="tiles">
+        <div class="tile"><b>그리기 도구</b><p>추세선, 피보나치, 사각형, 손익비가 표시되는 롱·숏 포지션.</p></div>
+        <div class="tile"><b>지표</b><p>어느 차트에나 원하는 만큼 추가할 수 있습니다.</p></div>
+        <div class="tile"><b>알림</b><p>가격, 지표, 경제 뉴스 알림을 바탕 화면에 띄웁니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap row">
+    <div class="label"><b>04</b>내 데이터</div>
+    <div>
+      <h2>내 차트는 나만의 것.<span>ChartMason은 내가 하는 일을 전혀 보지 않습니다.</span></h2>
+      <p class="body">모든 것이 내 컴퓨터에서 실행됩니다. 나와 증권사 사이에 ChartMason 서버는 없습니다.</p>
+      <div class="trust">
+        <div>
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#5482ff" stroke-width="1.6"><rect x="4" y="7" width="26" height="17" rx="2"/><path d="M12 29h10M17 24v5"/></svg>
+          <b>데이터는 그 자리에</b><p>가격은 증권사에서 내 컴퓨터로 바로 옵니다. 차트, 그리기, 레이아웃도 그 컴퓨터에 저장됩니다.</p></div>
+        <div>
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#5482ff" stroke-width="1.6"><circle cx="17" cy="17" r="12"/><path d="M8.5 25.5l17-17"/></svg>
+          <b>차트 전용</b><p>무료 앱은 가격만 읽습니다. 주문을 넣을 방법이 없습니다.</p></div>
+        <div>
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#5482ff" stroke-width="1.6"><rect x="7" y="15" width="20" height="14" rx="2"/><path d="M11 15v-4a6 6 0 0112 0v4"/></svg>
+          <b>증권사 로그인 정보는 내 것으로</b><p>내 컴퓨터에 보관되며 ChartMason으로 보내지지 않습니다.</p></div>
+        <div>
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#5482ff" stroke-width="1.6"><circle cx="17" cy="12" r="5"/><path d="M7 29c1.5-6 5.5-8 10-8s8.5 2 10 8M6 6l22 22"/></svg>
+          <b>1분이면 시작</b><p>다운로드해서 열기만 하면 됩니다. 샘플 데이터와 비트코인 실시간 가격도 클릭 한 번이면 됩니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap row">
+    <div class="label"><b>05</b>실행 환경</div>
+    <div>
+      <h2>브라우저 탭이 아니라 내 데스크톱에서.<span>자체 창이 있는 진짜 앱입니다.</span></h2>
+      <div class="tiles">
+        <div class="tile">
+          <svg width="64" height="48" viewBox="0 0 64 48" fill="none" stroke="#f5f5f7" stroke-width="1.5"><rect x="6" y="4" width="52" height="34" rx="3"/><path d="M6 11h52"/><circle cx="11" cy="7.5" r="1"/><path d="M14 30l9-9 7 5 12-12" stroke="#5482ff"/><path d="M24 44h16M32 38v6"/></svg>
+          <b>Windows</b><p>일반 설치 프로그램과 자체 창.</p></div>
+        <div class="tile">
+          <svg width="64" height="48" viewBox="0 0 64 48" fill="none" stroke="#f5f5f7" stroke-width="1.5"><rect x="12" y="6" width="40" height="28" rx="3"/><path d="M4 40h56l-4-6H8z"/><path d="M18 27l8-8 6 4 12-10" stroke="#5482ff"/></svg>
+          <b>Mac</b><p>같은 앱을 Mac에서도.</p></div>
+        <div class="tile">
+          <svg width="64" height="48" viewBox="0 0 64 48" fill="none" stroke="#f5f5f7" stroke-width="1.5"><rect x="4" y="14" width="18" height="20" rx="3"/><rect x="42" y="14" width="18" height="20" rx="3"/><path d="M22 24h20" stroke="#5482ff" stroke-dasharray="3 3"/><path d="M9 28l3-4 3 2 3-5"/></svg>
+          <b>내 증권사</b><p>이미 가진 계좌를 연결합니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="final" data-dots="final">
+  <canvas></canvas>
+  <div class="wrap">
+    <h2>시장을 읽으세요.<span>방해하는 것 없이.</span></h2>
+    <form class="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
+      <input type="email" name="email_address" placeholder="you@example.com" aria-label="이메일 주소" required>
+      <button class="btn blue" type="submit">Pro 출시 때 이메일 받기</button>
+    </form>
+    <div class="tiny">무료. 12월 11일(금) 출시.<br>이메일은 Pro 소식에만 씁니다: <a href="/privacy.html">개인정보 처리방침 (English)</a>.</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap fcols">
+    <div><a class="brand" href="#" style="margin-bottom:14px"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
+      <p style="margin:0">&copy; 2026 ChartMason LLC.<br>차트 전용이며, 매매 조언이 아닙니다.</p></div>
+    <div><h4>제품</h4><a href="/ko/pro.html">Pro 대기자 명단</a></div>
+    <div><h4>회사</h4><a href="/blog/">블로그 (English)</a><a href="https://x.com/iamTobiSanni">X</a><a href="/privacy.html">개인정보 처리방침 (English)</a><a href="/terms.html">이용 약관 (English)</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var box = document.getElementById('countdown');
+  if (!box) return;
+  var end = new Date(box.getAttribute('data-launch')).getTime();
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function tick() {
+    var left = Math.max(0, end - Date.now());
+    var s = Math.floor(left / 1000);
+    var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+    for (var k in v) box.querySelector('[data-u="' + k + '"]').textContent = k === 'd' ? v[k] : pad(v[k]);
+    if (left === 0) { document.getElementById('launch-date').textContent = 'ChartMason이 출시되었습니다.'; clearInterval(timer); }
+  }
+  var timer = setInterval(tick, 1000);
+  tick();
+})();
+// Our own dot pattern: a field of dots, lit below a rising-and-falling price line.
+function drawDots(c, fade) {
+  var r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  c.width = r.width * dpr; c.height = r.height * dpr;
+  var g = c.getContext('2d'); g.scale(dpr, dpr);
+  var step = 12, seed = 7;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  var y = r.height * 0.55, line = [];
+  for (var x = 0; x <= r.width; x += step) { y += (rnd() - 0.47) * 26; y = Math.max(r.height * 0.2, Math.min(r.height * 0.85, y)); line.push(y); }
+  for (var i = 0; i < line.length; i++) {
+    for (var yy = step / 2; yy < r.height; yy += step) {
+      var below = yy > line[i];
+      var a = below ? 0.45 : 0.10;
+      if (below && yy - line[i] < step * 1.5) a = 0.9;
+      if (fade) a *= Math.min(1, yy / r.height * 1.3);
+      g.fillStyle = below ? 'rgba(84,130,255,' + a + ')' : 'rgba(255,255,255,' + a + ')';
+      g.beginPath(); g.arc(i * step + 1, yy, 1.6, 0, 6.3); g.fill();
+    }
+  }
+}
+function all() { document.querySelectorAll('[data-dots]').forEach(function (el) {
+  drawDots(el.querySelector('canvas'), el.getAttribute('data-dots') === 'final'); }); }
+window.addEventListener('load', all); window.addEventListener('resize', all);
+</script>
+<script data-goatcounter="https://chartmason.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- i18n:script --><script>
+// The language picker on chartmason.app (docs/design/I18N_SITE.md). The list holds plain links to the same page in each
+// language; this script only opens and closes it. Click or Enter opens it; arrow keys, Home and End move through it;
+// Escape closes it and returns to the button; a click outside or Tab away closes it.
+(function () {
+  'use strict';
+  var roots = document.querySelectorAll('[data-cm-lang]');
+  Array.prototype.forEach.call(roots, function (root) {
+    var btn = root.querySelector('.cm-lang-btn'), list = root.querySelector('.cm-lang-list');
+    if (!btn || !list) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('a')); };
+    var isOpen = function () { return !list.hidden; };
+    function open(focus) {
+      list.hidden = false; btn.setAttribute('aria-expanded', 'true');
+      if (focus) { var cur = list.querySelector('a[aria-current]') || links()[0]; if (cur) cur.focus(); }
+    }
+    function close(back) {
+      if (!isOpen()) return;
+      list.hidden = true; btn.setAttribute('aria-expanded', 'false');
+      if (back) btn.focus();
+    }
+    // a click from the keyboard (Enter or Space: detail 0) moves into the list; a mouse click only opens it
+    btn.addEventListener('click', function (ev) { if (isOpen()) close(false); else open(ev.detail === 0); });
+    btn.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); open(true); }
+    });
+    list.addEventListener('keydown', function (ev) {
+      var a = links(), i = a.indexOf(document.activeElement), n = a.length, to = -1;
+      if (ev.key === 'ArrowDown') to = (i + 1) % n;
+      else if (ev.key === 'ArrowUp') to = (i - 1 + n) % n;
+      else if (ev.key === 'Home') to = 0;
+      else if (ev.key === 'End') to = n - 1;
+      if (to >= 0) { ev.preventDefault(); a[to].focus(); }
+    });
+    // Escape is caught before the page's own Escape handlers (the docs search and menu), so it closes only this list
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && isOpen()) { ev.stopPropagation(); ev.preventDefault(); close(true); }
+    }, true);
+    document.addEventListener('click', function (ev) { if (!root.contains(ev.target)) close(false); });
+    root.addEventListener('focusout', function (ev) { if (ev.relatedTarget && !root.contains(ev.relatedTarget)) close(false); });
+  });
+})();
+</script><!-- /i18n:script -->
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChartMason 설치 - ChartMason 사용자 가이드</title>
+<meta name="description" content="ChartMason은 두 운영체제 모두에서 자체 창과 아이콘이 있는 데스크톱 앱입니다. Windows에서는 서명된 설치 파일을 실행합니다. Mac에서는 디스크 이미지를 열고 ChartMason을 Applications로 드래그합니다.">
+<link rel="alternate" hreflang="en" href="https://chartmason.app/docs/install.html">
+<link rel="alternate" hreflang="es" href="https://chartmason.app/es/docs/install.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://chartmason.app/zh-cn/docs/install.html">
+<link rel="alternate" hreflang="pt-BR" href="https://chartmason.app/pt-br/docs/install.html">
+<link rel="alternate" hreflang="fr" href="https://chartmason.app/fr/docs/install.html">
+<link rel="alternate" hreflang="de" href="https://chartmason.app/de/docs/install.html">
+<link rel="alternate" hreflang="ja" href="https://chartmason.app/ja/docs/install.html">
+<link rel="alternate" hreflang="ko" href="https://chartmason.app/ko/docs/install.html">
+<link rel="alternate" hreflang="x-default" href="https://chartmason.app/docs/install.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lang.css">
+<script>try{var t=localStorage.getItem('cm-docs-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="56" fill="var(--logo-tile)"/><g transform="translate(128 128) scale(1.17) translate(-125.5 -128)"><path d="M97.78 103.25 A33 38.5 0 1 0 97.78 152.75" fill="none" stroke="var(--logo-ink)" stroke-width="24"/><path d="M123.5 177 L123.5 79 L143 79 L175 127 L207 79 L226.5 79 L226.5 177 L206.5 177 L206.5 110 L176.5 158 L173.5 158 L143.5 110 L143.5 177 Z" fill="var(--logo-ink)" stroke="var(--logo-ink)" stroke-width="4" stroke-linejoin="round"/></g></svg><span>ChartMason</span><span class="brand-docs">가이드</span></a>
+  <button class="search-btn" type="button" aria-label="가이드 검색"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>가이드 검색</span><kbd>Ctrl K</kbd></button>
+  <div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="언어: 한국어"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">한국어</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="../../docs/install.html" hreflang="en" lang="en"><span>English</span></a></li><li><a href="../../es/docs/install.html" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="../../zh-cn/docs/install.html" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a></li><li><a href="../../pt-br/docs/install.html" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="../../fr/docs/install.html" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="../../de/docs/install.html" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="../../ja/docs/install.html" hreflang="ja" lang="ja"><span>日本語</span></a></li><li><a href="install.html" hreflang="ko" lang="ko" aria-current="true"><span>한국어</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+  <button class="icon-btn theme-btn" type="button" aria-label="라이트 모드와 다크 모드 전환"><svg viewBox="0 0 20 20" aria-hidden="true" class="i-sun"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true" class="i-moon"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="가이드"><div class="nav-group"><div class="nav-title">시작하기</div><ul><li><a href="index.html" class="">소개</a></li><li><a href="install.html" class="">설치</a></li><li><a href="updating.html" class="">업데이트</a></li></ul></div><div class="nav-group"><div class="nav-title">차트</div><ul><li><a href="charts.html" class="">차트</a></li><li><a href="compare.html" class="">종목 비교</a></li><li><a href="keyboard-shortcuts.html" class="">키보드 단축키</a></li><li><a href="seconds-charts.html" class="">초봉 차트</a></li></ul></div><div class="nav-group nav-single"><a href="drawing-tools.html" class="nav-title">그리기</a></div><div class="nav-group nav-single"><a href="indicators.html" class="nav-title">지표</a></div><div class="nav-group nav-single"><a href="replay.html" class="nav-title">리플레이</a></div><div class="nav-group nav-single"><a href="alerts.html" class="nav-title">알림</a></div><div class="nav-group nav-single"><a href="watchlist.html" class="nav-title">관심 종목</a></div><div class="nav-group"><div class="nav-title">데이터와 가져오기</div><ul><li><a href="importing-data.html" class="">데이터 가져오기</a></li><li><a href="where-to-get-data.html" class="">과거 가격 데이터 구하는 곳</a></li><li><a href="your-data.html" class="">데이터 폴더</a></li></ul></div><div class="nav-group"><div class="nav-title">증권사 연결</div><ul><li><a href="connecting-a-broker.html" class="">작동 방식</a></li><li><a href="providers-binance.html" class="">Binance(베타)</a></li><li><a href="providers-oanda.html" class="">OANDA(베타)</a></li><li><a href="providers-tradestation.html" class="">TradeStation</a></li><li><a href="providers-ibkr.html" class="">Interactive Brokers(베타)</a></li><li><a href="providers-schwab.html" class="">Schwab(베타)</a></li><li><a href="providers-projectx.html" class="">TopstepX / ProjectX(베타)</a></li></ul></div><div class="nav-group nav-single"><a href="settings.html" class="nav-title">설정</a></div><div class="nav-group nav-single"><a href="troubleshooting.html" class="nav-title">문제 해결</a></div><div class="nav-group nav-single"><a href="faq.html" class="nav-title">자주 묻는 질문</a></div></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="content">
+    <article>
+      <div class="eyebrow">시작하기</div>
+      <h1>ChartMason 설치</h1>
+      
+      <p>ChartMason은 두 운영체제 모두에서 자체 창과 아이콘이 있는 데스크톱 앱입니다. Windows에서는 서명된 설치 파일을 실행합니다. Mac에서는 디스크 이미지를 열고 ChartMason을 <strong>Applications</strong>로 드래그합니다.</p>
+<h2 id="what-you-need"><a class="anchor" href="#what-you-need" aria-label="Link to this section">#</a>필요한 것</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Windows</th><th>Mac</th></tr></thead><tbody><tr><td>운영체제</td><td>Windows 10 또는 11, 64비트</td><td>macOS 12(Monterey) 이상, Apple Silicon 또는 Intel</td></tr><tr><td>다운로드 크기</td><td>약 100MB</td><td>약 100~130MB(칩마다 파일이 하나씩)</td></tr><tr><td>여유 공간</td><td>설치 후 약 320MB와 봉 데이터 공간(업데이트를 설치하는 동안에는 그만큼이 더 필요)</td><td>설치 후 약 320MB와 봉 데이터 공간</td></tr><tr><td>브라우저</td><td>따로 필요 없음</td><td>따로 필요 없음</td></tr><tr><td>관리자 암호</td><td>필요 없음</td><td>필요 없음</td></tr></tbody></table></div>
+<p>Node.js나 그 밖의 프로그램은 필요 없습니다. 다운로드 하나에 ChartMason에 필요한 모든 것이 들어 있습니다.</p>
+<p>Linux용 다운로드는 없습니다.</p>
+<h2 id="windows"><a class="anchor" href="#windows" aria-label="Link to this section">#</a>Windows</h2>
+<ol><li>Windows 설치 파일을 다운로드합니다. 파일 이름은 <code>ChartMason-Setup-&lt;version&gt;.exe</code>입니다.</li><li>파일을 더블 클릭합니다.</li><li>설치 파일은 서명되어 있으므로, Windows는 &quot;알 수 없는 게시자&quot;가 아니라 게시자 이름을 보여 줍니다. 그래도 새 프로그램은 충분히 많은 사람이 실행하기 전까지 파란 상자인 <strong>&quot;Windows의 PC 보호&quot;</strong>(Windows protected your PC)나 &quot;인식할 수 없는 앱&quot;이라는 안내가 뜰 수 있습니다. 파일에 문제가 있다는 뜻은 아닙니다. <strong>추가 정보</strong>(More info)를 클릭하고 게시자 줄에 이름이 나오는지 확인한 다음 <strong>실행</strong>(Run anyway)을 클릭합니다. 게시자 줄이 비어 있거나 이름이 이상하면 실행하지 말고 chartmason.app에서 설치 파일을 다시 다운로드하세요.</li><li>설치 파일은 아무것도 묻지 않고 스스로 진행됩니다. ChartMason을 내 Windows 사용자 폴더에 넣고, <strong>Start</strong> 메뉴와 바탕 화면에 추가한 뒤 앱을 엽니다.</li></ol>
+<div class="callout callout-tip"><p><strong>팁:</strong> ChartMason을 작업 표시줄에 두려면, 실행 중일 때 작업 표시줄 아이콘을 오른쪽 클릭하고 <strong>Pin to taskbar</strong>를 고릅니다.</p></div>
+<h2 id="mac"><a class="anchor" href="#mac" aria-label="Link to this section">#</a>Mac</h2>
+<ol><li>내 Mac에 맞는 파일을 고릅니다. Apple 메뉴를 클릭한 다음 <strong>About This Mac</strong>을 클릭합니다. <strong>Chip</strong> 줄에 <strong>Apple M1</strong>(또는 M2, M3 등)이라고 나오면 <code>-mac-arm64.dmg</code>로 끝나는 파일을 받습니다. <strong>Intel</strong>이라고 나오면 <code>-mac-x64.dmg</code>로 끝나는 파일을 받습니다. 파일 이름은 <code>ChartMason-&lt;version&gt;-mac-arm64.dmg</code>와 같은 형태입니다.</li><li><code>.dmg</code> 파일을 더블 클릭합니다. ChartMason 아이콘이 있는 창이 열립니다.</li><li>그 창에서 <strong>ChartMason</strong>을 <strong>Applications</strong> 폴더 위로 드래그합니다.</li><li><strong>Applications</strong>(또는 Launchpad)에서 <strong>ChartMason</strong>을 엽니다. 앱은 개발자가 서명하고 Apple이 확인(공증)했으므로 <strong>Open Anyway</strong> 없이 열립니다. 그래도 macOS가 ChartMason이 인터넷에서 다운로드한 앱이라고 한 번 알려 줄 수 있습니다. <strong>Open</strong>을 클릭합니다.</li><li>다 끝나면 디스크 이미지를 꺼내고(Finder에서 옆에 있는 <strong>Eject</strong> 버튼), 원하면 <code>.dmg</code> 파일을 삭제합니다.</li></ol>
+<p>디스크 이미지나 <strong>Downloads</strong>에서 바로 ChartMason을 열면 <strong>Move to Applications</strong>를 제안합니다. 그 버튼을 클릭하세요. 그러면 앱이 <strong>Applications</strong>에서 스스로 다시 열립니다. <strong>Applications</strong>에 있으면 Launchpad와 Finder에서 찾기 쉽습니다.</p>
+<h2 id="first-start"><a class="anchor" href="#first-start" aria-label="Link to this section">#</a>첫 실행</h2>
+<ol><li>처음 실행하면 ChartMason이 이용 약관을 보여 줍니다. 약관을 읽고 <strong>I agree</strong>를 누릅니다. 약관이 바뀔 때만 다시 묻습니다.</li><li><strong>Welcome</strong> 화면에서 가격을 가져오는 네 가지 방법을 고를 수 있습니다:</li></ol>
+<div class="table-wrap"><table><thead><tr><th>버튼</th><th>하는 일</th></tr></thead><tbody><tr><td><strong>Show live Bitcoin prices</strong></td><td>Binance.US에서 미국 달러 기준 비트코인 실시간 가격을 시작합니다. 계정이 필요 없습니다.</td></tr><tr><td><strong>Connect your broker</strong></td><td><strong>Settings &gt; Data feeds</strong>를 열어 내 계정의 실시간 가격을 추가합니다.</td></tr><tr><td><strong>Import a CSV of your bars</strong></td><td>내 파일을 가져오는 <strong>Import bars</strong>를 엽니다. <a href="importing-data.html">데이터 가져오기</a>를 참고하세요.</td></tr><tr><td><strong>Try with sample data</strong></td><td>만들어 낸 5일 치 1분봉을 <code>SAMPLE</code> 종목으로 불러옵니다.</td></tr></tbody></table></div>
+<figure><img src="images/welcome.png" alt="새로 설치한 ChartMason의 Welcome 화면. Show live Bitcoin prices, Connect your broker, Import a CSV of your bars, Try with sample data 버튼이 있습니다" loading="lazy"></figure>
+<h2 id="start-and-stop"><a class="anchor" href="#start-and-stop" aria-label="Link to this section">#</a>시작과 종료</h2>
+<div class="table-wrap"><table><thead><tr><th>하려는 일</th><th>Windows</th><th>Mac</th></tr></thead><tbody><tr><td>ChartMason 시작</td><td><strong>Start</strong> 메뉴에서 <strong>ChartMason</strong>을 클릭하거나 바탕 화면 아이콘을 더블 클릭합니다.</td><td><strong>Applications</strong>나 Launchpad에서 <strong>ChartMason</strong>을 엽니다.</td></tr><tr><td>차트 다시 열기</td><td>아이콘을 다시 클릭합니다. 열려 있는 창이 앞으로 나옵니다.</td><td>아이콘을 다시 클릭합니다. 열려 있는 창이 앞으로 나옵니다.</td></tr><tr><td>ChartMason 종료</td><td>ChartMason 창을 닫습니다. 창이 여러 개면 모두 닫습니다.</td><td>ChartMason 창(모두)을 닫거나 <strong>Cmd+Q</strong>를 누릅니다.</td></tr></tbody></table></div>
+<div class="callout callout-note"><p><strong>참고:</strong> 실시간 피드와 알림은 ChartMason이 실행 중일 때만 작동합니다. 두 운영체제 모두 마지막 ChartMason 창을 닫으면 멈춥니다. 단, 설정에서 <strong>Keep alerts running when I close ChartMason</strong>을 켰다면 계속 작동합니다.</p></div>
+<h2 id="check-your-download-optional"><a class="anchor" href="#check-your-download-optional" aria-label="Link to this section">#</a>다운로드 확인(선택 사항)</h2>
+<p>각 릴리스는 <code>SHA256SUMS.txt</code>에 다운로드 파일마다 SHA-256 값을 적어 둡니다. 파일이 온전히 받아졌는지 확인하려면, 그 값과 내 컴퓨터가 계산한 값을 비교합니다:</p>
+<ul><li><strong>Windows</strong>(다운로드한 폴더에서 PowerShell 사용): <code>Get-FileHash ChartMason-Setup-&lt;version&gt;.exe</code></li><li><strong>Mac</strong>(다운로드한 폴더에서 Terminal 사용): <code>shasum -a 256 ChartMason-&lt;version&gt;-mac-arm64.dmg</code>(또는 <code>-mac-x64.dmg</code>)</li></ul>
+<h2 id="use-another-port-or-data-folder"><a class="anchor" href="#use-another-port-or-data-folder" aria-label="Link to this section">#</a>다른 포트나 데이터 폴더 사용</h2>
+<p>ChartMason은 내 컴퓨터의 포트 <strong>8780</strong>을 씁니다. 다른 프로그램이 이미 그 포트를 쓰고 있으면 ChartMason이 그렇게 알려 주고 시작하지 않습니다.</p>
+<p><strong>Windows</strong>에서는 ChartMason을 닫고 명령 프롬프트를 연 다음 이렇게 입력합니다:</p>
+<pre><code>set CHARTMASON_PORT=8781
+&quot;%LOCALAPPDATA%\Programs\ChartMason\ChartMason.exe&quot;</code></pre>
+<p><strong>Start</strong> 메뉴 아이콘은 계속 원래 포트를 쓰므로, 매번 이 방법으로 ChartMason을 시작하세요.</p>
+<p><strong>Mac</strong>에서는 ChartMason을 종료하고 Terminal을 연 다음 이렇게 입력합니다:</p>
+<pre><code>CHARTMASON_PORT=8781 /Applications/ChartMason.app/Contents/MacOS/ChartMason</code></pre>
+<p><strong>Applications</strong>에 있는 아이콘은 계속 원래 포트를 쓰므로, 매번 이 방법으로 ChartMason을 시작하세요.</p>
+<p>데이터를 다른 폴더(예: USB 메모리)에 두려면, 시작하기 전에 같은 방법으로 <code>CHARTMASON_HOME</code>을 설정합니다:</p>
+<ul><li>Windows: <code>set CHARTMASON_HOME=D:\ChartMasonData</code></li><li>Mac: <code>CHARTMASON_HOME=/Volumes/Stick/ChartMason /Applications/ChartMason.app/Contents/MacOS/ChartMason</code></li></ul>
+<h2 id="remove-chartmason"><a class="anchor" href="#remove-chartmason" aria-label="Link to this section">#</a>ChartMason 제거</h2>
+<p><strong>Windows</strong></p>
+<ol><li>ChartMason을 닫습니다.</li><li><strong>Settings &gt; Apps &gt; Installed apps</strong>를 엽니다(Windows 10에서는 <strong>Settings &gt; Apps &gt; Apps &amp; features</strong>).</li><li><strong>ChartMason</strong>을 찾아 클릭하고(또는 <strong>...</strong> 버튼) <strong>Uninstall</strong>을 고릅니다.</li></ol>
+<p><strong>Mac</strong></p>
+<ol><li>ChartMason을 종료합니다.</li><li><strong>Applications</strong>에서 <strong>ChartMason</strong>을 휴지통으로 드래그합니다.</li></ol>
+<p>ChartMason을 제거해도 데이터는 그대로 남으므로, 다시 설치하면 차트를 그대로 찾습니다. 데이터까지 지우려면 데이터 폴더를 삭제합니다:</p>
+<ul><li>Windows: <code>%LOCALAPPDATA%\ChartMason</code></li><li>Mac: <code>~/Library/Application Support/ChartMason</code></li></ul>
+<p>저장된 증권사 키: Windows에서는 데이터 폴더의 <code>userdata\keys</code> 폴더에 보호된 상태로 있으므로, 데이터 폴더를 삭제하면 함께 지워집니다. Mac에서는 로그인 키체인에 &quot;ChartMason&quot;이라는 이름으로 있습니다. 먼저 지우려면 <strong>Settings &gt; Data feeds</strong>를 열고, 키를 저장한 증권사를 하나씩 골라 <strong>Forget keys</strong>(또는 <strong>Forget sign-in</strong>)를 누릅니다.</p>
+<h2 id="next"><a class="anchor" href="#next" aria-label="Link to this section">#</a>다음 단계</h2>
+<ul><li><a href="charts.html">차트</a>: 차트 사용법 익히기.</li><li><a href="connecting-a-broker.html">증권사 연결</a>: 내 계정의 실시간 가격.</li><li><a href="troubleshooting.html">문제 해결</a>: ChartMason이 시작되지 않을 때.</li></ul>
+    </article>
+    <nav class="pager" aria-label="이전 페이지와 다음 페이지"><a class="prev" href="index.html"><span class="pager-dir"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>이전</span><span class="pager-title">소개</span></a><a class="next" href="updating.html"><span class="pager-dir">다음<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pager-title">업데이트</span></a></nav>
+    <footer class="foot">ChartMason은 차트 앱입니다. 이 버전은 가격만 읽으며 주문 버튼이 없습니다.</footer>
+  </main>
+  <aside class="toc" aria-label="이 페이지의 내용"><div class="toc-title">이 페이지의 내용</div><ul><li class="l2"><a href="#what-you-need">필요한 것</a></li><li class="l2"><a href="#windows">Windows</a></li><li class="l2"><a href="#mac">Mac</a></li><li class="l2"><a href="#first-start">첫 실행</a></li><li class="l2"><a href="#start-and-stop">시작과 종료</a></li><li class="l2"><a href="#check-your-download-optional">다운로드 확인(선택 사항)</a></li><li class="l2"><a href="#use-another-port-or-data-folder">다른 포트나 데이터 폴더 사용</a></li><li class="l2"><a href="#remove-chartmason">ChartMason 제거</a></li><li class="l2"><a href="#next">다음 단계</a></li></ul></aside>
+</div>
+<div class="search" role="dialog" aria-modal="true" aria-label="가이드 검색" hidden>
+  <div class="search-box">
+    <div class="search-field"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" placeholder="가이드 검색" aria-label="가이드 검색" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+  </div>
+</div>
+<script src="search-index.js"></script>
+<script src="site.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>
