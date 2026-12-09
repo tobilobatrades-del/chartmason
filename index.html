@@ -251,7 +251,7 @@ button.btn { cursor: pointer; font-family: inherit; }
 
     <div class="stage" data-dots="hero">
       <canvas></canvas>
-      <div class="shot"><video src="media/replay-4-charts.mp4?v=b" poster="media/poster-4-charts.jpg?v=b" autoplay muted loop playsinline preload="metadata" aria-label="Four ChartMason charts replaying the Nov 18 open in sync"></video></div>
+      <div class="shot"><video data-src="media/replay-4-charts.mp4?v=b" poster="media/poster-4-charts.jpg?v=b" autoplay muted loop playsinline preload="none" aria-label="Four ChartMason charts replaying the Nov 18 open in sync"></video></div>
     </div>
     <p class="cap">Four charts replaying the NQ, ES, MNQ and MES New York open on Nov 18, 2026, in step.</p>
   </div>
@@ -411,6 +411,14 @@ function drawDots(c, fade) {
 function all() { document.querySelectorAll('[data-dots]').forEach(function (el) {
   drawDots(el.querySelector('canvas'), el.getAttribute('data-dots') === 'final'); }); }
 window.addEventListener('load', all); window.addEventListener('resize', all);
+// The replay video (about 3.6 MB) loads only when it comes near the screen.
+(function () {
+  var v = document.querySelector('video[data-src]');
+  if (!v) return;
+  function go() { if (v.getAttribute('src')) return; v.src = v.getAttribute('data-src'); var p = v.play && v.play(); if (p && p.catch) p.catch(function () {}); }
+  if (!('IntersectionObserver' in window)) return go();
+  new IntersectionObserver(function (es, o) { if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); go(); } }, { rootMargin: '300px' }).observe(v);
+})();
 </script>
 <script data-goatcounter="https://chartmason.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- i18n:script --><script>
