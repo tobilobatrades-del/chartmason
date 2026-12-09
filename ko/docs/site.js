@@ -129,7 +129,7 @@
 
 // Page-view count (GoatCounter, as on the home page; no cookies): the help pages count too (gap review, Dec 9).
 (function () {
-  if (document.querySelector("script[data-goatcounter]")) return;
+  if (typeof document === "undefined" || document.querySelector("script[data-goatcounter]")) return; // also loaded by the tests under Node
   var s = document.createElement("script");
   s.async = true; s.src = "//gc.zgo.at/count.js";
   s.setAttribute("data-goatcounter", "https://chartmason.goatcounter.com/count");
