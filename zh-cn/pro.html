@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:4a7acec6299d">
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:940926a94c43">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -149,6 +149,7 @@ button.btn { cursor: pointer; font-family: inherit; }
 .signup.col input, .signup.col select { flex: 0 0 auto; width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; font-size: 16px;
   border: 1px solid var(--line-2); background: var(--panel); color: var(--text); font-family: inherit; }
 .signup.col label { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.signup.col select.broker option { color: var(--text); background: var(--panel); }
 .tag { font-family: var(--mono); font-size: 11px; color: var(--grey); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; margin-left: 8px; vertical-align: 2px; }
 .preview { position: sticky; top: 0; z-index: 9; background: #121419; border-bottom: 1px solid var(--line-2); color: var(--muted); font-size: 13.5px; text-align: center; padding: 8px 16px; }
 </style><!-- i18n:head -->
@@ -210,6 +211,8 @@ button.btn { cursor: pointer; font-family: inherit; }
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="电子邮箱" required>
       <label for="want">你最想要哪个 Pro 功能？</label>
       <select id="want" name="tags[]" required><option value="">请选择一个</option><option value="27011283">练习模式</option><option value="27011284">回测会话</option><option value="27011285">交易日志与复盘</option><option value="27011287">AI 指标生成器</option><option value="27011288">所有账户一览</option><option value="27011289">风险控制</option><option value="27011290">交易手册与自营公司模式</option></select>
+      <label for="broker">你用哪家券商？（选填）</label>
+      <select class="broker" id="broker" name="fields[broker]"><option value="">选一项，或留空</option><option value="Interactive Brokers">Interactive Brokers</option><option value="TradeStation">TradeStation</option><option value="Schwab">Schwab</option><option value="tastytrade">tastytrade</option><option value="Topstep / ProjectX">Topstep / ProjectX</option><option value="Tradovate">Tradovate</option><option value="OANDA">OANDA</option><option value="Alpaca">Alpaca</option><option value="Other">其他</option><option value="I don't use a broker yet">我还没有使用券商</option></select>
       <button class="btn blue" type="submit" style="justify-content:center">Pro 发布时通知我</button>
     </form>
     <div class="tiny" id="ok">Pro 准备好时发一封邮件，在此之前可能会问你一个问题。绝无垃圾邮件。<a href="/privacy.html">隐私政策 (English)</a>。</div>

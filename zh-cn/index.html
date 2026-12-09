@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="i18n-source" content="index.html sha256:6d4dd055ae5a">
+<meta name="i18n-source" content="index.html sha256:c0d03b2979e1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -158,6 +158,13 @@ footer .fnote { display: inline-block; margin-top: 10px; font-size: 12px; line-h
 .btn.dl svg { flex: none; }
 .dl-os { color: var(--grey); font-size: 14px; }
 @media (max-width: 480px) { .btn.dl { width: 100%; justify-content: center; } .dl-row { gap: 10px; } .dl-os { width: 100%; text-align: center; } }
+.signup.bq { max-width: 520px; }
+.signup.bq input { flex-basis: 100%; }
+.signup select.broker { flex: 1 1 300px; min-width: 0; height: 44px; padding: 0 10px; border-radius: 10px; font-size: 16px; font-family: inherit;
+  border: 1px solid var(--line-2); background: var(--panel); color: var(--text); color-scheme: dark; cursor: pointer; }
+.signup select.broker:has(option[value=""]:checked) { color: var(--grey); }
+.signup select.broker option { color: var(--text); background: var(--panel); }
+.signup select.broker:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
 button.btn { cursor: pointer; font-family: inherit; }
 .tiny { margin-top: 10px; color: var(--grey); font-size: 13.5px; }
 .tiny a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
@@ -237,8 +244,9 @@ button.btn { cursor: pointer; font-family: inherit; }
     </div>
     <p class="launch-date" id="launch-date">免费版现已推出。发布时间：2026 年 12 月 15 日（周二）下午 1:00（美东时间 ET）。</p>
     <p class="pro-ask">Pro 发布时，只给你发一封邮件：</p>
-    <form class="signup" id="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
+    <form class="signup bq" id="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="电子邮箱" required>
+      <select class="broker" name="fields[broker]" aria-label="你用哪家券商？（选填）"><option value="">你用哪家券商？（选填）</option><option value="Interactive Brokers">Interactive Brokers</option><option value="TradeStation">TradeStation</option><option value="Schwab">Schwab</option><option value="tastytrade">tastytrade</option><option value="Topstep / ProjectX">Topstep / ProjectX</option><option value="Tradovate">Tradovate</option><option value="OANDA">OANDA</option><option value="Alpaca">Alpaca</option><option value="Other">其他</option><option value="I don't use a broker yet">我还没有使用券商</option></select>
       <button class="btn blue" type="submit">Pro 发布时通知我</button>
     </form>
     <div class="tiny">我们会通过邮件告诉你 ChartMason 的发布消息，包括 Pro 准备好的时候。绝无垃圾邮件。</div>
@@ -348,8 +356,9 @@ button.btn { cursor: pointer; font-family: inherit; }
   <canvas></canvas>
   <div class="wrap">
     <h2>看清市场。<span>没有任何干扰。</span></h2>
-    <form class="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
+    <form class="signup bq" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="电子邮箱" required>
+      <select class="broker" name="fields[broker]" aria-label="你用哪家券商？（选填）"><option value="">你用哪家券商？（选填）</option><option value="Interactive Brokers">Interactive Brokers</option><option value="TradeStation">TradeStation</option><option value="Schwab">Schwab</option><option value="tastytrade">tastytrade</option><option value="Topstep / ProjectX">Topstep / ProjectX</option><option value="Tradovate">Tradovate</option><option value="OANDA">OANDA</option><option value="Alpaca">Alpaca</option><option value="Other">其他</option><option value="I don't use a broker yet">我还没有使用券商</option></select>
       <button class="btn blue" type="submit">Pro 发布时通知我</button>
     </form>
     <div class="tiny">免费。Windows 和 Mac 版现已推出。<br>我们会通过邮件告诉你 ChartMason 的发布消息，包括 Pro 准备好的时候。<a href="/privacy.html">隐私政策 (English)</a>。</div>

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="i18n-source" content="index.html sha256:6d4dd055ae5a">
+<meta name="i18n-source" content="index.html sha256:c0d03b2979e1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -158,6 +158,13 @@ footer .fnote { display: inline-block; margin-top: 10px; font-size: 12px; line-h
 .btn.dl svg { flex: none; }
 .dl-os { color: var(--grey); font-size: 14px; }
 @media (max-width: 480px) { .btn.dl { width: 100%; justify-content: center; } .dl-row { gap: 10px; } .dl-os { width: 100%; text-align: center; } }
+.signup.bq { max-width: 520px; }
+.signup.bq input { flex-basis: 100%; }
+.signup select.broker { flex: 1 1 300px; min-width: 0; height: 44px; padding: 0 10px; border-radius: 10px; font-size: 16px; font-family: inherit;
+  border: 1px solid var(--line-2); background: var(--panel); color: var(--text); color-scheme: dark; cursor: pointer; }
+.signup select.broker:has(option[value=""]:checked) { color: var(--grey); }
+.signup select.broker option { color: var(--text); background: var(--panel); }
+.signup select.broker:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
 button.btn { cursor: pointer; font-family: inherit; }
 .tiny { margin-top: 10px; color: var(--grey); font-size: 13.5px; }
 .tiny a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
@@ -237,8 +244,9 @@ button.btn { cursor: pointer; font-family: inherit; }
     </div>
     <p class="launch-date" id="launch-date">Die kostenlose App ist jetzt erhältlich. Start: Dienstag, 15. Dezember 2026, 13:00 Uhr ET (New Yorker Zeit).</p>
     <p class="pro-ask">Erhalten Sie eine einzige E-Mail, wenn Pro erscheint:</p>
-    <form class="signup" id="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
+    <form class="signup bq" id="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="E-Mail-Adresse" required>
+      <select class="broker" name="fields[broker]" aria-label="Welchen Broker nutzen Sie? (optional)"><option value="">Welchen Broker nutzen Sie? (optional)</option><option value="Interactive Brokers">Interactive Brokers</option><option value="TradeStation">TradeStation</option><option value="Schwab">Schwab</option><option value="tastytrade">tastytrade</option><option value="Topstep / ProjectX">Topstep / ProjectX</option><option value="Tradovate">Tradovate</option><option value="OANDA">OANDA</option><option value="Alpaca">Alpaca</option><option value="Other">Anderer</option><option value="I don't use a broker yet">Ich nutze noch keinen Broker</option></select>
       <button class="btn blue" type="submit">Benachrichtigen, wenn Pro erscheint</button>
     </form>
     <div class="tiny">Wir informieren Sie per E-Mail über neue ChartMason-Versionen, auch über Pro, sobald es fertig ist. Kein Spam.</div>
@@ -348,8 +356,9 @@ button.btn { cursor: pointer; font-family: inherit; }
   <canvas></canvas>
   <div class="wrap">
     <h2>Lesen Sie den Markt.<span>Nichts steht im Weg.</span></h2>
-    <form class="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
+    <form class="signup bq" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="E-Mail-Adresse" required>
+      <select class="broker" name="fields[broker]" aria-label="Welchen Broker nutzen Sie? (optional)"><option value="">Welchen Broker nutzen Sie? (optional)</option><option value="Interactive Brokers">Interactive Brokers</option><option value="TradeStation">TradeStation</option><option value="Schwab">Schwab</option><option value="tastytrade">tastytrade</option><option value="Topstep / ProjectX">Topstep / ProjectX</option><option value="Tradovate">Tradovate</option><option value="OANDA">OANDA</option><option value="Alpaca">Alpaca</option><option value="Other">Anderer</option><option value="I don't use a broker yet">Ich nutze noch keinen Broker</option></select>
       <button class="btn blue" type="submit">Benachrichtigen, wenn Pro erscheint</button>
     </form>
     <div class="tiny">Kostenlos. Jetzt erhältlich für Windows und Mac.<br>Wir informieren Sie per E-Mail über neue ChartMason-Versionen, auch über Pro, sobald es fertig ist. <a href="/privacy.html">Datenschutzerklärung (English)</a>.</div>
