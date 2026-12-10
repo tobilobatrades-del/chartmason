@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:940926a94c43">
+<html lang="ru"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:d123e6b28698">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>ChartMason Pro: запишитесь в список ожидания</title>
-<meta name="description" content="ChartMason Pro добавляет к бесплатной программе для графиков тренировку, бэктестинг, журнал, инструменты контроля риска и конструктор индикаторов на ИИ. Пока не вышел: запишитесь в список ожидания.">
-<meta property="og:title" content="ChartMason Pro: запишитесь в список ожидания">
+<title>ChartMason Pro: бесплатно до 31 декабря, затем $35 в месяц</title>
+<meta name="description" content="ChartMason Pro добавляет к бесплатной программе для графиков тренировку, бэктестинг, журнал, инструменты контроля риска и конструктор индикаторов на ИИ. Бесплатно для всех с 15 по 31 декабря 2026 года, затем $35 в месяц или $350 в год.">
+<meta property="og:title" content="ChartMason Pro: бесплатно до 31 декабря, затем $35 в месяц">
 <meta property="og:description" content="Тренировка, бэктестинг, журнал, инструменты контроля риска и конструктор индикаторов на ИИ — в том же приложении. Графики остаются бесплатными.">
 <meta property="og:image" content="https://chartmason.app/media/share.png">
 <meta property="og:image:width" content="1200">
@@ -149,8 +149,21 @@ button.btn { cursor: pointer; font-family: inherit; }
 .signup.col input, .signup.col select { flex: 0 0 auto; width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; font-size: 16px;
   border: 1px solid var(--line-2); background: var(--panel); color: var(--text); font-family: inherit; }
 .signup.col label { font-size: 14px; color: var(--muted); margin-top: 6px; }
-.signup.col select.broker option { color: var(--text); background: var(--panel); }
 .tag { font-family: var(--mono); font-size: 11px; color: var(--grey); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; margin-left: 8px; vertical-align: 2px; }
+/* Pro checkout (Paddle overlay). Two plan cards side by side, one column on a phone. */
+.plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; max-width: 640px; }
+.plan { background: var(--panel); padding: 24px; display: flex; flex-direction: column; gap: 6px; }
+.plan b { font-weight: 600; }
+.plan .price { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 20px; font-weight: 600; color: var(--text); margin: 4px 0 14px; }
+.plan .btn { justify-content: center; margin-top: auto; }
+.marker { font-family: var(--mono); font-size: 13px; white-space: nowrap; color: #ffcf5c; border: 1px dashed #ffcf5c; border-radius: 6px; padding: 2px 6px; }
+.buy-note { margin-top: 14px; color: var(--grey); font-size: 13.5px; max-width: 640px; }
+.buy-msg { margin-top: 14px; color: var(--text); font-size: 14.5px; max-width: 640px; }
+.buy-msg[hidden] { display: none; }
+.terms-box { margin-top: 18px; max-width: 640px; color: var(--muted); font-size: 14.5px; }
+.terms-box p { margin: 0 0 10px; }
+.terms-box a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
 .preview { position: sticky; top: 0; z-index: 9; background: #121419; border-bottom: 1px solid var(--line-2); color: var(--muted); font-size: 13.5px; text-align: center; padding: 8px 16px; }
 </style><!-- i18n:head -->
 <link rel="alternate" hreflang="en" href="https://chartmason.app/pro.html">
@@ -195,27 +208,25 @@ button.btn { cursor: pointer; font-family: inherit; }
 </style>
 <!-- /i18n:head -->
 </head><body>
-<div class="bar"><b>Бесплатное приложение уже вышло.</b> <a href="#list">Pro скоро &rarr;</a></div>
+<div class="bar"><a href="#buy">Pro: $35 в месяц или $350 в год &rarr;</a></div>
 <div class="wrap">
   <header class="nav">
     <a class="brand" href="/ru/"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
     <nav><a href="/ru/docs/">Docs</a><a class="hide" href="/blog/">Блог (English)</a><a class="hide" href="https://x.com/iamTobiSanni">X</a>
       <!-- i18n:picker --><div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="Язык: Русский"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">Русский</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="/pro.html" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/pro.html" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/zh-cn/pro.html" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a></li><li><a href="/pt-br/pro.html" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/fr/pro.html" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/de/pro.html" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/ja/pro.html" hreflang="ja" lang="ja"><span>日本語</span></a></li><li><a href="/ko/pro.html" hreflang="ko" lang="ko"><span>한국어</span></a></li><li><a href="/pl/pro.html" hreflang="pl" lang="pl"><span>Polski</span></a></li><li><a href="/ru/pro.html" hreflang="ru" lang="ru" aria-current="true"><span>Русский</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div><!-- /i18n:picker -->
-      <a class="btn blue sm" href="#list"><span class="cm-nav-long">Записаться в список Pro</span><span class="cm-nav-short">Записаться</span></a></nav>
+      <a class="btn blue sm" href="#list"><span class="cm-nav-long">Написать мне 15 декабря</span><span class="cm-nav-short">Сообщить 15.12</span></a></nav>
   </header>
   <div class="hero" style="padding-bottom:96px">
     <h1>ChartMason Pro.<span>Инструменты, которые помогут вам торговать лучше.</span></h1>
-    <p class="sub">Графики остаются бесплатными, без ограничений. Pro добавляет в то же приложение инструменты для тренировки, тестирования, разбора сделок и контроля риска. Он пока не вышел: запишитесь в список и скажите нам, что сделать первым.</p>
+    <p class="sub">Графики остаются бесплатными. Pro добавляет в то же приложение инструменты для тренировки, тестирования, разбора сделок и контроля риска. С 15 по 31 декабря 2026 года Pro бесплатен для всех. После этого он стоит $35 в месяц или $350 в год.</p>
     <form class="signup col" id="list" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="hidden" name="tags[]" value="27011281">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="Адрес электронной почты" required>
       <label for="want">Какая функция Pro нужна вам больше всего?</label>
-      <select id="want" name="tags[]" required><option value="">Выберите одну</option><option value="27011283">Режим тренировки</option><option value="27011284">Сессии бэктестинга</option><option value="27011285">Журнал и разбор сделок</option><option value="27011287">Конструктор индикаторов на ИИ</option><option value="27011288">Все ваши счета на одном экране</option><option value="27011289">Защита от риска</option><option value="27011290">Плейбук и режим проп-фирмы</option></select>
-      <label for="broker">Каким брокером вы пользуетесь? (необязательно)</label>
-      <select class="broker" id="broker" name="fields[broker]"><option value="">Выберите или оставьте пустым</option><option value="Interactive Brokers">Interactive Brokers</option><option value="TradeStation">TradeStation</option><option value="Schwab">Schwab</option><option value="tastytrade">tastytrade</option><option value="Topstep / ProjectX">Topstep / ProjectX</option><option value="Tradovate">Tradovate</option><option value="OANDA">OANDA</option><option value="Alpaca">Alpaca</option><option value="Other">Другой</option><option value="I don't use a broker yet">Пока не пользуюсь брокером</option></select>
-      <button class="btn blue" type="submit" style="justify-content:center">Сообщить мне о выходе Pro</button>
+      <select id="want" name="tags[]" required><option value="">Выберите одну</option><option value="27011283">Режим тренировки</option><option value="27011284">Сессии бэктестинга</option><option value="27011285">Журнал и разбор сделок</option><option value="27011287">Конструктор индикаторов на ИИ</option><option value="27011289">Защита от риска</option><option value="27011290">Плейбук и режим проп-фирмы</option></select>
+      <button class="btn blue" type="submit" style="justify-content:center">Сообщить мне 15 декабря</button>
     </form>
-    <div class="tiny" id="ok">Одно письмо, когда Pro будет готов, и, может быть, один вопрос до этого. Без спама. <a href="/privacy.html">Политика конфиденциальности (English)</a>.</div>
+    <div class="tiny" id="ok">Одно письмо, когда Pro можно будет скачать, и одно перед концом бесплатного периода. Без спама. <a href="/privacy.html">Политика конфиденциальности (English)</a>.</div>
   </div>
 </div>
 <section>
@@ -223,8 +234,8 @@ button.btn { cursor: pointer; font-family: inherit; }
     <div class="label"><b>01</b>Что входит в Pro</div>
     <div>
       <h2>Одна подписка.<span>Вместо отдельного сайта для воспроизведения, журнала и инструмента для риска.</span></h2>
-      <p class="body">Всё по-прежнему работает на вашем собственном компьютере, с вашим собственным брокером. Цена ещё не установлена. Те, кто в списке, узнают первыми.</p>
-      <div class="tiles"><div class="tile"><b>Режим тренировки</b><p>Воспроизведите прошедшую сессию, не видя, что будет дальше, совершайте сделки и посмотрите на свой результат.</p></div><div class="tile"><b>Сессии бэктестинга</b><p>Выберите рынок, дату начала и начальный баланс. Торгуйте бар за баром, ставьте на паузу и продолжайте позже.</p></div><div class="tile"><b>Журнал и разбор сделок</b><p>Ваши сделки на ваших графиках, с заметками, тегами и статистикой, которая показывает, что у вас работает.</p></div><div class="tile"><b>Конструктор индикаторов на ИИ</b><p>Опишите нужный индикатор простыми словами. ИИ напишет его и поставит на ваш график, используя ваш собственный ключ ИИ.</p></div><div class="tile"><b>Все ваши счета на одном экране</b><p>Торгуете на нескольких счетах, например на нескольких счетах проп-фирм? Смотрите баланс, открытые позиции, прибыль и убыток каждого рядом, с одним общим итогом за день.</p></div><div class="tile"><b>Защита от риска</b><p>Задайте свои дневные лимиты. ChartMason предупредит вас, когда вы к ним приблизитесь.</p></div><div class="tile"><b>Плейбук и режим проп-фирмы</b><p>Ваши сетапы и правила в одном месте и тренировки по правилам проп-фирм.</p></div></div>
+      <p class="body">Всё по-прежнему работает на вашем собственном компьютере, с вашим собственным брокером. Вы можете отменить подписку в любой момент, и Pro продолжит работать до конца оплаченного периода.</p>
+      <div class="tiles"><div class="tile"><b>Режим тренировки</b><p>Воспроизведите прошедшую сессию, не видя, что будет дальше, совершайте сделки и посмотрите на свой результат.</p></div><div class="tile"><b>Сессии бэктестинга</b><p>Выберите рынок, дату начала и начальный баланс. Торгуйте бар за баром, ставьте на паузу и продолжайте позже.</p></div><div class="tile"><b>Журнал и разбор сделок</b><p>Ваши сделки на ваших графиках, с заметками, тегами и статистикой, которая показывает, что у вас работает.</p></div><div class="tile"><b>Конструктор индикаторов на ИИ</b><p>Опишите нужный индикатор простыми словами. ИИ напишет его и поставит на ваш график, используя ваш собственный ключ ИИ.</p></div><div class="tile"><b>Защита от риска</b><p>Задайте свои дневные лимиты для тренировочной и демо-торговли. ChartMason предупредит вас, когда вы к ним приблизитесь.</p></div><div class="tile"><b>Плейбук и режим проп-фирмы</b><p>Ваши сетапы и правила в одном месте и тренировки по правилам проп-фирм.</p></div></div>
     </div>
   </div>
 </section>
@@ -232,9 +243,9 @@ button.btn { cursor: pointer; font-family: inherit; }
   <div class="wrap row">
     <div class="label"><b>02</b>Бесплатное остаётся бесплатным</div>
     <div>
-      <h2>Графики бесплатны.<span>Это не изменится, когда выйдет Pro.</span></h2>
+      <h2>Графики бесплатны.</h2>
       <ul class="ticks" style="margin-bottom:0">
-        <li>Все инструменты рисования и все индикаторы, без ограничений</li>
+        <li>Все инструменты рисования и все индикаторы</li>
         <li>Bar replay и четыре синхронных графика</li>
         <li>Секундные графики: бары по 5, 15 и 30 секунд</li>
         <li>Цены в реальном времени от вашего собственного брокера и оповещения на рабочем столе</li>
@@ -242,11 +253,30 @@ button.btn { cursor: pointer; font-family: inherit; }
     </div>
   </div>
 </section>
+<section id="buy">
+  <div class="wrap row">
+    <div class="label"><b>03</b>Получить Pro</div>
+    <div>
+      <h2>Получить Pro.<span>Платите помесячно или за год.</span></h2>
+      <p class="body">С 15 по 31 декабря скачайте ChartMason, и Pro будет включён. Без карты и без ключа. Чтобы оставить Pro после 31 декабря, вы покупаете лицензионный ключ и один раз вставляете его в ChartMason. Если не покупать, бесплатная программа продолжит работать, и ничего не удалится.</p>
+      <div class="plans">
+        <div class="plan"><b>Ежемесячно</b><div class="price"><span>$35</span><span>в месяц</span></div></div>
+        <div class="plan"><b>Ежегодно</b><div class="price"><span>$350</span><span>в год</span></div></div>
+      </div>
+      <div class="terms-box" id="refunds">
+        <p>Цена: $35 в месяц или $350 в год.</p>
+        <p>Pro продлевается автоматически каждый месяц или каждый год, пока вы не отмените подписку. Отменить её можно в любой момент по ссылке в вашем чеке; Pro продолжит работать до конца оплаченного периода, и больше с вас ничего не спишут.</p>
+        <p>Возврат: если Pro вам не подошёл, вы можете попросить полный возврат в течение 14 дней после платежа. Напишите на <a href="mailto:support@chartmason.app">support@chartmason.app</a> или ответьте на ваш чек.</p>
+        <p>Paddle.com — наш онлайн-реселлер, он занимается платежами, чеками, налогами и возвратами.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <footer><div class="wrap fcols">
   <div><a class="brand" href="/ru/" style="margin-bottom:14px"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
     <p style="margin:0">&copy; 2026 ChartMason LLC.<br>Только для графиков, не торговая рекомендация.</p></div>
-  <div><h4>Продукт</h4><a href="/ru/pro.html">Список ожидания Pro</a></div>
-  <div><h4>Компания</h4><a href="/blog/">Блог (English)</a><a href="https://x.com/iamTobiSanni">X</a><a href="/privacy.html">Конфиденциальность (English)</a><a href="/terms.html">Условия (English)</a></div>
+  <div><h4>Продукт</h4><a href="/ru/pro.html">Pro</a></div>
+  <div><h4>Компания</h4><a href="/ru/pro.html#refunds">Возврат средств</a><a href="/blog/">Блог (English)</a><a href="https://x.com/iamTobiSanni">X</a><a href="/privacy.html">Конфиденциальность (English)</a><a href="/terms.html">Условия (English)</a></div>
 </div></footer>
 <script data-goatcounter="https://chartmason.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- i18n:script --><script>

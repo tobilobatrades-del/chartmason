@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:940926a94c43">
+<html lang="pl"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:d123e6b28698">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>ChartMason Pro: zapisz się na listę oczekujących</title>
-<meta name="description" content="ChartMason Pro dodaje do darmowej aplikacji do wykresów tryb ćwiczeń, backtesting, dziennik, narzędzia do kontroli ryzyka i kreator wskaźników AI. Jeszcze niedostępne: zapisz się na listę oczekujących.">
-<meta property="og:title" content="ChartMason Pro: zapisz się na listę oczekujących">
+<title>ChartMason Pro: za darmo do 31 grudnia, potem $35 miesięcznie</title>
+<meta name="description" content="ChartMason Pro dodaje do darmowej aplikacji do wykresów tryb ćwiczeń, backtesting, dziennik, narzędzia do kontroli ryzyka i kreator wskaźników AI. Za darmo dla wszystkich od 15 do 31 grudnia 2026, potem $35 miesięcznie lub $350 rocznie.">
+<meta property="og:title" content="ChartMason Pro: za darmo do 31 grudnia, potem $35 miesięcznie">
 <meta property="og:description" content="Tryb ćwiczeń, backtesting, dziennik, narzędzia do kontroli ryzyka i kreator wskaźników AI, w tej samej aplikacji. Wykresy pozostają darmowe.">
 <meta property="og:image" content="https://chartmason.app/media/share.png">
 <meta property="og:image:width" content="1200">
@@ -149,8 +149,21 @@ button.btn { cursor: pointer; font-family: inherit; }
 .signup.col input, .signup.col select { flex: 0 0 auto; width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; font-size: 16px;
   border: 1px solid var(--line-2); background: var(--panel); color: var(--text); font-family: inherit; }
 .signup.col label { font-size: 14px; color: var(--muted); margin-top: 6px; }
-.signup.col select.broker option { color: var(--text); background: var(--panel); }
 .tag { font-family: var(--mono); font-size: 11px; color: var(--grey); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; margin-left: 8px; vertical-align: 2px; }
+/* Pro checkout (Paddle overlay). Two plan cards side by side, one column on a phone. */
+.plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; max-width: 640px; }
+.plan { background: var(--panel); padding: 24px; display: flex; flex-direction: column; gap: 6px; }
+.plan b { font-weight: 600; }
+.plan .price { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 20px; font-weight: 600; color: var(--text); margin: 4px 0 14px; }
+.plan .btn { justify-content: center; margin-top: auto; }
+.marker { font-family: var(--mono); font-size: 13px; white-space: nowrap; color: #ffcf5c; border: 1px dashed #ffcf5c; border-radius: 6px; padding: 2px 6px; }
+.buy-note { margin-top: 14px; color: var(--grey); font-size: 13.5px; max-width: 640px; }
+.buy-msg { margin-top: 14px; color: var(--text); font-size: 14.5px; max-width: 640px; }
+.buy-msg[hidden] { display: none; }
+.terms-box { margin-top: 18px; max-width: 640px; color: var(--muted); font-size: 14.5px; }
+.terms-box p { margin: 0 0 10px; }
+.terms-box a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
 .preview { position: sticky; top: 0; z-index: 9; background: #121419; border-bottom: 1px solid var(--line-2); color: var(--muted); font-size: 13.5px; text-align: center; padding: 8px 16px; }
 </style><!-- i18n:head -->
 <link rel="alternate" hreflang="en" href="https://chartmason.app/pro.html">
@@ -195,27 +208,25 @@ button.btn { cursor: pointer; font-family: inherit; }
 </style>
 <!-- /i18n:head -->
 </head><body>
-<div class="bar"><b>Darmowa aplikacja jest już dostępna.</b> <a href="#list">Pro już wkrótce &rarr;</a></div>
+<div class="bar"><a href="#buy">Pro: $35 miesięcznie lub $350 rocznie &rarr;</a></div>
 <div class="wrap">
   <header class="nav">
     <a class="brand" href="/pl/"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
     <nav><a href="/pl/docs/">Docs</a><a class="hide" href="/blog/">Blog (English)</a><a class="hide" href="https://x.com/iamTobiSanni">X</a>
       <!-- i18n:picker --><div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="Język: Polski"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">Polski</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="/pro.html" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/pro.html" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/zh-cn/pro.html" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a></li><li><a href="/pt-br/pro.html" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/fr/pro.html" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/de/pro.html" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/ja/pro.html" hreflang="ja" lang="ja"><span>日本語</span></a></li><li><a href="/ko/pro.html" hreflang="ko" lang="ko"><span>한국어</span></a></li><li><a href="/pl/pro.html" hreflang="pl" lang="pl" aria-current="true"><span>Polski</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/ru/pro.html" hreflang="ru" lang="ru"><span>Русский</span></a></li></ul></div><!-- /i18n:picker -->
-      <a class="btn blue sm" href="#list"><span class="cm-nav-long">Zapisz się na listę Pro</span><span class="cm-nav-short">Zapisz się</span></a></nav>
+      <a class="btn blue sm" href="#list"><span class="cm-nav-long">Napisz do mnie 15 grudnia</span><span class="cm-nav-short">Powiadom 15.12</span></a></nav>
   </header>
   <div class="hero" style="padding-bottom:96px">
     <h1>ChartMason Pro.<span>Narzędzia, dzięki którym będziesz lepszym traderem.</span></h1>
-    <p class="sub">Wykresy pozostają darmowe, bez limitów. Pro dodaje w tej samej aplikacji narzędzia do ćwiczeń, testowania, analizy i kontroli ryzyka. Jeszcze go nie ma: zapisz się na listę i powiedz nam, co zbudować najpierw.</p>
+    <p class="sub">Wykresy pozostają darmowe. Pro dodaje w tej samej aplikacji narzędzia do ćwiczeń, testowania, analizy i kontroli ryzyka. Pro jest darmowe dla wszystkich od 15 do 31 grudnia 2026. Potem kosztuje $35 miesięcznie lub $350 rocznie.</p>
     <form class="signup col" id="list" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="hidden" name="tags[]" value="27011281">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="Adres e-mail" required>
       <label for="want">Której funkcji Pro chcesz najbardziej?</label>
-      <select id="want" name="tags[]" required><option value="">Wybierz jedną</option><option value="27011283">Tryb ćwiczeń</option><option value="27011284">Sesje backtestingu</option><option value="27011285">Dziennik i analiza transakcji</option><option value="27011287">Kreator wskaźników AI</option><option value="27011288">Wszystkie konta w jednym widoku</option><option value="27011289">Strażnik ryzyka</option><option value="27011290">Playbook i tryb prop firm</option></select>
-      <label for="broker">Z jakiego brokera korzystasz? (opcjonalnie)</label>
-      <select class="broker" id="broker" name="fields[broker]"><option value="">Wybierz jedną albo zostaw puste</option><option value="Interactive Brokers">Interactive Brokers</option><option value="TradeStation">TradeStation</option><option value="Schwab">Schwab</option><option value="tastytrade">tastytrade</option><option value="Topstep / ProjectX">Topstep / ProjectX</option><option value="Tradovate">Tradovate</option><option value="OANDA">OANDA</option><option value="Alpaca">Alpaca</option><option value="Other">Inny</option><option value="I don't use a broker yet">Nie korzystam jeszcze z brokera</option></select>
-      <button class="btn blue" type="submit" style="justify-content:center">Powiadom mnie, gdy wyjdzie Pro</button>
+      <select id="want" name="tags[]" required><option value="">Wybierz jedną</option><option value="27011283">Tryb ćwiczeń</option><option value="27011284">Sesje backtestingu</option><option value="27011285">Dziennik i analiza transakcji</option><option value="27011287">Kreator wskaźników AI</option><option value="27011289">Strażnik ryzyka</option><option value="27011290">Playbook i tryb prop firm</option></select>
+      <button class="btn blue" type="submit" style="justify-content:center">Powiadom mnie 15 grudnia</button>
     </form>
-    <div class="tiny" id="ok">Jeden e-mail, gdy Pro będzie gotowe, i może jedno pytanie wcześniej. Bez spamu. <a href="/privacy.html">Polityka prywatności (English)</a>.</div>
+    <div class="tiny" id="ok">Jeden e-mail, gdy Pro będzie gotowe do pobrania, i jeden przed końcem darmowego okresu. Bez spamu. <a href="/privacy.html">Polityka prywatności (English)</a>.</div>
   </div>
 </div>
 <section>
@@ -223,8 +234,8 @@ button.btn { cursor: pointer; font-family: inherit; }
     <div class="label"><b>01</b>Co jest w Pro</div>
     <div>
       <h2>Jedna subskrypcja.<span>Zamiast osobnej strony do replayu, dziennika i narzędzia do ryzyka.</span></h2>
-      <p class="body">Wszystko nadal działa na twoim własnym komputerze, z twoim własnym brokerem. Cena nie jest jeszcze ustalona. Osoby z listy dowiedzą się pierwsze.</p>
-      <div class="tiles"><div class="tile"><b>Tryb ćwiczeń</b><p>Odtwórz minioną sesję, nie widząc, co będzie dalej, zawieraj transakcje i sprawdź, jak ci poszło.</p></div><div class="tile"><b>Sesje backtestingu</b><p>Wybierz rynek, datę początkową i saldo początkowe. Handluj świeca po świecy, zrób przerwę i wróć później.</p></div><div class="tile"><b>Dziennik i analiza transakcji</b><p>Twoje transakcje na twoich wykresach, z notatkami, tagami i statystykami, które pokazują, co u ciebie działa.</p></div><div class="tile"><b>Kreator wskaźników AI</b><p>Opisz zwykłymi słowami wskaźnik, którego chcesz. AI go napisze i umieści na twoim wykresie, używając twojego własnego klucza AI.</p></div><div class="tile"><b>Wszystkie konta w jednym widoku</b><p>Handlujesz na więcej niż jednym koncie, na przykład na kilku kontach prop firm? Zobacz obok siebie saldo, otwarte pozycje oraz zysk i stratę każdego z nich, z jedną łączną sumą za dzień.</p></div><div class="tile"><b>Strażnik ryzyka</b><p>Ustaw własne dzienne limity. ChartMason ostrzeże cię, gdy się do nich zbliżysz.</p></div><div class="tile"><b>Playbook i tryb prop firm</b><p>Twoje setupy i zasady w jednym miejscu oraz ćwiczenia według zasad prop firm.</p></div></div>
+      <p class="body">Wszystko nadal działa na twoim własnym komputerze, z twoim własnym brokerem. Możesz zrezygnować w dowolnej chwili, a Pro działa do końca opłaconego okresu.</p>
+      <div class="tiles"><div class="tile"><b>Tryb ćwiczeń</b><p>Odtwórz minioną sesję, nie widząc, co będzie dalej, zawieraj transakcje i sprawdź, jak ci poszło.</p></div><div class="tile"><b>Sesje backtestingu</b><p>Wybierz rynek, datę początkową i saldo początkowe. Handluj świeca po świecy, zrób przerwę i wróć później.</p></div><div class="tile"><b>Dziennik i analiza transakcji</b><p>Twoje transakcje na twoich wykresach, z notatkami, tagami i statystykami, które pokazują, co u ciebie działa.</p></div><div class="tile"><b>Kreator wskaźników AI</b><p>Opisz zwykłymi słowami wskaźnik, którego chcesz. AI go napisze i umieści na twoim wykresie, używając twojego własnego klucza AI.</p></div><div class="tile"><b>Strażnik ryzyka</b><p>Ustaw własne dzienne limity dla handlu w trybie ćwiczeń i na koncie demo. ChartMason ostrzeże cię, gdy się do nich zbliżysz.</p></div><div class="tile"><b>Playbook i tryb prop firm</b><p>Twoje setupy i zasady w jednym miejscu oraz ćwiczenia według zasad prop firm.</p></div></div>
     </div>
   </div>
 </section>
@@ -232,9 +243,9 @@ button.btn { cursor: pointer; font-family: inherit; }
   <div class="wrap row">
     <div class="label"><b>02</b>Darmowe zostaje darmowe</div>
     <div>
-      <h2>Wykresy są darmowe.<span>To się nie zmieni, gdy pojawi się Pro.</span></h2>
+      <h2>Wykresy są darmowe.</h2>
       <ul class="ticks" style="margin-bottom:0">
-        <li>Wszystkie narzędzia rysowania i wszystkie wskaźniki, bez limitów</li>
+        <li>Wszystkie narzędzia rysowania i wszystkie wskaźniki</li>
         <li>Bar replay i cztery zsynchronizowane wykresy</li>
         <li>Wykresy sekundowe: świece 5-, 15- i 30-sekundowe</li>
         <li>Ceny na żywo od twojego własnego brokera i alerty na pulpicie</li>
@@ -242,11 +253,30 @@ button.btn { cursor: pointer; font-family: inherit; }
     </div>
   </div>
 </section>
+<section id="buy">
+  <div class="wrap row">
+    <div class="label"><b>03</b>Kup Pro</div>
+    <div>
+      <h2>Kup Pro.<span>Płać co miesiąc albo co rok.</span></h2>
+      <p class="body">Od 15 do 31 grudnia pobierz ChartMason, a Pro będzie włączone. Bez karty i bez klucza. Aby zachować Pro po 31 grudnia, kupujesz klucz licencyjny i wklejasz go do ChartMason tylko raz. Jeśli nie kupisz, darmowa aplikacja nadal działa i nic nie zostanie usunięte.</p>
+      <div class="plans">
+        <div class="plan"><b>Miesięcznie</b><div class="price"><span>$35</span><span>miesięcznie</span></div></div>
+        <div class="plan"><b>Rocznie</b><div class="price"><span>$350</span><span>rocznie</span></div></div>
+      </div>
+      <div class="terms-box" id="refunds">
+        <p>Cena: $35 miesięcznie lub $350 rocznie.</p>
+        <p>Pro odnawia się automatycznie co miesiąc lub co rok, dopóki nie zrezygnujesz. Zrezygnować możesz w dowolnej chwili z linku w potwierdzeniu płatności; Pro działa do końca opłaconego okresu i nie pobieramy już kolejnych opłat.</p>
+        <p>Zwroty: jeśli Pro ci nie odpowiada, możesz poprosić o pełny zwrot w ciągu 14 dni od płatności. Napisz na <a href="mailto:support@chartmason.app">support@chartmason.app</a> albo odpowiedz na potwierdzenie płatności.</p>
+        <p>Paddle.com jest naszym internetowym resellerem i zajmuje się płatnością, potwierdzeniami, podatkami i zwrotami.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <footer><div class="wrap fcols">
   <div><a class="brand" href="/pl/" style="margin-bottom:14px"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
     <p style="margin:0">&copy; 2026 ChartMason LLC.<br>Tylko do wykresów, nie jest to porada inwestycyjna.</p></div>
-  <div><h4>Produkt</h4><a href="/pl/pro.html">Lista oczekujących na Pro</a></div>
-  <div><h4>Firma</h4><a href="/blog/">Blog (English)</a><a href="https://x.com/iamTobiSanni">X</a><a href="/privacy.html">Prywatność (English)</a><a href="/terms.html">Regulamin (English)</a></div>
+  <div><h4>Produkt</h4><a href="/pl/pro.html">Pro</a></div>
+  <div><h4>Firma</h4><a href="/pl/pro.html#refunds">Zwroty</a><a href="/blog/">Blog (English)</a><a href="https://x.com/iamTobiSanni">X</a><a href="/privacy.html">Prywatność (English)</a><a href="/terms.html">Regulamin (English)</a></div>
 </div></footer>
 <script data-goatcounter="https://chartmason.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- i18n:script --><script>
