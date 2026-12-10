@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:4a7acec6299d">
+<html lang="ko"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:940926a94c43">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -150,6 +150,7 @@ button.btn { cursor: pointer; font-family: inherit; }
 .signup.col input, .signup.col select { flex: 0 0 auto; width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; font-size: 16px;
   border: 1px solid var(--line-2); background: var(--panel); color: var(--text); font-family: inherit; }
 .signup.col label { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.signup.col select.broker option { color: var(--text); background: var(--panel); }
 .tag { font-family: var(--mono); font-size: 11px; color: var(--grey); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; margin-left: 8px; vertical-align: 2px; }
 .preview { position: sticky; top: 0; z-index: 9; background: #121419; border-bottom: 1px solid var(--line-2); color: var(--muted); font-size: 13.5px; text-align: center; padding: 8px 16px; }
 </style><!-- i18n:head -->
@@ -195,7 +196,7 @@ button.btn { cursor: pointer; font-family: inherit; }
 </style>
 <!-- /i18n:head -->
 </head><body>
-<div class="bar"><b>무료 버전 출시: 12월 11일(금)</b> <a href="#list">ChartMason Pro 곧 출시 &rarr;</a></div>
+<div class="bar"><b>무료 앱을 지금 받을 수 있습니다.</b> <a href="#list">ChartMason Pro 곧 출시 &rarr;</a></div>
 <div class="wrap">
   <header class="nav">
     <a class="brand" href="/ko/"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
@@ -210,7 +211,9 @@ button.btn { cursor: pointer; font-family: inherit; }
       <input type="hidden" name="tags[]" value="27011281">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="이메일 주소" required>
       <label for="want">가장 원하는 Pro 기능은 무엇인가요?</label>
-      <select id="want" name="tags[]" required><option value="">하나를 고르세요</option><option value="27011283">연습 모드</option><option value="27011284">백테스트 세션</option><option value="27011285">매매 일지와 복기</option><option value="27011287">AI 지표 만들기</option><option value="27011288">모든 계좌를 한 화면에</option><option value="27011289">리스크 가드</option><option value="27011290">플레이북과 프롭 펌 모드</option><option value="27011291">실전 매매</option></select>
+      <select id="want" name="tags[]" required><option value="">하나를 고르세요</option><option value="27011283">연습 모드</option><option value="27011284">백테스트 세션</option><option value="27011285">매매 일지와 복기</option><option value="27011287">AI 지표 만들기</option><option value="27011288">모든 계좌를 한 화면에</option><option value="27011289">리스크 가드</option><option value="27011290">플레이북과 프롭 펌 모드</option></select>
+      <label for="broker">어떤 증권사를 사용하시나요? (선택)</label>
+      <select class="broker" id="broker" name="fields[broker]"><option value="">하나를 고르거나 비워 두세요</option><option value="Interactive Brokers">Interactive Brokers</option><option value="TradeStation">TradeStation</option><option value="Schwab">Schwab</option><option value="tastytrade">tastytrade</option><option value="Topstep / ProjectX">Topstep / ProjectX</option><option value="Tradovate">Tradovate</option><option value="OANDA">OANDA</option><option value="Alpaca">Alpaca</option><option value="Other">기타</option><option value="I don't use a broker yet">아직 증권사를 사용하지 않습니다</option></select>
       <button class="btn blue" type="submit" style="justify-content:center">Pro 출시 때 이메일 받기</button>
     </form>
     <div class="tiny" id="ok">Pro가 준비되면 이메일을 한 통 보내 드리고, 그 전에 질문을 하나 드릴 수도 있습니다. 스팸은 보내지 않습니다. <a href="/privacy.html">개인정보 처리방침 (English)</a>.</div>
@@ -222,7 +225,7 @@ button.btn { cursor: pointer; font-family: inherit; }
     <div>
       <h2>구독 하나로.<span>리플레이 사이트, 매매 일지, 리스크 도구를 따로 쓰는 대신.</span></h2>
       <p class="body">모든 것이 여전히 내 컴퓨터와 내 증권사로 작동합니다. 가격은 아직 정해지지 않았습니다. 명단에 있는 분들이 가장 먼저 듣게 됩니다.</p>
-      <div class="tiles"><div class="tile"><b>연습 모드</b><p>다음에 올 움직임을 보지 않고 지난 세션을 리플레이하며 매매하고, 결과를 확인합니다.</p></div><div class="tile"><b>백테스트 세션</b><p>시장, 시작 날짜, 시작 잔고를 고릅니다. 봉 하나씩 매매하다가 멈추고, 나중에 이어서 할 수 있습니다.</p></div><div class="tile"><b>매매 일지와 복기</b><p>내 매매를 차트 위에 메모, 태그, 통계와 함께 보여 주어, 나에게 무엇이 맞는지 알려 줍니다.</p></div><div class="tile"><b>AI 지표 만들기</b><p>원하는 지표를 평소 말로 설명하세요. AI가 지표를 만들어 차트에 올립니다. 내 AI 키를 사용합니다.</p></div><div class="tile"><b>모든 계좌를 한 화면에</b><p>프롭 펌 계좌 여러 개처럼 둘 이상의 계좌로 매매하나요? 계좌마다 잔고, 보유 포지션, 손익을 나란히 보고, 그날의 합계를 하나로 확인합니다.</p></div><div class="tile"><b>리스크 가드</b><p>하루 한도를 직접 정합니다. 한도에 가까워지면 ChartMason이 경고합니다.</p></div><div class="tile"><b>플레이북과 프롭 펌 모드</b><p>내 셋업과 규칙을 한곳에 모으고, 프롭 펌 규칙에 따라 연습합니다.</p></div><div class="tile"><b>실전 매매<span class="tag">계획 중</span></b><p>차트에서 바로 내 증권사로 실제 주문을 넣고 관리합니다.</p></div></div>
+      <div class="tiles"><div class="tile"><b>연습 모드</b><p>다음에 올 움직임을 보지 않고 지난 세션을 리플레이하며 매매하고, 결과를 확인합니다.</p></div><div class="tile"><b>백테스트 세션</b><p>시장, 시작 날짜, 시작 잔고를 고릅니다. 봉 하나씩 매매하다가 멈추고, 나중에 이어서 할 수 있습니다.</p></div><div class="tile"><b>매매 일지와 복기</b><p>내 매매를 차트 위에 메모, 태그, 통계와 함께 보여 주어, 나에게 무엇이 맞는지 알려 줍니다.</p></div><div class="tile"><b>AI 지표 만들기</b><p>원하는 지표를 평소 말로 설명하세요. AI가 지표를 만들어 차트에 올립니다. 내 AI 키를 사용합니다.</p></div><div class="tile"><b>모든 계좌를 한 화면에</b><p>프롭 펌 계좌 여러 개처럼 둘 이상의 계좌로 매매하나요? 계좌마다 잔고, 보유 포지션, 손익을 나란히 보고, 그날의 합계를 하나로 확인합니다.</p></div><div class="tile"><b>리스크 가드</b><p>하루 한도를 직접 정합니다. 한도에 가까워지면 ChartMason이 경고합니다.</p></div><div class="tile"><b>플레이북과 프롭 펌 모드</b><p>내 셋업과 규칙을 한곳에 모으고, 프롭 펌 규칙에 따라 연습합니다.</p></div></div>
     </div>
   </div>
 </section>

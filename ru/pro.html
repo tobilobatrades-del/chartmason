@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:4a7acec6299d">
+<html lang="ru"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:940926a94c43">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -149,6 +149,7 @@ button.btn { cursor: pointer; font-family: inherit; }
 .signup.col input, .signup.col select { flex: 0 0 auto; width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; font-size: 16px;
   border: 1px solid var(--line-2); background: var(--panel); color: var(--text); font-family: inherit; }
 .signup.col label { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.signup.col select.broker option { color: var(--text); background: var(--panel); }
 .tag { font-family: var(--mono); font-size: 11px; color: var(--grey); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; margin-left: 8px; vertical-align: 2px; }
 .preview { position: sticky; top: 0; z-index: 9; background: #121419; border-bottom: 1px solid var(--line-2); color: var(--muted); font-size: 13.5px; text-align: center; padding: 8px 16px; }
 </style><!-- i18n:head -->
@@ -194,7 +195,7 @@ button.btn { cursor: pointer; font-family: inherit; }
 </style>
 <!-- /i18n:head -->
 </head><body>
-<div class="bar"><b>Бесплатная версия: пятница, 11 декабря.</b> <a href="#list">Pro скоро &rarr;</a></div>
+<div class="bar"><b>Бесплатное приложение уже вышло.</b> <a href="#list">Pro скоро &rarr;</a></div>
 <div class="wrap">
   <header class="nav">
     <a class="brand" href="/ru/"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
@@ -209,7 +210,9 @@ button.btn { cursor: pointer; font-family: inherit; }
       <input type="hidden" name="tags[]" value="27011281">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="Адрес электронной почты" required>
       <label for="want">Какая функция Pro нужна вам больше всего?</label>
-      <select id="want" name="tags[]" required><option value="">Выберите одну</option><option value="27011283">Режим тренировки</option><option value="27011284">Сессии бэктестинга</option><option value="27011285">Журнал и разбор сделок</option><option value="27011287">Конструктор индикаторов на ИИ</option><option value="27011288">Все ваши счета на одном экране</option><option value="27011289">Защита от риска</option><option value="27011290">Плейбук и режим проп-фирмы</option><option value="27011291">Торговля в реальном времени</option></select>
+      <select id="want" name="tags[]" required><option value="">Выберите одну</option><option value="27011283">Режим тренировки</option><option value="27011284">Сессии бэктестинга</option><option value="27011285">Журнал и разбор сделок</option><option value="27011287">Конструктор индикаторов на ИИ</option><option value="27011288">Все ваши счета на одном экране</option><option value="27011289">Защита от риска</option><option value="27011290">Плейбук и режим проп-фирмы</option></select>
+      <label for="broker">Каким брокером вы пользуетесь? (необязательно)</label>
+      <select class="broker" id="broker" name="fields[broker]"><option value="">Выберите или оставьте пустым</option><option value="Interactive Brokers">Interactive Brokers</option><option value="TradeStation">TradeStation</option><option value="Schwab">Schwab</option><option value="tastytrade">tastytrade</option><option value="Topstep / ProjectX">Topstep / ProjectX</option><option value="Tradovate">Tradovate</option><option value="OANDA">OANDA</option><option value="Alpaca">Alpaca</option><option value="Other">Другой</option><option value="I don't use a broker yet">Пока не пользуюсь брокером</option></select>
       <button class="btn blue" type="submit" style="justify-content:center">Сообщить мне о выходе Pro</button>
     </form>
     <div class="tiny" id="ok">Одно письмо, когда Pro будет готов, и, может быть, один вопрос до этого. Без спама. <a href="/privacy.html">Политика конфиденциальности (English)</a>.</div>
@@ -221,7 +224,7 @@ button.btn { cursor: pointer; font-family: inherit; }
     <div>
       <h2>Одна подписка.<span>Вместо отдельного сайта для воспроизведения, журнала и инструмента для риска.</span></h2>
       <p class="body">Всё по-прежнему работает на вашем собственном компьютере, с вашим собственным брокером. Цена ещё не установлена. Те, кто в списке, узнают первыми.</p>
-      <div class="tiles"><div class="tile"><b>Режим тренировки</b><p>Воспроизведите прошедшую сессию, не видя, что будет дальше, совершайте сделки и посмотрите на свой результат.</p></div><div class="tile"><b>Сессии бэктестинга</b><p>Выберите рынок, дату начала и начальный баланс. Торгуйте бар за баром, ставьте на паузу и продолжайте позже.</p></div><div class="tile"><b>Журнал и разбор сделок</b><p>Ваши сделки на ваших графиках, с заметками, тегами и статистикой, которая показывает, что у вас работает.</p></div><div class="tile"><b>Конструктор индикаторов на ИИ</b><p>Опишите нужный индикатор простыми словами. ИИ напишет его и поставит на ваш график, используя ваш собственный ключ ИИ.</p></div><div class="tile"><b>Все ваши счета на одном экране</b><p>Торгуете на нескольких счетах, например на нескольких счетах проп-фирм? Смотрите баланс, открытые позиции, прибыль и убыток каждого рядом, с одним общим итогом за день.</p></div><div class="tile"><b>Защита от риска</b><p>Задайте свои дневные лимиты. ChartMason предупредит вас, когда вы к ним приблизитесь.</p></div><div class="tile"><b>Плейбук и режим проп-фирмы</b><p>Ваши сетапы и правила в одном месте и тренировки по правилам проп-фирм.</p></div><div class="tile"><b>Торговля в реальном времени<span class="tag">в планах</span></b><p>Выставляйте реальные заявки у своего брокера и управляйте ими прямо на графике.</p></div></div>
+      <div class="tiles"><div class="tile"><b>Режим тренировки</b><p>Воспроизведите прошедшую сессию, не видя, что будет дальше, совершайте сделки и посмотрите на свой результат.</p></div><div class="tile"><b>Сессии бэктестинга</b><p>Выберите рынок, дату начала и начальный баланс. Торгуйте бар за баром, ставьте на паузу и продолжайте позже.</p></div><div class="tile"><b>Журнал и разбор сделок</b><p>Ваши сделки на ваших графиках, с заметками, тегами и статистикой, которая показывает, что у вас работает.</p></div><div class="tile"><b>Конструктор индикаторов на ИИ</b><p>Опишите нужный индикатор простыми словами. ИИ напишет его и поставит на ваш график, используя ваш собственный ключ ИИ.</p></div><div class="tile"><b>Все ваши счета на одном экране</b><p>Торгуете на нескольких счетах, например на нескольких счетах проп-фирм? Смотрите баланс, открытые позиции, прибыль и убыток каждого рядом, с одним общим итогом за день.</p></div><div class="tile"><b>Защита от риска</b><p>Задайте свои дневные лимиты. ChartMason предупредит вас, когда вы к ним приблизитесь.</p></div><div class="tile"><b>Плейбук и режим проп-фирмы</b><p>Ваши сетапы и правила в одном месте и тренировки по правилам проп-фирм.</p></div></div>
     </div>
   </div>
 </section>

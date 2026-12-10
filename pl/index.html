@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="i18n-source" content="index.html sha256:6d4dd055ae5a">
+<meta name="i18n-source" content="index.html sha256:cac54a199a54">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -34,7 +34,7 @@ a { color: inherit; text-decoration: none; }
 /* 5 announcement bar */
 .bar { border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--muted); text-align: center; padding: 9px 16px; }
 .bar b { color: var(--text); font-weight: 600; }
-.bar a { color: var(--text); margin-left: 8px; }
+.bar a { color: var(--text); margin-left: 8px; white-space: nowrap; }
 
 /* nav */
 .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
@@ -110,6 +110,7 @@ ul.ticks li::before { content: ""; display: inline-block; width: 6px; height: 6p
 
 /* 8 footer */
 footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--grey); font-size: 14px; }
+footer .fnote { display: inline-block; margin-top: 10px; font-size: 12px; line-height: 1.5; max-width: 420px; }
 .fcols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
 .fcols h4 { color: var(--text); font-size: 13px; font-weight: 600; margin: 0 0 12px; }
 .fcols a { display: block; margin-bottom: 8px; }
@@ -148,6 +149,22 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--g
 .signup input { flex: 1 1 220px; min-width: 0; height: 44px; padding: 0 14px; border-radius: 10px; font-size: 16px;
   border: 1px solid var(--line-2); background: var(--panel); color: var(--text); }
 .signup input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+/* Download button: the page's one large call to action, under the opening lines */
+.dl-row { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin: 0 0 38px; }
+.btn.dl { height: 54px; padding: 0 26px 0 22px; gap: 10px; border-radius: 12px; font-size: 17px; white-space: nowrap;
+  box-shadow: 0 12px 36px -12px rgba(59,108,246,.7), inset 0 1px 0 rgba(255,255,255,.18); transition: background .15s, border-color .15s; }
+.btn.dl:hover { background: var(--blue-hi); border-color: var(--blue-hi); }
+.btn.dl:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: 3px; }
+.btn.dl svg { flex: none; }
+.dl-os { color: var(--grey); font-size: 14px; }
+@media (max-width: 480px) { .btn.dl { width: 100%; justify-content: center; } .dl-row { gap: 10px; } .dl-os { width: 100%; text-align: center; } }
+.signup.bq { max-width: 520px; }
+.signup.bq input { flex-basis: 100%; }
+.signup select.broker { flex: 1 1 300px; min-width: 0; height: 44px; padding: 0 10px; border-radius: 10px; font-size: 16px; font-family: inherit;
+  border: 1px solid var(--line-2); background: var(--panel); color: var(--text); color-scheme: dark; cursor: pointer; }
+.signup select.broker:has(option[value=""]:checked) { color: var(--grey); }
+.signup select.broker option { color: var(--text); background: var(--panel); }
+.signup select.broker:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
 button.btn { cursor: pointer; font-family: inherit; }
 .tiny { margin-top: 10px; color: var(--grey); font-size: 13.5px; }
 .tiny a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
@@ -203,7 +220,7 @@ button.btn { cursor: pointer; font-family: inherit; }
 </head>
 <body>
 
-<div class="bar"><b>Darmowa wersja: piątek, 11 grudnia.</b> <a href="#signup">Dostań e-mail, gdy wyjdzie &rarr;</a></div>
+<div class="bar"><b>ChartMason już jest: za darmo na Windows i Mac.</b> <a href="/pl/download.html">Pobierz &rarr;</a></div>
 
 <div class="wrap">
   <header class="nav">
@@ -214,27 +231,29 @@ button.btn { cursor: pointer; font-family: inherit; }
       <a class="hide" href="/blog/">Blog (English)</a>
       <a class="hide" href="https://x.com/iamTobiSanni">X</a>
       <!-- i18n:picker --><div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="Język: Polski"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">Polski</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="/" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/zh-cn/" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span></a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/fr/" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/de/" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/ja/" hreflang="ja" lang="ja"><span>日本語</span></a></li><li><a href="/ko/" hreflang="ko" lang="ko"><span>한국어</span></a></li><li><a href="/pl/" hreflang="pl" lang="pl" aria-current="true"><span>Polski</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/ru/" hreflang="ru" lang="ru"><span>Русский</span></a></li></ul></div><!-- /i18n:picker -->
-      <a class="btn blue sm" href="#signup"><span class="cm-nav-long">Powiadom mnie, gdy wyjdzie</span><span class="cm-nav-short">Powiadom mnie</span></a>
+      <a class="btn blue sm" href="/pl/download.html">Pobierz</a>
     </nav>
   </header>
 
   <div class="hero">
     <h1>Wykresy dla traderów, stworzone przez tradera.<span>Za darmo. Twoje dane zostają na twoim komputerze.</span></h1>
     <p class="sub">Aplikacja do wykresów na komputer z Windows i na Maca. Korzystaj z własnych cen, od swojego brokera albo z własnych plików, a każdy wykres, rysunek i wskaźnik trzymaj na swoim komputerze.</p>
+    <div class="dl-row"><a class="btn blue dl" href="/pl/download.html"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5v9m-3.6-3.6L9 11.5l3.6-3.6M3 14.5h12"/></svg>Pobierz ChartMason</a><span class="dl-os">Windows &middot; Mac</span></div>
     <div class="countdown" id="countdown" data-launch="2026-12-15T13:00:00-05:00" aria-label="Czas do premiery ChartMason">
       <div><b data-u="d">--</b><span>dni</span></div><div><b data-u="h">--</b><span>godz.</span></div><div><b data-u="m">--</b><span>min</span></div><div><b data-u="s">--</b><span>sek.</span></div>
     </div>
-    <p class="launch-date" id="launch-date">Premiera: wtorek, 15 grudnia 2026, 13:00 ET (czasu nowojorskiego). Darmowa aplikacja jest na tej stronie od piątku, 11 grudnia.</p>
-    <p class="pro-ask">Dostaniesz jeden e-mail, gdy pojawi się ChartMason:</p>
-    <form class="signup" id="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
+    <p class="launch-date" id="launch-date">Darmowa aplikacja jest już dostępna. Premiera: wtorek, 15 grudnia 2026, 13:00 ET (czasu nowojorskiego).</p>
+    <p class="pro-ask">Dostaniesz jeden e-mail, gdy pojawi się Pro:</p>
+    <form class="signup bq" id="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="Adres e-mail" required>
-      <button class="btn blue" type="submit">Powiadom mnie, gdy wyjdzie</button>
+      <select class="broker" name="fields[broker]" aria-label="Z jakiego brokera korzystasz? (opcjonalnie)"><option value="">Z jakiego brokera korzystasz? (opcjonalnie)</option><option value="Interactive Brokers">Interactive Brokers</option><option value="TradeStation">TradeStation</option><option value="Schwab">Schwab</option><option value="tastytrade">tastytrade</option><option value="Topstep / ProjectX">Topstep / ProjectX</option><option value="Tradovate">Tradovate</option><option value="OANDA">OANDA</option><option value="Alpaca">Alpaca</option><option value="Other">Inny</option><option value="I don't use a broker yet">Nie korzystam jeszcze z brokera</option></select>
+      <button class="btn blue" type="submit">Powiadom mnie, gdy wyjdzie Pro</button>
     </form>
     <div class="tiny">Będziemy pisać o nowych wersjach ChartMason, w tym o Pro, gdy będzie gotowe. Bez spamu.</div>
 
     <div class="stage" data-dots="hero">
       <canvas></canvas>
-      <div class="shot"><video src="/media/replay-4-charts.mp4?v=b" poster="/media/poster-4-charts.jpg?v=b" autoplay muted loop playsinline preload="metadata" aria-label="Cztery wykresy ChartMason synchronicznie odtwarzają otwarcie z 18 listopada"></video></div>
+      <div class="shot"><video data-src="/media/replay-4-charts.mp4?v=b" poster="/media/poster-4-charts.jpg?v=b" autoplay muted loop playsinline preload="none" aria-label="Cztery wykresy ChartMason synchronicznie odtwarzają otwarcie z 18 listopada"></video></div>
     </div>
     <p class="cap">Cztery wykresy równo odtwarzają nowojorskie otwarcie z 18 listopada 2026 dla NQ, ES, MNQ i MES.</p>
   </div>
@@ -249,7 +268,7 @@ button.btn { cursor: pointer; font-family: inherit; }
       <div class="tiles">
         <div class="tile">
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5482ff" stroke-width="1.6"><rect x="5" y="9" width="30" height="22" rx="3"/><path d="M10 25l6-6 5 4 8-9"/></svg>
-          <b>Na żywo od twojego brokera</b><p>TradeStation, Schwab, Interactive Brokers, OANDA i inni.</p></div>
+          <b>Na żywo od twojego brokera</b><p>Interactive Brokers, TradeStation®, TopstepX, OANDA i inni.</p></div>
         <div class="tile">
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5482ff" stroke-width="1.6"><circle cx="20" cy="20" r="13"/><path d="M16 14h6a3 3 0 010 6h-6m0 0h7a3 3 0 010 6h-7V14m2-3v3m3-3v3m-3 12v3m3-3v3"/></svg>
           <b>Kryptowaluty na żywo, bez konta na giełdzie</b><p>Binance i Binance.US już dziś.</p></div>
@@ -293,7 +312,7 @@ button.btn { cursor: pointer; font-family: inherit; }
   <div class="wrap row">
     <div class="label"><b>04</b>Twoje dane</div>
     <div>
-      <h2>Twoje wykresy należą do ciebie.<span>ChartMason nie widzi niczego, co robisz.</span></h2>
+      <h2>Twoje wykresy należą do ciebie.<span>ChartMason nigdy nie widzi twoich wykresów, transakcji ani kluczy.</span></h2>
       <p class="body">Wszystko działa na twoim własnym komputerze. Między tobą a twoim brokerem nie ma serwera ChartMason.</p>
       <div class="trust">
         <div>
@@ -337,18 +356,19 @@ button.btn { cursor: pointer; font-family: inherit; }
   <canvas></canvas>
   <div class="wrap">
     <h2>Czytaj rynek.<span>Nic nie stoi na przeszkodzie.</span></h2>
-    <form class="signup" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
+    <form class="signup bq" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="Adres e-mail" required>
-      <button class="btn blue" type="submit">Powiadom mnie, gdy wyjdzie</button>
+      <select class="broker" name="fields[broker]" aria-label="Z jakiego brokera korzystasz? (opcjonalnie)"><option value="">Z jakiego brokera korzystasz? (opcjonalnie)</option><option value="Interactive Brokers">Interactive Brokers</option><option value="TradeStation">TradeStation</option><option value="Schwab">Schwab</option><option value="tastytrade">tastytrade</option><option value="Topstep / ProjectX">Topstep / ProjectX</option><option value="Tradovate">Tradovate</option><option value="OANDA">OANDA</option><option value="Alpaca">Alpaca</option><option value="Other">Inny</option><option value="I don't use a broker yet">Nie korzystam jeszcze z brokera</option></select>
+      <button class="btn blue" type="submit">Powiadom mnie, gdy wyjdzie Pro</button>
     </form>
-    <div class="tiny">Za darmo. Premiera w piątek, 11 grudnia.<br>Będziemy pisać o nowych wersjach ChartMason, w tym o Pro, gdy będzie gotowe. <a href="/privacy.html">Polityka prywatności (English)</a>.</div>
+    <div class="tiny">Za darmo. Już dostępna na Windows i Mac.<br>Będziemy pisać o nowych wersjach ChartMason, w tym o Pro, gdy będzie gotowe. <a href="/privacy.html">Polityka prywatności (English)</a>.</div>
   </div>
 </div>
 
 <footer>
   <div class="wrap fcols">
     <div><a class="brand" href="#" style="margin-bottom:14px"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
-      <p style="margin:0">&copy; 2026 ChartMason LLC.<br>Tylko do wykresów, nie jest to porada inwestycyjna.</p></div>
+      <p style="margin:0">&copy; 2026 ChartMason LLC.<br>Tylko do wykresów, nie jest to porada inwestycyjna.<br><span class="fnote">ChartMason nie jest powiązany z żadnym wymienionym tu brokerem ani giełdą, ani przez nie popierany czy sponsorowany; ich nazwy są znakami towarowymi ich właścicieli.</span></p></div>
     <div><h4>Produkt</h4><a href="/pl/pro.html">Lista oczekujących na Pro</a></div>
     <div><h4>Firma</h4><a href="/blog/">Blog (English)</a><a href="https://x.com/iamTobiSanni">X</a><a href="/privacy.html">Prywatność (English)</a><a href="/terms.html">Regulamin (English)</a></div>
   </div>
@@ -393,6 +413,14 @@ function drawDots(c, fade) {
 function all() { document.querySelectorAll('[data-dots]').forEach(function (el) {
   drawDots(el.querySelector('canvas'), el.getAttribute('data-dots') === 'final'); }); }
 window.addEventListener('load', all); window.addEventListener('resize', all);
+// The replay video (about 3.6 MB) loads only when it comes near the screen.
+(function () {
+  var v = document.querySelector('video[data-src]');
+  if (!v) return;
+  function go() { if (v.getAttribute('src')) return; v.src = v.getAttribute('data-src'); var p = v.play && v.play(); if (p && p.catch) p.catch(function () {}); }
+  if (!('IntersectionObserver' in window)) return go();
+  new IntersectionObserver(function (es, o) { if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); go(); } }, { rootMargin: '300px' }).observe(v);
+})();
 </script>
 <script data-goatcounter="https://chartmason.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- i18n:script --><script>
