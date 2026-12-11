@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="i18n-source" content="index.html sha256:2c74ec078499">
+<meta name="i18n-source" content="index.html sha256:4ecb3da278ca">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -74,8 +74,9 @@ h1 span, h2 span { color: var(--grey); display: block; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stage .shot { position: relative; border: 1px solid var(--line-2); border-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden;
   box-shadow: 0 -20px 80px -20px rgba(59,108,246,.25); }
-.shot img { display: block; width: 100%; }
+.shot img { display: block; width: 100%; height: auto; }
 .cap { color: var(--grey); font-size: 13.5px; margin: 14px 0 0; }
+.cap .beta { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: var(--blue); color: #fff; margin-left: 2px; vertical-align: 1px; }
 
 /* 1 + 10 numbered label left, story right */
 section { padding: 120px 0; border-top: 1px solid #101217; }
@@ -253,9 +254,9 @@ button.btn { cursor: pointer; font-family: inherit; }
 
     <div class="stage" data-dots="hero">
       <canvas></canvas>
-      <div class="shot"><video data-src="/media/replay-4-charts.mp4?v=b" poster="/media/poster-4-charts.jpg?v=b" autoplay muted loop playsinline preload="none" aria-label="Quatre graphiques ChartMason qui rejouent l’ouverture du 18 novembre de façon synchronisée"></video></div>
+      <div class="shot"><img src="/media/hero-nq-5m.webp?v=c" srcset="/media/hero-nq-5m.webp?v=c 1600w, /media/hero-nq-5m@2x.webp?v=c 3200w" sizes="(max-width: 760px) 92vw, 920px" width="1600" height="900" alt="ChartMason affichant un graphique 5 minutes du NQ avec deux moyennes mobiles, le VWAP et le RSI" loading="eager"></div>
     </div>
-    <p class="cap">Quatre graphiques qui rejouent ensemble l’ouverture de New York du 18 novembre 2026 sur NQ, ES, MNQ et MES.</p>
+    <p class="cap">ChartMason 1.0.1 <i class="beta">Beta</i> : le NQ sur un graphique 5 minutes le 8 décembre 2026, avec deux moyennes mobiles, le VWAP et le RSI.</p>
   </div>
 </div>
 

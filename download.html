@@ -40,6 +40,8 @@ main { max-width: 600px; margin: 0 auto; padding: 72px max(20px, env(safe-area-i
 .mark { width: 42px; height: 42px; border-radius: 11px; background: var(--text); color: #000; display: grid; place-items: center; font-size: 16px; font-weight: 800; letter-spacing: 0; flex: none; }
 .pill { display: inline-flex; gap: 8px; margin-top: 18px; padding: 5px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--panel); font-size: 13px; color: var(--muted); }
 .pill b { color: var(--text); font-weight: 600; }
+.pill .beta { align-self: center; font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .04em; line-height: 1; padding: 3px 8px; border-radius: 999px; background: var(--blue); color: #fff; }
+.beta-note { margin-top: 12px; }
 
 .os { margin-bottom: 38px; }
 .os h2 { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; letter-spacing: -.1px; }
@@ -173,7 +175,8 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--g
 <main>
   <div class="head">
     <h1><span class="mark">CM</span>Download ChartMason</h1>
-    <div><span class="pill"><b>v1.0.1</b> Free &middot; Mac and Windows</span></div>
+    <div><span class="pill"><b>v1.0.1</b><i class="beta">Beta</i> Free &middot; Mac and Windows</span></div>
+    <p class="note beta-note">An early version: some parts are still being finished. If something breaks, tell us at <a href="mailto:bugs@chartmason.app">bugs@chartmason.app</a>.</p>
   </div>
 
   <div class="phone">
