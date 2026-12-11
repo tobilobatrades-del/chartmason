@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:4a7acec6299d">
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="i18n-source" content="pro.html sha256:d123e6b28698">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>ChartMason Pro：加入等候名单</title>
-<meta name="description" content="ChartMason Pro 在免费看图软件的基础上增加练习、回测、交易日志、风险工具和 AI 指标生成器。尚未推出：加入等候名单。">
-<meta property="og:title" content="ChartMason Pro：加入等候名单">
+<title>ChartMason Pro：免费至 12 月 31 日，之后每月 $35</title>
+<meta name="description" content="ChartMason Pro 在免费看图软件的基础上增加练习、回测、交易日志、风险工具和 AI 指标生成器。2026 年 12 月 15 日至 12 月 31 日对所有人免费，之后每月 $35 或每年 $350。">
+<meta property="og:title" content="ChartMason Pro：免费至 12 月 31 日，之后每月 $35">
 <meta property="og:description" content="练习、回测、交易日志、风险工具和 AI 指标生成器，都在同一个应用里。看图功能保持免费。">
 <meta property="og:image" content="https://chartmason.app/media/share.png">
 <meta property="og:image:width" content="1200">
@@ -150,6 +150,20 @@ button.btn { cursor: pointer; font-family: inherit; }
   border: 1px solid var(--line-2); background: var(--panel); color: var(--text); font-family: inherit; }
 .signup.col label { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .tag { font-family: var(--mono); font-size: 11px; color: var(--grey); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; margin-left: 8px; vertical-align: 2px; }
+/* Pro checkout (Paddle overlay). Two plan cards side by side, one column on a phone. */
+.plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; max-width: 640px; }
+.plan { background: var(--panel); padding: 24px; display: flex; flex-direction: column; gap: 6px; }
+.plan b { font-weight: 600; }
+.plan .price { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 20px; font-weight: 600; color: var(--text); margin: 4px 0 14px; }
+.plan .btn { justify-content: center; margin-top: auto; }
+.marker { font-family: var(--mono); font-size: 13px; white-space: nowrap; color: #ffcf5c; border: 1px dashed #ffcf5c; border-radius: 6px; padding: 2px 6px; }
+.buy-note { margin-top: 14px; color: var(--grey); font-size: 13.5px; max-width: 640px; }
+.buy-msg { margin-top: 14px; color: var(--text); font-size: 14.5px; max-width: 640px; }
+.buy-msg[hidden] { display: none; }
+.terms-box { margin-top: 18px; max-width: 640px; color: var(--muted); font-size: 14.5px; }
+.terms-box p { margin: 0 0 10px; }
+.terms-box a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
 .preview { position: sticky; top: 0; z-index: 9; background: #121419; border-bottom: 1px solid var(--line-2); color: var(--muted); font-size: 13.5px; text-align: center; padding: 8px 16px; }
 </style><!-- i18n:head -->
 <link rel="alternate" hreflang="en" href="https://chartmason.app/pro.html">
@@ -194,25 +208,25 @@ button.btn { cursor: pointer; font-family: inherit; }
 </style>
 <!-- /i18n:head -->
 </head><body>
-<div class="bar"><b>免费版发布：12 月 11 日（周五）</b> <a href="#list">ChartMason Pro 即将推出 &rarr;</a></div>
+<div class="bar"><a href="#buy">Pro：每月 $35，或每年 $350 &rarr;</a></div>
 <div class="wrap">
   <header class="nav">
     <a class="brand" href="/zh-cn/"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
     <nav><a href="/zh-cn/docs/">文档</a><a class="hide" href="/blog/">博客 (English)</a><a class="hide" href="https://x.com/iamTobiSanni">X</a>
       <!-- i18n:picker --><div class="cm-lang" data-cm-lang><button type="button" class="cm-lang-btn" aria-expanded="false" aria-controls="cm-lang-list" aria-label="语言: 简体中文"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7Z"/></svg><span class="cm-lang-name">简体中文</span><svg class="cm-lang-arrow" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="cm-lang-list" id="cm-lang-list" hidden><li><a href="/pro.html" hreflang="en" lang="en"><span>English</span></a></li><li><a href="/es/pro.html" hreflang="es" lang="es"><span>Español</span></a></li><li><a href="/zh-cn/pro.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true"><span>简体中文</span><svg class="cm-lang-check" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="/pt-br/pro.html" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span></a></li><li><a href="/fr/pro.html" hreflang="fr" lang="fr"><span>Français</span></a></li><li><a href="/de/pro.html" hreflang="de" lang="de"><span>Deutsch</span></a></li><li><a href="/ja/pro.html" hreflang="ja" lang="ja"><span>日本語</span></a></li><li><a href="/ko/pro.html" hreflang="ko" lang="ko"><span>한국어</span></a></li><li><a href="/pl/pro.html" hreflang="pl" lang="pl"><span>Polski</span></a></li><li><a href="/ru/pro.html" hreflang="ru" lang="ru"><span>Русский</span></a></li></ul></div><!-- /i18n:picker -->
-      <a class="btn blue sm" href="#list"><span class="cm-nav-long">加入 Pro 名单</span><span class="cm-nav-short">加入名单</span></a></nav>
+      <a class="btn blue sm" href="#list"><span class="cm-nav-long">12 月 15 日发邮件给我</span><span class="cm-nav-short">12 月 15 日通知我</span></a></nav>
   </header>
   <div class="hero" style="padding-bottom:96px">
     <h1>ChartMason Pro。<span>让你成为更好交易者的工具。</span></h1>
-    <p class="sub">看图功能保持免费，没有数量限制。Pro 在同一个应用里增加练习、测试、复盘和风险工具。它还没有推出：加入名单，告诉我们先做哪一个。</p>
+    <p class="sub">看图功能保持免费。Pro 在同一个应用里增加练习、测试、复盘和风险工具。2026 年 12 月 15 日至 12 月 31 日，Pro 对所有人免费。之后的价格是每月 $35 或每年 $350。</p>
     <form class="signup col" id="list" action="https://app.kit.com/forms/10268911/subscriptions" method="post">
       <input type="hidden" name="tags[]" value="27011281">
       <input type="email" name="email_address" placeholder="you@example.com" aria-label="电子邮箱" required>
       <label for="want">你最想要哪个 Pro 功能？</label>
-      <select id="want" name="tags[]" required><option value="">请选择一个</option><option value="27011283">练习模式</option><option value="27011284">回测会话</option><option value="27011285">交易日志与复盘</option><option value="27011287">AI 指标生成器</option><option value="27011288">所有账户一览</option><option value="27011289">风险控制</option><option value="27011290">交易手册与自营公司模式</option><option value="27011291">实盘交易</option></select>
-      <button class="btn blue" type="submit" style="justify-content:center">Pro 发布时通知我</button>
+      <select id="want" name="tags[]" required><option value="">请选择一个</option><option value="27011283">练习模式</option><option value="27011284">回测会话</option><option value="27011285">交易日志与复盘</option><option value="27011287">AI 指标生成器</option><option value="27011289">风险控制</option><option value="27011290">交易手册与自营公司模式</option></select>
+      <button class="btn blue" type="submit" style="justify-content:center">12 月 15 日通知我</button>
     </form>
-    <div class="tiny" id="ok">Pro 准备好时发一封邮件，在此之前可能会问你一个问题。绝无垃圾邮件。<a href="/privacy.html">隐私政策 (English)</a>。</div>
+    <div class="tiny" id="ok">Pro 可以下载时发一封邮件，免费期结束前再发一封。绝无垃圾邮件。<a href="/privacy.html">隐私政策 (English)</a>。</div>
   </div>
 </div>
 <section>
@@ -220,8 +234,8 @@ button.btn { cursor: pointer; font-family: inherit; }
     <div class="label"><b>01</b>Pro 包含什么</div>
     <div>
       <h2>一个订阅。<span>代替分开的回放网站、交易日志和风险工具。</span></h2>
-      <p class="body">一切仍在你自己的电脑上运行，使用你自己的券商。价格还没有确定。名单上的人会最先知道。</p>
-      <div class="tiles"><div class="tile"><b>练习模式</b><p>回放过去的一个交易时段，看不到后面的行情，进行交易，然后看看自己做得怎么样。</p></div><div class="tile"><b>回测会话</b><p>选择一个市场、开始日期和初始资金。逐根 K 线交易，可以暂停，之后接着做。</p></div><div class="tile"><b>交易日志与复盘</b><p>你的交易显示在你的图表上，附带笔记、标签和统计，告诉你什么方法对你有效。</p></div><div class="tile"><b>AI 指标生成器</b><p>用简单的话描述你想要的指标。AI 会把它写出来并放到你的图表上，使用你自己的 AI 密钥。</p></div><div class="tile"><b>所有账户一览</b><p>交易不止一个账户，比如几个自营交易公司账户？并排查看每个账户的余额、持仓和盈亏，外加当日合计。</p></div><div class="tile"><b>风险控制</b><p>设置你自己的每日限额。快到限额时 ChartMason 会提醒你。</p></div><div class="tile"><b>交易手册与自营公司模式</b><p>你的交易形态和规则集中在一处，还能按自营交易公司的规则进行练习。</p></div><div class="tile"><b>实盘交易<span class="tag">计划中</span></b><p>直接在图表上，通过你自己的券商下达和管理真实订单。</p></div></div>
+      <p class="body">一切仍在你自己的电脑上运行，使用你自己的券商。你可以随时取消，Pro 会一直用到你已付费周期结束。</p>
+      <div class="tiles"><div class="tile"><b>练习模式</b><p>回放过去的一个交易时段，看不到后面的行情，进行交易，然后看看自己做得怎么样。</p></div><div class="tile"><b>回测会话</b><p>选择一个市场、开始日期和初始资金。逐根 K 线交易，可以暂停，之后接着做。</p></div><div class="tile"><b>交易日志与复盘</b><p>你的交易显示在你的图表上，附带笔记、标签和统计，告诉你什么方法对你有效。</p></div><div class="tile"><b>AI 指标生成器</b><p>用简单的话描述你想要的指标。AI 会把它写出来并放到你的图表上，使用你自己的 AI 密钥。</p></div><div class="tile"><b>风险控制</b><p>为练习交易和模拟交易设置你自己的每日限额。快到限额时 ChartMason 会提醒你。</p></div><div class="tile"><b>交易手册与自营公司模式</b><p>你的交易形态和规则集中在一处，还能按自营交易公司的规则进行练习。</p></div></div>
     </div>
   </div>
 </section>
@@ -229,9 +243,9 @@ button.btn { cursor: pointer; font-family: inherit; }
   <div class="wrap row">
     <div class="label"><b>02</b>免费的始终免费</div>
     <div>
-      <h2>看图免费。<span>Pro 推出后也不会改变。</span></h2>
+      <h2>看图免费。</h2>
       <ul class="ticks" style="margin-bottom:0">
-        <li>所有画线工具和所有指标，没有数量限制</li>
+        <li>所有画线工具和所有指标</li>
         <li>K 线回放和四个同步图表</li>
         <li>秒级图表：5 秒、15 秒和 30 秒 K 线</li>
         <li>来自你自己券商的实时价格，以及桌面警报</li>
@@ -239,11 +253,29 @@ button.btn { cursor: pointer; font-family: inherit; }
     </div>
   </div>
 </section>
+<section id="buy">
+  <div class="wrap row">
+    <div class="label"><b>03</b>获取 Pro</div>
+    <div>
+      <h2>获取 Pro。<span>按月或按年付费。</span></h2>
+      <p class="body">12 月 15 日至 12 月 31 日，下载 ChartMason 即可使用 Pro。无需银行卡，也无需密钥。12 月 31 日之后想继续使用 Pro，需要购买许可证密钥，并把它粘贴到 ChartMason 一次。如果不购买，免费应用照常可用，什么都不会被删除。</p>
+      <div class="plans">
+        <div class="plan"><b>按月</b><div class="price"><span>$35</span><span>每月</span></div></div>
+        <div class="plan"><b>按年</b><div class="price"><span>$350</span><span>每年</span></div></div>
+      </div>
+      <div class="terms-box" id="refunds">
+        <p>价格：每月 $35，或每年 $350。</p>
+        <p>Pro 会在每个月或每一年自动续订，直到你取消。你可以随时通过收据中的链接取消；Pro 会一直用到你已付费周期结束，之后不会再扣费。</p>
+        <p>退款：如果 Pro 不适合你，可在首次付款后 14 天内申请全额退款。请写信到 <a href="mailto:support@chartmason.app">support@chartmason.app</a>，或直接回复你的收据。</p>
+      </div>
+    </div>
+  </div>
+</section>
 <footer><div class="wrap fcols">
   <div><a class="brand" href="/zh-cn/" style="margin-bottom:14px"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
     <p style="margin:0">&copy; 2026 ChartMason LLC.<br>仅用于看图，不构成交易建议。</p></div>
-  <div><h4>产品</h4><a href="/zh-cn/pro.html">Pro 等候名单</a></div>
-  <div><h4>公司</h4><a href="/blog/">博客 (English)</a><a href="https://x.com/iamTobiSanni">X</a><a href="/privacy.html">隐私 (English)</a><a href="/terms.html">条款 (English)</a></div>
+  <div><h4>产品</h4><a href="/zh-cn/pro.html">Pro</a></div>
+  <div><h4>公司</h4><a href="/zh-cn/pro.html#refunds">退款</a><a href="/blog/">博客 (English)</a><a href="https://x.com/iamTobiSanni">X</a><a href="/privacy.html">隐私 (English)</a><a href="/terms.html">条款 (English)</a></div>
 </div></footer>
 <script data-goatcounter="https://chartmason.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- i18n:script --><script>

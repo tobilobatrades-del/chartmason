@@ -83,7 +83,7 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--g
       <a href="/docs/">Docs</a>
       <a class="hide" href="/blog/">Blog</a>
       <a class="hide" href="https://x.com/iamTobiSanni">X</a>
-      <a class="btn" href="/#signup">Email me when it's out</a>
+      <a class="btn" href="/download.html">Download ChartMason</a>
     </nav>
   </header>
 
@@ -91,14 +91,14 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--g
     <p class="label">Privacy</p>
     <h1>Privacy policy</h1>
     <p class="lead">What the ChartMason app and this website (chartmason.app) collect, why, how long we keep it, and how to ask us to delete it.</p>
-    <p class="updated">Last updated: December 7, 2026</p>
+    <p class="updated">Last updated: December 11, 2026</p>
 
     <div class="short">
       <b>The short version</b>
       <ul>
         <li>The app keeps your charts, settings and broker keys on your own computer. We do not get them.</li>
         <li>No ads. We do not sell your information or share it for ads.</li>
-        <li>This website keeps only the email address you choose to give us, and counts visits without cookies.</li>
+        <li>The app sends one small weekly-use count, which you can turn off. This website keeps only the email address you choose to give us, and counts visits without cookies.</li>
       </ul>
     </div>
 
@@ -121,10 +121,17 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--g
     <p>The app connects only to:</p>
     <ul>
       <li><strong>The data feeds you turn on.</strong> Each one gets the requests it needs to send you prices. That company's own privacy policy covers what it does with them.</li>
-      <li><strong>The update check.</strong> When it starts and every few hours, the app asks chartmason.app whether a new version is out. If one is, it downloads it from ChartMason's own download page on GitHub, checks it against our digital signature, and installs it only when you choose to restart. The check sends nothing about you or your charts.</li>
+      <li><strong>The update check.</strong> When it starts and every few hours, the app asks chartmason.app whether a new version is out. If one is, it downloads it from ChartMason's own download page on GitHub, checks it against our digital signature, and installs it only when you choose to restart. It also sends the app-use count described below, unless you turn it off. It sends nothing about your charts.</li>
+      <li><strong>The US release calendar.</strong> About ten small downloads a day of the public release calendars that US government agencies publish, for the news lines on the chart. They carry nothing about you. You can turn this off in Settings &gt; Markers.</li>
     </ul>
     <p>Like any request on the internet, each of these lets the other side see your computer's internet (IP) address.</p>
-    <p>The app sends no usage statistics, no tracking and no crash reports in the background. News lines on the chart come from a calendar file you choose yourself.</p>
+    <p>Apart from that count, the app sends no usage statistics, no tracking and no crash reports in the background. News lines can also come from a calendar file you choose yourself, which needs nothing from the internet.</p>
+
+    <h3>Counting app use</h3>
+    <p>When ChartMason checks for updates, it also sends three things: a random number that the app makes on your computer the first time it starts, the version of ChartMason you use, and whether a live data feed was connected that day (yes or no, not which one). It sends no name, email address, charts, trades, broker keys or account details. Like any request on the internet, it reaches our server with your IP address; we do not store it.</p>
+    <p>Outside the EU, the UK and Switzerland, the count is on from the first start, and you can turn it off at any time in Settings. If your computer is set to a region in the EU, the UK or Switzerland, or the app cannot tell where you are, the first-start screen shows an unticked box, and the app sends nothing unless you tick it. When you turn it off, the app asks our server once to delete its random number.</p>
+    <p>We use these numbers only to count how many copies of ChartMason are in use and how many people come back after a week or a month. We may share those totals, never the numbers themselves, with partners or investors. We delete each random number after 24 months without use.</p>
+    <p>You can turn this off in Settings. The update check then sends nothing about you, as before.</p>
 
     <h3>Bug reports</h3>
     <p>If you report a problem, the app writes an email to bugs@chartmason.app in <strong>your own email app</strong>, without your keys, account details, file paths or prices. You see exactly what is in it, and nothing is sent unless you press Send. If you send it, we get your email address and the message. We use them only to look into the problem and reply to you, and we delete them up to 12 months after the problem is closed.</p>
@@ -133,14 +140,15 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--g
 
     <h3>Email sign-up for launch news</h3>
     <dl>
-      <dt>What</dt><dd>The email address you type in the sign-up box.</dd>
-      <dt>Why</dt><dd>To email you about ChartMason releases, including Pro when it's ready. Nothing else.</dd>
+      <dt>What</dt><dd>The email address you type in the sign-up box, and the broker you pick if you answer the optional broker question.</dd>
+      <dt>Why</dt><dd>To email you about ChartMason releases, including Pro when it's ready, and now and then to ask a short question about how ChartMason works for you. Nothing else.</dd>
       <dt>Who keeps it</dt><dd>Kit (kit.com), the email service we use to keep the list and send the emails. Kit works for us under a data processing agreement and keeps the data in the United States. Kit also notes when and from where you signed up, and may record whether an email was opened or a link clicked.</dd>
       <dt>Legal basis</dt><dd>Your consent. You can take it back at any time with the unsubscribe link in every email, or by writing to us.</dd>
       <dt>How long</dt><dd>Until you unsubscribe or ask us to delete it, or until we stop sending launch news, whichever comes first.</dd>
     </dl>
+    <p>If you tell us which broker you use, we count it to know which brokers to support first. We do not share it.</p>
 
-    <h3>Pro waiting list</h3>
+    <h3>Pro email list</h3>
     <dl>
       <dt>What</dt><dd>The email address you type on the Pro page, and the Pro feature you pick as the one you want most.</dd>
       <dt>Why</dt><dd>To tell you when ChartMason Pro is ready, to ask you at most a few questions about it before then, and to count how many people want each feature. We may share the totals (never your email address) with partners or investors.</dd>
@@ -165,12 +173,12 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--g
     </ul>
     <p>If you are in the EU or UK, you have these rights by law. You may also ask for a copy of your data to take elsewhere, and complain to your country's data protection authority.</p>
     <p><strong>How to ask:</strong> write to <a href="mailto:privacy@chartmason.app">privacy@chartmason.app</a>. We answer within one month.</p>
-    <p>The app's data is only on your computer, so we cannot see, copy or delete it for you. You control it and can delete it at any time.</p>
+    <p>Your charts, drawings and settings are only on your computer, so we cannot see, copy or delete them for you. You control them and can delete them at any time. The app-use count is the one thing the app sends us; see "Counting app use" for how to have it deleted.</p>
 
     <h2><small>Part 4</small>Other points</h2>
     <ul>
       <li><strong>Children:</strong> ChartMason is not meant for children, and we do not knowingly collect information from them.</li>
-      <li><strong>Security:</strong> the little we hold (the email list and bug-report emails) is behind passwords and shared with no one but the services named above.</li>
+      <li><strong>Security:</strong> what we hold (the email list with any broker and Pro answers, bug-report emails and the app-use count) is behind passwords and shared with no one but the services named above.</li>
       <li><strong>Changes:</strong> if we change this policy, we update the date at the top. If a change matters, we say so on this website and, for people on the email list, by email.</li>
     </ul>
 
@@ -183,7 +191,7 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 70px; color: var(--g
   <div class="wrap fcols">
     <div><a class="brand" href="/" style="margin-bottom:14px"><span class="wm-a">Chart</span><span class="wm-b">Mason</span></a>
       <p style="margin:0">&copy; 2026 ChartMason LLC.<br>For charting only, not trading advice.</p></div>
-    <div><h4>Product</h4><a href="/pro.html">Pro waiting list</a></div>
+    <div><h4>Product</h4><a href="/pro.html">Pro</a></div>
     <div><h4>Company</h4><a href="/blog/">Blog</a><a href="https://x.com/iamTobiSanni">X</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
   </div>
 </footer>
